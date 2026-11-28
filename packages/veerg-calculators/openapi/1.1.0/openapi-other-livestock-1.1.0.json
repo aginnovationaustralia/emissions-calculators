@@ -5119,22 +5119,6 @@
                       "additionalProperties": false,
                       "x-units": "tonnes carbon per hectare"
                     },
-                    "isInLeachingZone": {
-                      "type": "boolean",
-                      "description": "Is the activity in a leaching zone. See chapter 1.8.2 for more details on leaching zones.",
-                      "x-modules": [
-                        "16.4"
-                      ]
-                    },
-                    "region": {
-                      "description": "IBRA7 region of the activity area",
-                      "x-modules": [
-                        "16.2",
-                        "16.3",
-                        "16.4"
-                      ],
-                      "$ref": "#/components/schemas/IBRA7Region"
-                    },
                     "massCH4FromBiomassBurningTonnesPerHectare": {
                       "description": "Mass CH4 from biomass burning. Derived from FullCAM output. (tonnes CH4 per hectare)",
                       "x-modules": [
@@ -5198,6 +5182,22 @@
                       "additionalProperties": false,
                       "x-units": "hectares"
                     },
+                    "isInLeachingZone": {
+                      "type": "boolean",
+                      "description": "Is the activity in a leaching zone. See chapter 1.8.2 for more details on leaching zones.",
+                      "x-modules": [
+                        "16.4"
+                      ]
+                    },
+                    "region": {
+                      "description": "IBRA7 region of the activity area",
+                      "x-modules": [
+                        "16.2",
+                        "16.3",
+                        "16.4"
+                      ],
+                      "$ref": "#/components/schemas/IBRA7Region"
+                    },
                     "type": {
                       "type": "string",
                       "const": "landClearingForestToCropland"
@@ -5216,11 +5216,11 @@
                     "carbonMassInTreesPreviousYearTonnesPerHectare",
                     "carbonMassInDebrisCurrentYearTonnesPerHectare",
                     "carbonMassInDebrisPreviousYearTonnesPerHectare",
-                    "isInLeachingZone",
-                    "region",
                     "massCH4FromBiomassBurningTonnesPerHectare",
                     "massN2OFromBiomassBurningTonnesPerHectare",
                     "areaBurntHectares",
+                    "isInLeachingZone",
+                    "region",
                     "type",
                     "cropProductionSystem"
                   ],
@@ -5338,22 +5338,6 @@
                       "additionalProperties": false,
                       "x-units": "tonnes carbon per hectare"
                     },
-                    "isInLeachingZone": {
-                      "type": "boolean",
-                      "description": "Is the activity in a leaching zone. See chapter 1.8.2 for more details on leaching zones.",
-                      "x-modules": [
-                        "16.4"
-                      ]
-                    },
-                    "region": {
-                      "description": "IBRA7 region of the activity area",
-                      "x-modules": [
-                        "16.2",
-                        "16.3",
-                        "16.4"
-                      ],
-                      "$ref": "#/components/schemas/IBRA7Region"
-                    },
                     "massCH4FromBiomassBurningTonnesPerHectare": {
                       "description": "Mass CH4 from biomass burning. Derived from FullCAM output. (tonnes CH4 per hectare)",
                       "x-modules": [
@@ -5417,6 +5401,22 @@
                       "additionalProperties": false,
                       "x-units": "hectares"
                     },
+                    "isInLeachingZone": {
+                      "type": "boolean",
+                      "description": "Is the activity in a leaching zone. See chapter 1.8.2 for more details on leaching zones.",
+                      "x-modules": [
+                        "16.4"
+                      ]
+                    },
+                    "region": {
+                      "description": "IBRA7 region of the activity area",
+                      "x-modules": [
+                        "16.2",
+                        "16.3",
+                        "16.4"
+                      ],
+                      "$ref": "#/components/schemas/IBRA7Region"
+                    },
                     "type": {
                       "type": "string",
                       "const": "landClearingForestToGrassland"
@@ -5435,11 +5435,11 @@
                     "carbonMassInTreesPreviousYearTonnesPerHectare",
                     "carbonMassInDebrisCurrentYearTonnesPerHectare",
                     "carbonMassInDebrisPreviousYearTonnesPerHectare",
-                    "isInLeachingZone",
-                    "region",
                     "massCH4FromBiomassBurningTonnesPerHectare",
                     "massN2OFromBiomassBurningTonnesPerHectare",
                     "areaBurntHectares",
+                    "isInLeachingZone",
+                    "region",
                     "type",
                     "pastureProductionSystem"
                   ],
@@ -5557,22 +5557,6 @@
                       "additionalProperties": false,
                       "x-units": "tonnes carbon per hectare"
                     },
-                    "isInLeachingZone": {
-                      "type": "boolean",
-                      "description": "Is the activity in a leaching zone. See chapter 1.8.2 for more details on leaching zones.",
-                      "x-modules": [
-                        "16.4"
-                      ]
-                    },
-                    "region": {
-                      "description": "IBRA7 region of the activity area",
-                      "x-modules": [
-                        "16.2",
-                        "16.3",
-                        "16.4"
-                      ],
-                      "$ref": "#/components/schemas/IBRA7Region"
-                    },
                     "massCH4FromBiomassBurningTonnesPerHectare": {
                       "description": "Mass CH4 from biomass burning. Derived from FullCAM output. (tonnes CH4 per hectare)",
                       "x-modules": [
@@ -5636,6 +5620,22 @@
                       "additionalProperties": false,
                       "x-units": "hectares"
                     },
+                    "isInLeachingZone": {
+                      "type": "boolean",
+                      "description": "Is the activity in a leaching zone. See chapter 1.8.2 for more details on leaching zones.",
+                      "x-modules": [
+                        "16.4"
+                      ]
+                    },
+                    "region": {
+                      "description": "IBRA7 region of the activity area",
+                      "x-modules": [
+                        "16.2",
+                        "16.3",
+                        "16.4"
+                      ],
+                      "$ref": "#/components/schemas/IBRA7Region"
+                    },
                     "type": {
                       "type": "string",
                       "const": "landClearingForestToSettlements"
@@ -5657,11 +5657,11 @@
                     "carbonMassInTreesPreviousYearTonnesPerHectare",
                     "carbonMassInDebrisCurrentYearTonnesPerHectare",
                     "carbonMassInDebrisPreviousYearTonnesPerHectare",
-                    "isInLeachingZone",
-                    "region",
                     "massCH4FromBiomassBurningTonnesPerHectare",
                     "massN2OFromBiomassBurningTonnesPerHectare",
                     "areaBurntHectares",
+                    "isInLeachingZone",
+                    "region",
                     "type",
                     "pastureProductionSystem"
                   ],
@@ -5779,6 +5779,69 @@
                       "additionalProperties": false,
                       "x-units": "tonnes carbon per hectare"
                     },
+                    "massCH4FromBiomassBurningTonnesPerHectare": {
+                      "description": "Mass CH4 from biomass burning. Derived from FullCAM output. (tonnes CH4 per hectare)",
+                      "x-modules": [
+                        "16.2"
+                      ],
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "$ref": "#/components/schemas/NonNegativeNumberInput"
+                        },
+                        "quality": {
+                          "default": {},
+                          "$ref": "#/components/schemas/QualityTable"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "additionalProperties": false,
+                      "x-units": "tonnes CH4 per hectare"
+                    },
+                    "massN2OFromBiomassBurningTonnesPerHectare": {
+                      "description": "Mass N2O from biomass burning. Derived from FullCAM output. (tonnes N2O per hectare)",
+                      "x-modules": [
+                        "16.2"
+                      ],
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "$ref": "#/components/schemas/NonNegativeNumberInput"
+                        },
+                        "quality": {
+                          "default": {},
+                          "$ref": "#/components/schemas/QualityTable"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "additionalProperties": false,
+                      "x-units": "tonnes N2O per hectare"
+                    },
+                    "areaBurntHectares": {
+                      "description": "Area burnt. Derived from FullCAM output. (hectares)",
+                      "x-modules": [
+                        "16.2"
+                      ],
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "$ref": "#/components/schemas/NonNegativeNumberInput"
+                        },
+                        "quality": {
+                          "default": {},
+                          "$ref": "#/components/schemas/QualityTable"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "additionalProperties": false,
+                      "x-units": "hectares"
+                    },
                     "type": {
                       "type": "string",
                       "const": "revegetationByPlanting"
@@ -5790,6 +5853,9 @@
                     "carbonMassInTreesPreviousYearTonnesPerHectare",
                     "carbonMassInDebrisCurrentYearTonnesPerHectare",
                     "carbonMassInDebrisPreviousYearTonnesPerHectare",
+                    "massCH4FromBiomassBurningTonnesPerHectare",
+                    "massN2OFromBiomassBurningTonnesPerHectare",
+                    "areaBurntHectares",
                     "type"
                   ],
                   "additionalProperties": false
@@ -5906,6 +5972,69 @@
                       "additionalProperties": false,
                       "x-units": "tonnes carbon per hectare"
                     },
+                    "massCH4FromBiomassBurningTonnesPerHectare": {
+                      "description": "Mass CH4 from biomass burning. Derived from FullCAM output. (tonnes CH4 per hectare)",
+                      "x-modules": [
+                        "16.2"
+                      ],
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "$ref": "#/components/schemas/NonNegativeNumberInput"
+                        },
+                        "quality": {
+                          "default": {},
+                          "$ref": "#/components/schemas/QualityTable"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "additionalProperties": false,
+                      "x-units": "tonnes CH4 per hectare"
+                    },
+                    "massN2OFromBiomassBurningTonnesPerHectare": {
+                      "description": "Mass N2O from biomass burning. Derived from FullCAM output. (tonnes N2O per hectare)",
+                      "x-modules": [
+                        "16.2"
+                      ],
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "$ref": "#/components/schemas/NonNegativeNumberInput"
+                        },
+                        "quality": {
+                          "default": {},
+                          "$ref": "#/components/schemas/QualityTable"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "additionalProperties": false,
+                      "x-units": "tonnes N2O per hectare"
+                    },
+                    "areaBurntHectares": {
+                      "description": "Area burnt. Derived from FullCAM output. (hectares)",
+                      "x-modules": [
+                        "16.2"
+                      ],
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "$ref": "#/components/schemas/NonNegativeNumberInput"
+                        },
+                        "quality": {
+                          "default": {},
+                          "$ref": "#/components/schemas/QualityTable"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "additionalProperties": false,
+                      "x-units": "hectares"
+                    },
                     "type": {
                       "type": "string",
                       "const": "humanInducedNaturalRegeneration"
@@ -5917,6 +6046,9 @@
                     "carbonMassInTreesPreviousYearTonnesPerHectare",
                     "carbonMassInDebrisCurrentYearTonnesPerHectare",
                     "carbonMassInDebrisPreviousYearTonnesPerHectare",
+                    "massCH4FromBiomassBurningTonnesPerHectare",
+                    "massN2OFromBiomassBurningTonnesPerHectare",
+                    "areaBurntHectares",
                     "type"
                   ],
                   "additionalProperties": false
@@ -6033,6 +6165,69 @@
                       "additionalProperties": false,
                       "x-units": "tonnes carbon per hectare"
                     },
+                    "massCH4FromBiomassBurningTonnesPerHectare": {
+                      "description": "Mass CH4 from biomass burning. Derived from FullCAM output. (tonnes CH4 per hectare)",
+                      "x-modules": [
+                        "16.2"
+                      ],
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "$ref": "#/components/schemas/NonNegativeNumberInput"
+                        },
+                        "quality": {
+                          "default": {},
+                          "$ref": "#/components/schemas/QualityTable"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "additionalProperties": false,
+                      "x-units": "tonnes CH4 per hectare"
+                    },
+                    "massN2OFromBiomassBurningTonnesPerHectare": {
+                      "description": "Mass N2O from biomass burning. Derived from FullCAM output. (tonnes N2O per hectare)",
+                      "x-modules": [
+                        "16.2"
+                      ],
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "$ref": "#/components/schemas/NonNegativeNumberInput"
+                        },
+                        "quality": {
+                          "default": {},
+                          "$ref": "#/components/schemas/QualityTable"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "additionalProperties": false,
+                      "x-units": "tonnes N2O per hectare"
+                    },
+                    "areaBurntHectares": {
+                      "description": "Area burnt. Derived from FullCAM output. (hectares)",
+                      "x-modules": [
+                        "16.2"
+                      ],
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "$ref": "#/components/schemas/NonNegativeNumberInput"
+                        },
+                        "quality": {
+                          "default": {},
+                          "$ref": "#/components/schemas/QualityTable"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "additionalProperties": false,
+                      "x-units": "hectares"
+                    },
                     "carbonMassOfWoodProducts": {
                       "oneOf": [
                         {
@@ -6119,6 +6314,9 @@
                     "carbonMassInTreesPreviousYearTonnesPerHectare",
                     "carbonMassInDebrisCurrentYearTonnesPerHectare",
                     "carbonMassInDebrisPreviousYearTonnesPerHectare",
+                    "massCH4FromBiomassBurningTonnesPerHectare",
+                    "massN2OFromBiomassBurningTonnesPerHectare",
+                    "areaBurntHectares",
                     "carbonMassOfWoodProducts",
                     "type"
                   ],
@@ -6236,6 +6434,69 @@
                       "additionalProperties": false,
                       "x-units": "tonnes carbon per hectare"
                     },
+                    "massCH4FromBiomassBurningTonnesPerHectare": {
+                      "description": "Mass CH4 from biomass burning. Derived from FullCAM output. (tonnes CH4 per hectare)",
+                      "x-modules": [
+                        "16.2"
+                      ],
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "$ref": "#/components/schemas/NonNegativeNumberInput"
+                        },
+                        "quality": {
+                          "default": {},
+                          "$ref": "#/components/schemas/QualityTable"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "additionalProperties": false,
+                      "x-units": "tonnes CH4 per hectare"
+                    },
+                    "massN2OFromBiomassBurningTonnesPerHectare": {
+                      "description": "Mass N2O from biomass burning. Derived from FullCAM output. (tonnes N2O per hectare)",
+                      "x-modules": [
+                        "16.2"
+                      ],
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "$ref": "#/components/schemas/NonNegativeNumberInput"
+                        },
+                        "quality": {
+                          "default": {},
+                          "$ref": "#/components/schemas/QualityTable"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "additionalProperties": false,
+                      "x-units": "tonnes N2O per hectare"
+                    },
+                    "areaBurntHectares": {
+                      "description": "Area burnt. Derived from FullCAM output. (hectares)",
+                      "x-modules": [
+                        "16.2"
+                      ],
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "$ref": "#/components/schemas/NonNegativeNumberInput"
+                        },
+                        "quality": {
+                          "default": {},
+                          "$ref": "#/components/schemas/QualityTable"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "additionalProperties": false,
+                      "x-units": "hectares"
+                    },
                     "carbonMassOfWoodProducts": {
                       "oneOf": [
                         {
@@ -6322,6 +6583,9 @@
                     "carbonMassInTreesPreviousYearTonnesPerHectare",
                     "carbonMassInDebrisCurrentYearTonnesPerHectare",
                     "carbonMassInDebrisPreviousYearTonnesPerHectare",
+                    "massCH4FromBiomassBurningTonnesPerHectare",
+                    "massN2OFromBiomassBurningTonnesPerHectare",
+                    "areaBurntHectares",
                     "carbonMassOfWoodProducts",
                     "type"
                   ],

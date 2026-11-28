@@ -82,19 +82,17 @@ export const calculate_16_2_1_4_BiomassBurningCH4 = (
     return zeroCH4.named('ELUC,g=ch4,j,y');
   }
 
-  const ch4FromBurnings = activities
-    .filter(isLandClearingActivity)
-    .map((activity) => {
-      const {
-        massCH4FromBiomassBurningTonnesPerHectare:
-          massCH4FromBiomassBurningPerHectare,
-        areaBurntHectares: areaBurnt,
-      } = activity;
+  const ch4FromBurnings = activities.map((activity) => {
+    const {
+      massCH4FromBiomassBurningTonnesPerHectare:
+        massCH4FromBiomassBurningPerHectare,
+      areaBurntHectares: areaBurnt,
+    } = activity;
 
-      return massCH4FromBiomassBurningPerHectare
-        .multiply(areaBurnt)
-        .reference('16.2.1.4 (1)');
-    });
+    return massCH4FromBiomassBurningPerHectare
+      .multiply(areaBurnt)
+      .reference('16.2.1.4 (1)');
+  });
 
   return sum(ch4FromBurnings, zeroCH4).named('ELUC,g=ch4,j,y');
 };
