@@ -11,6 +11,7 @@
       "prerelease": true,
       "versioning": "prerelease",
       "prerelease-type": "beta",
+      "release-as": "1.2.0",
       "skip-github-release": true
     },
     "packages/calculator-units": {
