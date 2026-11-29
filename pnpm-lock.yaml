@@ -286,8 +286,8 @@ importers:
         specifier: ^4.6.7
         version: 4.6.7
       zod-openapi:
-        specifier: ^6.0.2
-        version: 6.0.2(zod@4.6.7)
+        specifier: ^6.0.3
+        version: 6.0.3(zod@4.6.7)
     devDependencies:
       '@aginnovationaustralia/eslint-plugin-emissions-calculators':
         specifier: workspace:*
@@ -4300,8 +4300,8 @@ packages:
     resolution: {integrity: sha512-rVksvsnNCdJ/ohGc6xgPwyN8eheCxsiLM8mxuE/t/mOVqJewPuO1miLpTHQiRgTKCLexL4MeAFVagts7HmNZ2Q==}
     engines: {node: '>=10'}
 
-  zod-openapi@6.0.2:
-    resolution: {integrity: sha512-SwC5Ppi2ov8WimzNWP/XK95VqPyLDzxPYj10HgNPzhZH9gO7zx0sxdYL9eq7wOADHx1JddOApjhYDmMWQvnVnw==}
+  zod-openapi@6.0.3:
+    resolution: {integrity: sha512-eeXaDnKkQoMiDyz3JGZ90ACQt8BZhhT+62/kU2fELNFN50CQu/gXZRMUfpNdcvty3o38koV5U/2Xv3I93dPFGw==}
     engines: {node: '>=22.14.0'}
     peerDependencies:
       zod: ^4.0.0
@@ -8541,7 +8541,7 @@ snapshots:
 
   yocto-queue@0.1.0: {}
 
-  zod-openapi@6.0.2(zod@4.6.7):
+  zod-openapi@6.0.3(zod@4.6.7):
     dependencies:
       zod: 4.6.7
 
