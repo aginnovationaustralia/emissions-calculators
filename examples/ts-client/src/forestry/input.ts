@@ -311,6 +311,9 @@ const landUseChangeActivityMethod1: PlantationForestryInput = {
   carbonMassInTreesPreviousYearTonnesPerHectare: { value: 100 },
   carbonMassInDebrisCurrentYearTonnesPerHectare: { value: 10.5 },
   carbonMassInDebrisPreviousYearTonnesPerHectare: { value: 10 },
+  massCH4FromBiomassBurningTonnesPerHectare: { value: 0.01 },
+  massN2OFromBiomassBurningTonnesPerHectare: { value: 0.001 },
+  areaBurntHectares: { value: 2 },
   carbonMassOfWoodProducts: carbonMassOfWoodProductsMethod1,
 };
 

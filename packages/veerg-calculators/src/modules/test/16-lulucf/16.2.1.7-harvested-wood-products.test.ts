@@ -70,6 +70,9 @@ const getCalculatorInput = (
     carbonMassInTreesPreviousYearTonnesPerHectare: nv(0),
     carbonMassInDebrisCurrentYearTonnesPerHectare: nv(0),
     carbonMassInDebrisPreviousYearTonnesPerHectare: nv(0),
+    areaBurntHectares: nv(0),
+    massCH4FromBiomassBurningTonnesPerHectare: nv(0),
+    massN2OFromBiomassBurningTonnesPerHectare: nv(0),
   };
 
   const lulucfInput: LULUCFParentInput = {

@@ -73,6 +73,38 @@ export const LandUseChangeActivityBaseInputSchema = object({
     },
     (s) => s.min(0),
   ),
+  massCH4FromBiomassBurningTonnesPerHectare: numberInput(
+    (val) => massPerArea('CH4', tonnesPerHectareToKgPerSquareMetres(val)),
+    {
+      name: 'Eg=ch4,i,j,y',
+      description:
+        'Mass CH4 from biomass burning. Derived from FullCAM output.',
+      method: '2',
+      modules: [LAND_USE_16_2],
+    },
+    (s) => s.min(0),
+  ),
+  massN2OFromBiomassBurningTonnesPerHectare: numberInput(
+    (val) => massPerArea('N2O', tonnesPerHectareToKgPerSquareMetres(val)),
+    {
+      name: 'Eg=n2o,i,j,y',
+      description:
+        'Mass N2O from biomass burning. Derived from FullCAM output.',
+      method: '2',
+      modules: [LAND_USE_16_2],
+    },
+    (s) => s.min(0),
+  ),
+
+  areaBurntHectares: numberInput(
+    (val) => area(hectaresToSquareMetres(val)),
+    {
+      name: 'ag,i,j,y',
+      description: 'Area burnt. Derived from FullCAM output.',
+      modules: [LAND_USE_16_2],
+    },
+    (s) => s.min(0),
+  ),
 });
 
 const LandUseLandClearingBaseInputSchema =
@@ -83,39 +115,6 @@ const LandUseLandClearingBaseInputSchema =
       description: 'IBRA7 region of the activity area',
       modules: [LAND_USE_16_2, N_SOIL_LOSS_16_3, N_LEACHING_16_4],
     }),
-
-    massCH4FromBiomassBurningTonnesPerHectare: numberInput(
-      (val) => massPerArea('CH4', tonnesPerHectareToKgPerSquareMetres(val)),
-      {
-        name: 'Eg=ch4,i,j,y',
-        description:
-          'Mass CH4 from biomass burning. Derived from FullCAM output.',
-        method: '2',
-        modules: [LAND_USE_16_2],
-      },
-      (s) => s.min(0),
-    ),
-    massN2OFromBiomassBurningTonnesPerHectare: numberInput(
-      (val) => massPerArea('N2O', tonnesPerHectareToKgPerSquareMetres(val)),
-      {
-        name: 'Eg=n2o,i,j,y',
-        description:
-          'Mass N2O from biomass burning. Derived from FullCAM output.',
-        method: '2',
-        modules: [LAND_USE_16_2],
-      },
-      (s) => s.min(0),
-    ),
-
-    areaBurntHectares: numberInput(
-      (val) => area(hectaresToSquareMetres(val)),
-      {
-        name: 'ag,i,j,y',
-        description: 'Area burnt. Derived from FullCAM output.',
-        modules: [LAND_USE_16_2],
-      },
-      (s) => s.min(0),
-    ),
   });
 
 const carbonMassOfWoodProductsFromFullCAMSchema = z

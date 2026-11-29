@@ -26,6 +26,12 @@ const carbonMassFields = (keyFields: FullCAMOutputKeyFields) => ({
   carbonMassInTreesPreviousYearTonnesPerHectare: nv(
     keyFields.carbonMassInTreesPerHectarePrevYear,
   ),
+  massCH4FromBiomassBurningTonnesPerHectare: nv(
+    keyFields.ch4FromBiomassBurningPerHectare,
+  ),
+  massN2OFromBiomassBurningTonnesPerHectare: nv(
+    keyFields.n2oFromBiomassBurningPerHectare,
+  ),
 });
 /**
  * Maps FullCAM simulation output into the emissions package `landUse` shape. The key values that can be extracted from the
@@ -60,6 +66,9 @@ export function generateLulucfInput(
                 ),
                 calculationMethod: '1',
               },
+              areaBurntHectares: nv(input.areaHectares),
+              massCH4FromBiomassBurningTonnesPerHectare: nv(0),
+              massN2OFromBiomassBurningTonnesPerHectare: nv(0),
             };
 
             baseActivities.push(farmForestryEvent);
@@ -125,6 +134,7 @@ export function generateLulucfInput(
           const regenEvent: HumanInducedNationalRegenerationInput = {
             type: 'humanInducedNaturalRegeneration',
             activityAreaHectares: nv(input.areaHectares),
+            areaBurntHectares: nv(input.areaHectares),
             ...carbonMassFields(keyFields),
           };
 
@@ -135,6 +145,7 @@ export function generateLulucfInput(
         const regenEvent: HumanInducedNationalRegenerationInput = {
           type: 'humanInducedNaturalRegeneration',
           activityAreaHectares: nv(input.areaHectares),
+          areaBurntHectares: nv(input.areaHectares),
           ...carbonMassFields(keyFields),
         };
 
