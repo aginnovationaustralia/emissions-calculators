@@ -1,8 +1,8 @@
 {
   "openapi": "3.2.0",
   "info": {
-    "title": "AIA VEERG Emissions Calculator API - sugar",
-    "version": "1.1.0",
+    "title": "AIA VEERG Emissions Calculator API - rice",
+    "version": "1.2.0",
     "description": "Emissions Calculators for various farming activities, implementing the VEERG guidance and methodology",
     "contact": {
       "name": "AIA",
@@ -16,22 +16,22 @@
   },
   "servers": [
     {
-      "url": "https://emissionscalculator-mtls.production.aiaapi.com/veerg/1.1.0",
+      "url": "https://emissionscalculator-mtls.production.aiaapi.com/veerg/1.2.0",
       "description": "Production Server"
     }
   ],
   "tags": [
     {
       "name": "AIA VEERG Emissions Calculators",
-      "description": "AIA VEERG Emissions Calculator API - sugar"
+      "description": "AIA VEERG Emissions Calculator API - rice"
     }
   ],
   "paths": {
-    "/sugar": {
+    "/rice": {
       "post": {
-        "summary": "Perform sugar calculation",
+        "summary": "Perform rice calculation",
         "description": "Retrieve a simple JSON response",
-        "operationId": "post-sugar",
+        "operationId": "post-rice",
         "deprecated": false,
         "tags": [
           "emissions-calculators"
@@ -2150,18 +2150,124 @@
                               ],
                               "additionalProperties": false,
                               "x-units": "0-1"
+                            },
+                            "areaSownHectares": {
+                              "description": "Annual area of rice cultivation under water regime during the growing season under the specified water regime and organic amendment conditions. (hectares)",
+                              "x-modules": [
+                                "7.1"
+                              ],
+                              "type": "object",
+                              "properties": {
+                                "value": {
+                                  "$ref": "#/components/schemas/NonNegativeNumberInput"
+                                },
+                                "quality": {
+                                  "default": {},
+                                  "$ref": "#/components/schemas/QualityTable"
+                                }
+                              },
+                              "required": [
+                                "value"
+                              ],
+                              "additionalProperties": false,
+                              "x-units": "hectares"
+                            },
+                            "preSeasonWaterRegimeType": {
+                              "description": "The type of pre-season water regime for this rice crop.",
+                              "type": "string",
+                              "enum": [
+                                "Non flooded pre-season <180 days",
+                                "Non flooded pre-season >180 days",
+                                "Non-flooded pre-season >365 days",
+                                "Flooded pre-season >30 days"
+                              ]
+                            },
+                            "waterRegimeType": {
+                              "description": "The type of water regime for this rice crop",
+                              "$ref": "#/components/schemas/RiceCultivationSeasonWaterRegimeType"
+                            },
+                            "organicAmendments": {
+                              "description": "Any organic amendments that were applied to this rice crop. This can be omitted if only inorganic fertilisers were applied to the crop.\n        Some amendments included here (like 'Farm yard manure') may overlap with chapter 5.2 Organic Fertiliser.\n        Make sure that fertilisers.organic.applications includes all organic fertilisers that were applied to the crop.",
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "description": "The type of organic amendment applied.",
+                                    "$ref": "#/components/schemas/RiceCultivationOrganicAmendmentType"
+                                  },
+                                  "rateOfApplicationTonnesPerHectare": {
+                                    "description": "The rate of application of this organic amendment. For straw, this should be measured in dry weight. Everything else should be given in terms of fresh weight. (tonnes organic amendment per hectare)",
+                                    "x-modules": [
+                                      "7.1"
+                                    ],
+                                    "type": "object",
+                                    "properties": {
+                                      "value": {
+                                        "$ref": "#/components/schemas/NonNegativeNumberInput"
+                                      },
+                                      "quality": {
+                                        "default": {},
+                                        "$ref": "#/components/schemas/QualityTable"
+                                      }
+                                    },
+                                    "required": [
+                                      "value"
+                                    ],
+                                    "additionalProperties": false,
+                                    "x-units": "tonnes organic amendment per hectare"
+                                  }
+                                },
+                                "required": [
+                                  "type",
+                                  "rateOfApplicationTonnesPerHectare"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "cultivationPeriodDays": {
+                              "description": "Duration this rice crop was under cultivation (days)",
+                              "x-modules": [
+                                "7.1"
+                              ],
+                              "type": "object",
+                              "properties": {
+                                "value": {
+                                  "$ref": "#/components/schemas/MinOneNumberInput"
+                                },
+                                "quality": {
+                                  "default": {},
+                                  "$ref": "#/components/schemas/QualityTable"
+                                }
+                              },
+                              "required": [
+                                "value"
+                              ],
+                              "additionalProperties": false,
+                              "x-units": "days"
                             }
                           },
                           "required": [
                             "totalYieldKilograms",
                             "residues",
-                            "fractionOfAnnualCropBurnt"
+                            "fractionOfAnnualCropBurnt",
+                            "areaSownHectares",
+                            "preSeasonWaterRegimeType",
+                            "waterRegimeType",
+                            "cultivationPeriodDays"
                           ],
                           "additionalProperties": false
                         },
                         "fertiliser": {
                           "type": "object",
                           "properties": {
+                            "productionSystem": {
+                              "description": "Production system of the rice crop",
+                              "x-modules": [
+                                "5.1"
+                              ],
+                              "$ref": "#/components/schemas/RiceProductionSystem"
+                            },
                             "inorganic": {
                               "type": "object",
                               "properties": {
@@ -2687,6 +2793,7 @@
                             }
                           },
                           "required": [
+                            "productionSystem",
                             "inorganic",
                             "organic"
                           ],
@@ -2728,7 +2835,7 @@
                   "type": "object",
                   "properties": {
                     "scope1": {
-                      "$ref": "#/components/schemas/GrainsScope1OutputPlusLULUCF"
+                      "$ref": "#/components/schemas/RiceScope1OutputPlusLULUCF"
                     },
                     "scope2": {
                       "$ref": "#/components/schemas/Scope2Output"
@@ -2743,10 +2850,10 @@
                         "properties": {
                           "id": {
                             "type": "string",
-                            "description": "Unique identifier for this Sugar activity"
+                            "description": "Unique identifier for this Rice activity"
                           },
                           "scope1": {
-                            "$ref": "#/components/schemas/GrainsScope1Output"
+                            "$ref": "#/components/schemas/RiceScope1Output"
                           },
                           "scope2": {
                             "$ref": "#/components/schemas/Scope2Output"
@@ -2779,7 +2886,7 @@
                           "intensities": {
                             "type": "object",
                             "properties": {
-                              "totalSugarCaneKilograms": {
+                              "riceHarvestedKilograms": {
                                 "type": "object",
                                 "properties": {
                                   "value": {
@@ -2790,9 +2897,9 @@
                                   "value"
                                 ],
                                 "additionalProperties": false,
-                                "description": "The amount of sugarcane used for intensities, in kg. It is either the total yield or amount sold, depending on the inputs that were supplied."
+                                "description": "Rice harvested in kg"
                               },
-                              "sugarCaneIntensity": {
+                              "riceIntensity": {
                                 "type": "object",
                                 "properties": {
                                   "value": {
@@ -2803,12 +2910,12 @@
                                   "value"
                                 ],
                                 "additionalProperties": false,
-                                "description": "Sugar emissions intensity for this activity, in kg-CO2e/kg sugarcane"
+                                "description": "Rice emissions intensity for this activity, in kg-CO2e/kg rice"
                               }
                             },
                             "required": [
-                              "totalSugarCaneKilograms",
-                              "sugarCaneIntensity"
+                              "riceHarvestedKilograms",
+                              "riceIntensity"
                             ],
                             "additionalProperties": false
                           }
@@ -2822,7 +2929,7 @@
                           "intensities"
                         ],
                         "additionalProperties": false,
-                        "description": "Intermediate emissions calculation output for the Sugar calculator"
+                        "description": "Intermediate emissions calculation output for the Rice calculator"
                       }
                     },
                     "net": {
@@ -2850,7 +2957,7 @@
                     "intensities": {
                       "type": "object",
                       "properties": {
-                        "totalSugarCaneKilograms": {
+                        "riceHarvestedKilograms": {
                           "type": "object",
                           "properties": {
                             "value": {
@@ -2861,9 +2968,9 @@
                             "value"
                           ],
                           "additionalProperties": false,
-                          "description": "The amount of sugarcane used for intensities, in kg. It is either the total yield or amount sold, depending on the inputs that were supplied."
+                          "description": "Rice harvested in kg"
                         },
-                        "sugarCaneExcludingLULUCF": {
+                        "riceExcludingLULUCF": {
                           "type": "object",
                           "properties": {
                             "value": {
@@ -2874,9 +2981,9 @@
                             "value"
                           ],
                           "additionalProperties": false,
-                          "description": "Sugar emissions intensity excluding LULUCF, in kg-CO2e/kg sugarcane"
+                          "description": "Rice emissions intensity excluding LULUCF, in kg-CO2e/kg rice"
                         },
-                        "sugarCaneIncludingLULUCF": {
+                        "riceIncludingLULUCF": {
                           "type": "object",
                           "properties": {
                             "value": {
@@ -2887,13 +2994,13 @@
                             "value"
                           ],
                           "additionalProperties": false,
-                          "description": "Sugar emissions intensity including LULUCF, in kg-CO2e/kg sugarcane"
+                          "description": "Rice emissions intensity including LULUCF, in kg-CO2e/kg rice"
                         }
                       },
                       "required": [
-                        "totalSugarCaneKilograms",
-                        "sugarCaneExcludingLULUCF",
-                        "sugarCaneIncludingLULUCF"
+                        "riceHarvestedKilograms",
+                        "riceExcludingLULUCF",
+                        "riceIncludingLULUCF"
                       ],
                       "additionalProperties": false
                     }
@@ -2907,7 +3014,7 @@
                     "intensities"
                   ],
                   "additionalProperties": false,
-                  "description": "Emissions calculation output for the Sugar calculator"
+                  "description": "Emissions calculation output for the Rice calculator"
                 }
               }
             }
@@ -6873,6 +6980,40 @@
           "Boreal dry",
           "dry",
           "wet"
+        ]
+      },
+      "RiceCultivationSeasonWaterRegimeType": {
+        "type": "string",
+        "enum": [
+          "Paddy rotation",
+          "Fallow without flooding in previous year",
+          "Continuously flooded",
+          "Single drainage period",
+          "Multiple drainage periods",
+          "Regular rainfed",
+          "Drought prone",
+          "Deep water"
+        ]
+      },
+      "RiceCultivationOrganicAmendmentType": {
+        "type": "string",
+        "enum": [
+          "Straw incorporated shortly (<30 days) before cultivation",
+          "Straw incorporated long (>30 days) before cultivation",
+          "Compost",
+          "Farm yard manure",
+          "Green manure"
+        ]
+      },
+      "MinOneNumberInput": {
+        "type": "number",
+        "minimum": 1
+      },
+      "RiceProductionSystem": {
+        "type": "string",
+        "enum": [
+          "Rice (continuous flooding)",
+          "Rice (single and multiple drainage, or alternate wetting and drying)"
         ]
       },
       "InorganicFertiliserType": {
@@ -15304,7 +15445,7 @@
           "Other organic fertiliser"
         ]
       },
-      "GrainsScope1OutputPlusLULUCF": {
+      "RiceScope1OutputPlusLULUCF": {
         "type": "object",
         "properties": {
           "totalCO2": {
@@ -15979,6 +16120,25 @@
                 "2": "#/components/schemas/OutputMethod2"
               }
             }
+          },
+          "riceCultivationCH4": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OutputMethod1"
+              },
+              {
+                "$ref": "#/components/schemas/OutputMethod2"
+              }
+            ],
+            "description": "CH4 emissions from rice cultivation, in tonnes-CO2e",
+            "type": "object",
+            "discriminator": {
+              "propertyName": "method",
+              "mapping": {
+                "1": "#/components/schemas/OutputMethod1",
+                "2": "#/components/schemas/OutputMethod2"
+              }
+            }
           }
         },
         "required": [
@@ -16018,7 +16178,8 @@
           "savannaFireWoodyCarbonStocksCO2e",
           "savannaFireBiomassBurningCO2e",
           "perennialWoodyCropsRemovalsCO2",
-          "perennialWoodyCropsEmissionsCO2"
+          "perennialWoodyCropsEmissionsCO2",
+          "riceCultivationCH4"
         ],
         "additionalProperties": false,
         "description": "Scope 1 greenhouse gas emissions are the emissions released to the atmosphere as a direct result of an activity, in tonnes-CO2e (tonnes of carbon dioxide equivalent)"
@@ -16487,7 +16648,7 @@
         "additionalProperties": false,
         "description": "Scope 3 emissions are indirect greenhouse gas emissions other than scope 2 emissions that are generated in the wider economy, in tonnes-CO2e (tonnes of carbon dioxide equivalent)"
       },
-      "GrainsScope1Output": {
+      "RiceScope1Output": {
         "type": "object",
         "properties": {
           "totalCO2": {
@@ -16953,6 +17114,25 @@
                 "2": "#/components/schemas/OutputMethod2"
               }
             }
+          },
+          "riceCultivationCH4": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OutputMethod1"
+              },
+              {
+                "$ref": "#/components/schemas/OutputMethod2"
+              }
+            ],
+            "description": "CH4 emissions from rice cultivation, in tonnes-CO2e",
+            "type": "object",
+            "discriminator": {
+              "propertyName": "method",
+              "mapping": {
+                "1": "#/components/schemas/OutputMethod1",
+                "2": "#/components/schemas/OutputMethod2"
+              }
+            }
           }
         },
         "required": [
@@ -16981,7 +17161,8 @@
           "solidWasteCO2",
           "solidWasteCH4",
           "solidWasteN2O",
-          "refrigerantHFCs"
+          "refrigerantHFCs",
+          "riceCultivationCH4"
         ],
         "additionalProperties": false,
         "description": "Scope 1 greenhouse gas emissions are the emissions released to the atmosphere as a direct result of an activity, in tonnes-CO2e (tonnes of carbon dioxide equivalent)"
