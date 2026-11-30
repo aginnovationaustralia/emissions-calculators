@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/aginnovationaustralia/emissions-calculators/compare/veerg-calculators-v1.1.0-beta.4...veerg-calculators-v1.2.0) (2026-11-30)
+
+
+### Features
+
+* **calculators:** allow biomass burning on all land use activities ([#339](https://github.com/aginnovationaustralia/emissions-calculators/issues/339)) ([d262145](https://github.com/aginnovationaustralia/emissions-calculators/commit/d26214528550861e2cec1b6641df2a31b0af7641))
+
 ## [1.1.0-beta.4](https://github.com/aginnovationaustralia/emissions-calculators/compare/veerg-calculators-v1.1.0-beta.3...veerg-calculators-v1.1.0-beta.4) (2026-11-26)
 
 
