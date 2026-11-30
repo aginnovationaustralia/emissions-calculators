@@ -16,13 +16,9 @@ To deliver on the program’s objectives and ensure the Code remains consistent 
 
 If a user needs to adapt the Code to ensure it is compatible with their own platform or product, it is recommended that they first contact AIA to discuss any deviations required from the original Code.
 
-On 19 October 2026, AIA released a beta-version of the open-source code aligned to the soft-release version of the Australian Government's Voluntary Emissions Estimation and Reporting Guidelines. The Guidelines-aligned code is published as the [`@aginnovationaustralia/veerg-calculators`](./packages/veerg-calculators/README.md) package. Users of the previous calculations code and GAF can transfer to the Guidelines-aligned code at their own pace, see [Choosing a package](#choosing-a-package).
+On 30 November 2026, the Australian Government officially released the new [Voluntary Emissions Estimation and Reporting Guidelines](https://www.dcceew.gov.au/climate-change/emissions-reporting/voluntary-emissions-estimation-reporting-standards) for agriculture, fisheries and forestry. AIA’s NPM package implements these Guidelines.
 
-The beta period is designed to help users prepare for the new Guidelines. We encourage code users to get familiar with the Guidelines and review AIA's [Documentation Site](https://docs.aiaplatform.com.au) to view the new NPM-package implemented in practice and access support information. The Guidelines are available to anyone on request by emailing Ag.Land-EmissionsReduction@dcceew.gov.au. Under the grant program, AIA also provides free API access to the EAP calculation engine.
-
-As users test the code, we anticipate making further updates in response to feedback.
-
-Further information on the timing and release sequence for the Guidelines is available on the [Department of Climate Change, Energy, the Environment and Water's website](https://www.dcceew.gov.au/climate-change/emissions-reporting/voluntary-emissions-estimation-reporting-standards).
+Users of the previous [@aginnovationaustralia/emissions-calculators](https://www.npmjs.com/package/@aginnovationaustralia/emissions-calculators) package can move to the new Guidelines at their own pace. However, we encourage you to learn about the Guidelines by visiting AIA’s Documentation Site, where you can see the new NPM package implemented in practice and access support information. AIA also provides free API access to our EAP calculation engine under the grant program.
 
 <p align='center'>
   <a href='https://aginnovationaustralia.com.au'>
