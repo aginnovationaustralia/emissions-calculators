@@ -49,8 +49,7 @@ import { SugarOutputSchema } from '@/calculators/Sugar/types/output';
 import { ViticultureOutputSchema } from '@/calculators/Viticulture/types/output';
 import { WildCatchFisheriesInputSchema } from '@/calculators/WildCatchFisheries/types/input';
 import { WildCatchFisheriesOutputSchema } from '@/calculators/WildCatchFisheries/types/output';
-import { FullCAMInputsSchema } from '@/fullcam/input';
-import { LULUCFInputSchema } from '@/modules';
+import { FullCAMInputsSchema, FullCAMResultsSchema } from '@/fullcam/input';
 
 import * as z from 'zod';
 import {
@@ -105,7 +104,7 @@ const endpoints: Record<CalculatorNames | 'fullcam', Endpoint> = {
   },
   fullcam: {
     inputSchema: FullCAMInputsSchema,
-    outputSchema: LULUCFInputSchema,
+    outputSchema: FullCAMResultsSchema,
     outputIO: 'input',
   },
   grains: {
