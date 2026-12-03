@@ -30,7 +30,7 @@
     "/feedlot": {
       "post": {
         "summary": "Perform feedlot calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "A dedicated calculator for beef feedlot, based on the module map in VEERG 2.1",
         "operationId": "post-feedlot",
         "deprecated": false,
         "tags": [

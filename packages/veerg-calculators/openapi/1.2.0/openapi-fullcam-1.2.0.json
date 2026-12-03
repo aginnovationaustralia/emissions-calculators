@@ -30,7 +30,7 @@
     "/fullcam": {
       "post": {
         "summary": "Perform fullcam calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "This calculator makes it easier for a user to run a FullCAM simulation and access the results in a format ready to be submitted to the VEERG LULUCF modules in chapter 16. Many of these chapters require input values that can only be sourced from FullCAM results. This calculator allows you to submit a simplified description of your land use activities. These are submitted to the FullCAM API for you, and the key output values needed for VEERG are extracted for you. This approach is only suitable when land use activities are fairly simple. For more complex scenarios, users must use FullCAM themselves directly",
         "operationId": "post-fullcam",
         "deprecated": false,
         "tags": [

@@ -30,7 +30,7 @@
     "/all-modules": {
       "post": {
         "summary": "Perform all-modules calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "This calculator offers access to the full scope of the VEERG methodology in a single request. It is a useful building block and can support a wide range of use cases. The module maps in chapter 2 of VEERG provide a set of expected modules for specific industries, but require you to consider all other modules if they are material for your operation. This calculator allows that to happen",
         "operationId": "post-all-modules",
         "deprecated": false,
         "tags": [
@@ -14364,7 +14364,7 @@
     "/aquaculture": {
       "post": {
         "summary": "Perform aquaculture calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "A dedicated calculator for aquaculture, based on the module map in VEERG 2.11, but then optimised so that inputs and options are relevant to aquaculture activities",
         "operationId": "post-aquaculture",
         "deprecated": false,
         "tags": [
@@ -17496,7 +17496,7 @@
     "/beef": {
       "post": {
         "summary": "Perform beef calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "A dedicated calculator for beef pasture range and paddock, based on the module map in VEERG 2.2",
         "operationId": "post-beef",
         "deprecated": false,
         "tags": [
@@ -20712,7 +20712,7 @@
     "/cotton": {
       "post": {
         "summary": "Perform cotton calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "A dedicated calculator for cotton, based on the module map for cropping in VEERG 2.3, but then optimised so that inputs and options are relevant to cotton activities",
         "operationId": "post-cotton",
         "deprecated": false,
         "tags": [
@@ -24427,7 +24427,7 @@
     "/cropping": {
       "post": {
         "summary": "Perform cropping calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "A dedicated calculator for cropping, based on the module map for cropping in VEERG 2.3",
         "operationId": "post-cropping",
         "deprecated": false,
         "tags": [
@@ -28756,7 +28756,7 @@
     "/dairy": {
       "post": {
         "summary": "Perform dairy calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "A dedicated calculator for dairy, based on the module map in VEERG 2.4",
         "operationId": "post-dairy",
         "deprecated": false,
         "tags": [
@@ -39270,7 +39270,7 @@
     "/feedlot": {
       "post": {
         "summary": "Perform feedlot calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "A dedicated calculator for beef feedlot, based on the module map in VEERG 2.1",
         "operationId": "post-feedlot",
         "deprecated": false,
         "tags": [
@@ -43217,7 +43217,7 @@
     "/forestry": {
       "post": {
         "summary": "Perform forestry calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "A dedicated calculator for forestry, based on the module map in VEERG 2.12",
         "operationId": "post-forestry",
         "deprecated": false,
         "tags": [
@@ -45098,7 +45098,7 @@
     "/fullcam": {
       "post": {
         "summary": "Perform fullcam calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "This calculator makes it easier for a user to run a FullCAM simulation and access the results in a format ready to be submitted to the VEERG LULUCF modules in chapter 16. Many of these chapters require input values that can only be sourced from FullCAM results. This calculator allows you to submit a simplified description of your land use activities. These are submitted to the FullCAM API for you, and the key output values needed for VEERG are extracted for you. This approach is only suitable when land use activities are fairly simple. For more complex scenarios, users must use FullCAM themselves directly",
         "operationId": "post-fullcam",
         "deprecated": false,
         "tags": [
@@ -47406,7 +47406,7 @@
     "/grains": {
       "post": {
         "summary": "Perform grains calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "A dedicated calculator for grains, based on the module map for cropping in VEERG 2.3, but then optimised so that inputs and options are relevant to grains activities",
         "operationId": "post-grains",
         "deprecated": false,
         "tags": [
@@ -49777,7 +49777,7 @@
     "/horticulture": {
       "post": {
         "summary": "Perform horticulture calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "A dedicated calculator for horticulture, based on the module map in VEERG 2.9",
         "operationId": "post-horticulture",
         "deprecated": false,
         "tags": [
@@ -53263,7 +53263,7 @@
     "/other-livestock": {
       "post": {
         "summary": "Perform other-livestock calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "A dedicated calculator for other livestock, based on the module map in VEERG 2.8",
         "operationId": "post-other-livestock",
         "deprecated": false,
         "tags": [
@@ -58233,7 +58233,7 @@
     "/pigs": {
       "post": {
         "summary": "Perform pigs calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "A dedicated calculator for pigs, based on the module map in VEERG 2.7",
         "operationId": "post-pigs",
         "deprecated": false,
         "tags": [
@@ -61757,7 +61757,7 @@
     "/post-production": {
       "post": {
         "summary": "Perform post-production calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "A dedicated calculator for post-production, based on the module map in VEERG 2.13",
         "operationId": "post-post-production",
         "deprecated": false,
         "tags": [
@@ -65101,7 +65101,7 @@
     "/poultry": {
       "post": {
         "summary": "Perform poultry calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "A dedicated calculator for poultry, based on the module map in VEERG 2.16",
         "operationId": "post-poultry",
         "deprecated": false,
         "tags": [
@@ -70176,7 +70176,7 @@
     "/rice": {
       "post": {
         "summary": "Perform rice calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "A dedicated calculator for rice, based on the module map for cropping in VEERG 2.3, but then optimised so that inputs and options are relevant to rice activities",
         "operationId": "post-rice",
         "deprecated": false,
         "tags": [
@@ -73174,7 +73174,7 @@
     "/sheep": {
       "post": {
         "summary": "Perform sheep calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "A dedicated calculator for sheep, based on the module map in VEERG 2.5",
         "operationId": "post-sheep",
         "deprecated": false,
         "tags": [
@@ -77736,7 +77736,7 @@
     "/sugar": {
       "post": {
         "summary": "Perform sugar calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "A dedicated calculator for sugar, based on the module map for cropping in VEERG 2.3, but then optimised so that inputs and options are relevant to sugar activities",
         "operationId": "post-sugar",
         "deprecated": false,
         "tags": [
@@ -80627,7 +80627,7 @@
     "/viticulture": {
       "post": {
         "summary": "Perform viticulture calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "A dedicated calculator for viticulture, based on the module map in VEERG 2.10",
         "operationId": "post-viticulture",
         "deprecated": false,
         "tags": [
@@ -83927,7 +83927,7 @@
     "/wild-catch-fisheries": {
       "post": {
         "summary": "Perform wild-catch-fisheries calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "A dedicated calculator for wild catch fisheries, based on the module map in VEERG 2.12, but then optimised so that inputs and options are relevant to wild catch fisheries activities",
         "operationId": "post-wild-catch-fisheries",
         "deprecated": false,
         "tags": [

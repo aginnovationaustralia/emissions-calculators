@@ -30,7 +30,7 @@
     "/horticulture": {
       "post": {
         "summary": "Perform horticulture calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "A dedicated calculator for horticulture, based on the module map in VEERG 2.9",
         "operationId": "post-horticulture",
         "deprecated": false,
         "tags": [
