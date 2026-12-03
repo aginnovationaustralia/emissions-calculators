@@ -30,7 +30,7 @@
     "/sheep": {
       "post": {
         "summary": "Perform sheep calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "A dedicated calculator for sheep, based on the module map in VEERG 2.5",
         "operationId": "post-sheep",
         "deprecated": false,
         "tags": [

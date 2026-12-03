@@ -30,7 +30,7 @@
     "/aquaculture": {
       "post": {
         "summary": "Perform aquaculture calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "A dedicated calculator for aquaculture, based on the module map in VEERG 2.11, but then optimised so that inputs and options are relevant to aquaculture activities",
         "operationId": "post-aquaculture",
         "deprecated": false,
         "tags": [

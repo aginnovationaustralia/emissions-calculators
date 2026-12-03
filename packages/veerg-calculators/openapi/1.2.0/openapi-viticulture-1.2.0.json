@@ -30,7 +30,7 @@
     "/viticulture": {
       "post": {
         "summary": "Perform viticulture calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "A dedicated calculator for viticulture, based on the module map in VEERG 2.10",
         "operationId": "post-viticulture",
         "deprecated": false,
         "tags": [

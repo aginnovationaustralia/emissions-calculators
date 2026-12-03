@@ -30,7 +30,7 @@
     "/post-production": {
       "post": {
         "summary": "Perform post-production calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "A dedicated calculator for post-production, based on the module map in VEERG 2.13",
         "operationId": "post-post-production",
         "deprecated": false,
         "tags": [

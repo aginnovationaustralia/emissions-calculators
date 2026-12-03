@@ -30,7 +30,7 @@
     "/forestry": {
       "post": {
         "summary": "Perform forestry calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "A dedicated calculator for forestry, based on the module map in VEERG 2.12",
         "operationId": "post-forestry",
         "deprecated": false,
         "tags": [

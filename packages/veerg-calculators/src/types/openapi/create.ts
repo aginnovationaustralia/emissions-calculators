@@ -65,6 +65,7 @@ type OpenAPIObject = oas32.OpenAPIObject;
 type Endpoint = {
   inputSchema: z.ZodType;
   outputSchema: z.ZodType;
+  description: string;
   /** Render the response in 'input' mode, for endpoints that return data shaped as calculator input */
   outputIO?: 'input' | 'output';
 };
@@ -73,87 +74,128 @@ const endpoints: Record<CalculatorNames | 'fullcam', Endpoint> = {
   'all-modules': {
     inputSchema: AllModulesInputSchema,
     outputSchema: AllModulesOutputSchema,
+    description:
+      'This calculator offers access to the full scope of the VEERG methodology in a single request. It is a useful building block and can support a wide range of use cases. The module maps in chapter 2 of VEERG provide a set of expected modules for specific industries, but require you to consider all other modules if they are material for your operation. This calculator allows that to happen',
   },
   aquaculture: {
     inputSchema: AquacultureInputSchema,
     outputSchema: AquacultureOutputSchema,
+    description:
+      'A dedicated calculator for aquaculture, based on the module map in VEERG 2.11, but then optimised so that inputs and options are relevant to aquaculture activities',
   },
   beef: {
     inputSchema: BeefInputSchema,
     outputSchema: BeefOutputSchema,
+    description:
+      'A dedicated calculator for beef pasture range and paddock, based on the module map in VEERG 2.2',
   },
   cotton: {
     inputSchema: CottonInputSchema,
     outputSchema: CottonOutputSchema,
+    description:
+      'A dedicated calculator for cotton, based on the module map for cropping in VEERG 2.3, but then optimised so that inputs and options are relevant to cotton activities',
   },
   cropping: {
     inputSchema: CroppingInputSchema,
     outputSchema: CroppingOutputSchema,
+    description:
+      'A dedicated calculator for cropping, based on the module map for cropping in VEERG 2.3',
   },
   dairy: {
     inputSchema: DairyInputSchema,
     outputSchema: DairyOutputSchema,
+    description:
+      'A dedicated calculator for dairy, based on the module map in VEERG 2.4',
   },
   feedlot: {
     inputSchema: FeedlotInputSchema,
     outputSchema: FeedlotOutputSchema,
+    description:
+      'A dedicated calculator for beef feedlot, based on the module map in VEERG 2.1',
   },
   forestry: {
     inputSchema: ForestryInputSchema,
     outputSchema: ForestryOutputSchema,
+    description:
+      'A dedicated calculator for forestry, based on the module map in VEERG 2.12',
   },
   fullcam: {
     inputSchema: FullCAMInputsSchema,
     outputSchema: FullCAMResultsSchema,
     outputIO: 'input',
+    description:
+      'This calculator makes it easier for a user to run a FullCAM simulation and access the results in a format ready to be submitted to the VEERG LULUCF modules in chapter 16. Many of these chapters require input values that can only be sourced from FullCAM results. This calculator allows you to submit a simplified description of your land use activities. These are submitted to the FullCAM API for you, and the key output values needed for VEERG are extracted for you. This approach is only suitable when land use activities are fairly simple. For more complex scenarios, users must use FullCAM themselves directly',
   },
   grains: {
     inputSchema: GrainsInputSchema,
     outputSchema: GrainsOutputSchema,
+    description:
+      'A dedicated calculator for grains, based on the module map for cropping in VEERG 2.3, but then optimised so that inputs and options are relevant to grains activities',
   },
+
   horticulture: {
     inputSchema: HorticultureInputSchema,
     outputSchema: HorticultureOutputSchema,
+    description:
+      'A dedicated calculator for horticulture, based on the module map in VEERG 2.9',
   },
   'other-livestock': {
     inputSchema: OtherLivestockInputSchema,
     outputSchema: OtherLivestockOutputSchema,
+    description:
+      'A dedicated calculator for other livestock, based on the module map in VEERG 2.8',
   },
   pigs: {
     inputSchema: PigsInputSchema,
     outputSchema: PigsOutputSchema,
+    description:
+      'A dedicated calculator for pigs, based on the module map in VEERG 2.7',
   },
   'post-production': {
     inputSchema: PostProductionInputSchema,
     outputSchema: PostProductionOutputSchema,
+    description:
+      'A dedicated calculator for post-production, based on the module map in VEERG 2.13',
   },
   poultry: {
     inputSchema: PoultryInputSchema,
     outputSchema: PoultryOutputSchema,
+    description:
+      'A dedicated calculator for poultry, based on the module map in VEERG 2.16',
   },
   rice: {
     inputSchema: RiceInputSchema,
     outputSchema: RiceOutputSchema,
+    description:
+      'A dedicated calculator for rice, based on the module map for cropping in VEERG 2.3, but then optimised so that inputs and options are relevant to rice activities',
   },
   sheep: {
     inputSchema: SheepInputSchema,
     outputSchema: SheepOutputSchema,
+    description:
+      'A dedicated calculator for sheep, based on the module map in VEERG 2.5',
   },
   sugar: {
     inputSchema: SugarInputSchema,
     outputSchema: SugarOutputSchema,
+    description:
+      'A dedicated calculator for sugar, based on the module map for cropping in VEERG 2.3, but then optimised so that inputs and options are relevant to sugar activities',
   },
   viticulture: {
     inputSchema: ViticultureInputSchema,
     outputSchema: ViticultureOutputSchema,
+    description:
+      'A dedicated calculator for viticulture, based on the module map in VEERG 2.10',
   },
   'wild-catch-fisheries': {
     inputSchema: WildCatchFisheriesInputSchema,
     outputSchema: WildCatchFisheriesOutputSchema,
+    description:
+      'A dedicated calculator for wild catch fisheries, based on the module map in VEERG 2.12, but then optimised so that inputs and options are relevant to wild catch fisheries activities',
   },
 };
 
-const deprecatedPaths = ['wildseafisheries'];
+const deprecatedPaths: string[] = [];
 
 type EndpointEntry = ObjectEntry<typeof endpoints>;
 
@@ -170,7 +212,7 @@ const createPaths = (
       {
         post: {
           summary: `Perform ${name} calculation`,
-          description: 'Retrieve a simple JSON response',
+          description: endpoint.description,
           operationId: `post-${name}`,
           deprecated: deprecatedPaths.includes(name),
           requestBody: {

@@ -30,7 +30,7 @@
     "/poultry": {
       "post": {
         "summary": "Perform poultry calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "A dedicated calculator for poultry, based on the module map in VEERG 2.16",
         "operationId": "post-poultry",
         "deprecated": false,
         "tags": [

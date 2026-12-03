@@ -30,7 +30,7 @@
     "/grains": {
       "post": {
         "summary": "Perform grains calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "A dedicated calculator for grains, based on the module map for cropping in VEERG 2.3, but then optimised so that inputs and options are relevant to grains activities",
         "operationId": "post-grains",
         "deprecated": false,
         "tags": [
