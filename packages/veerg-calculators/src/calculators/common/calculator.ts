@@ -1,6 +1,10 @@
 import { calculateLULUCF } from '@/modules/lulucf/calculate';
 import { ConstantsForLULUCF } from '@/modules/lulucf/constants';
-import { LULUCFOutput, LULUCFOutputSchema } from '@/modules/lulucf/output';
+import {
+  LULUCFOutput,
+  LULUCFOutputSchema,
+  lulucfKeysExcludedFromTotal,
+} from '@/modules/lulucf/output';
 import { calculateElectricityScope2 } from '@/modules/scope2/14-electricity';
 import { calculateElectricityScope3 } from '@/modules/scope3/15.11-electricity';
 import {
@@ -12,7 +16,9 @@ import {
 import { Container } from '@/tools/containers';
 import {
   buildCalculatorLedger,
+  exposeTonnesCO2e,
   serialiseCalculatorLedger,
+  serialiseScope,
   sumCO2e,
 } from '@/tools/ledger';
 import { exposeMassValue } from '@/tools/extract';
@@ -143,9 +149,9 @@ const addOutputs = <KOutputs extends string>(
  * LULUCF numbers, since LULUCF is only ever calculated for the whole enterprise. Like
  * calculateScope1, it also receives the whole input.
  * @param getTotalIntensities - Calculates the enterprise-wide intensities, including LULUCF.
- * The net total it receives already includes LULUCF, so intensities excluding LULUCF must
- * subtract the LULUCF total from it. Both totals are CO2e mass containers. Like
- * calculateScope1, it also receives the whole input.
+ * The net total it receives already includes the LULUCF total, so intensities excluding LULUCF
+ * must subtract the LULUCF total from it. Both totals are CO2e mass containers, and both leave
+ * out harvested wood products. Like calculateScope1, it also receives the whole input.
  * @param calculateOutputs - Optional, see `CalculateOutputs`. Each activity's outputs are
  * reported under `intermediate[].outputs`, and their sum (starting from the outputs for no
  * activity, all 0) under the top level `outputs`.
@@ -243,11 +249,16 @@ export const createCalculator =
 
     // Totals are built as containers first, so the net total stays a typed CO2e mass for the
     // intensity calculations. Only the final serialise step turns them into plain numbers.
-    const enterprise = buildCalculatorLedger({
-      ...merged,
-      scope1: { ...merged.scope1, ...lulucf },
-    });
-    const lulucfTotal = sumCO2e(Object.values(lulucf));
+    // LULUCF is not part of scope 1, so the enterprise ledger (and its scope 1 totals) is built
+    // without it, and LULUCF is added to the net total separately.
+    const enterprise = buildCalculatorLedger(merged);
+    const lulucfTotal = sumCO2e(
+      entriesFromObject(lulucf)
+        .filter(([key]) => !lulucfKeysExcludedFromTotal.has(key))
+        .map(([, value]) => value),
+    );
+    const netTotal = enterprise.net.plus(lulucfTotal);
+    const serialisedEnterprise = serialiseCalculatorLedger(enterprise);
 
     const activityLedgers = activityResults.map((activity) => ({
       meta: activity.meta,
@@ -269,7 +280,23 @@ export const createCalculator =
       );
 
     return {
-      ...serialiseCalculatorLedger(enterprise),
+      // The LULUCF keys stay on scope 1 for backwards compatibility, but are not in its totals
+      scope1: serialiseScope(
+        {
+          emissions: { ...merged.scope1, ...lulucf },
+          totals: enterprise.scope1.totals,
+        },
+        1,
+      ),
+      scope2: serialisedEnterprise.scope2,
+      scope3: serialisedEnterprise.scope3,
+      lulucf: serialiseScope(
+        { emissions: lulucf, totals: { total: lulucfTotal } },
+        1,
+      ),
+      net: {
+        total: exposeTonnesCO2e(netTotal),
+      },
       intermediate: activityLedgers.map(({ meta, ledger, outputs }) => ({
         id: meta.id,
         ...serialiseCalculatorLedger(ledger),
@@ -282,7 +309,7 @@ export const createCalculator =
         ...outputsPart(outputs),
       })),
       intensities: getTotalIntensities(
-        enterprise.net,
+        netTotal,
         lulucfTotal,
         activities,
         context,

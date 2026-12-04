@@ -1,5 +1,5 @@
 import { GrainsScope1OutputSchemaWithoutRefrigerants } from '@/calculators/Grains/types/scope1.output';
-import { LULUCFOutputSchema } from '@/modules/lulucf/output';
+import { LULUCFInScope1OutputSchema } from '@/modules/lulucf/output';
 import { OUTPUTDESCRIPTIONS } from '@/types/descriptions.schema';
 import { z } from 'zod';
 
@@ -12,7 +12,7 @@ export type ViticultureScope1Output = z.infer<
 
 export const ViticultureScope1OutputSchemaPlusLULUCF =
   GrainsScope1OutputSchemaWithoutRefrigerants.extend(
-    LULUCFOutputSchema.shape,
+    LULUCFInScope1OutputSchema.shape,
   ).meta({
     id: 'ViticultureScope1OutputPlusLULUCF',
     description: OUTPUTDESCRIPTIONS.scope1,

@@ -1,5 +1,6 @@
 import { EnterpriseNetOutputSchema } from '@/calculators/types/enterprise-net.output';
 import { Scope2OutputSchema } from '@/calculators/types/scope2.output';
+import { LULUCFTotalOutputSchema } from '@/modules/lulucf/output';
 import { emissionsOutput } from '@/types/schemas';
 import { z } from 'zod';
 import { RiceIntensitiesOutputSchema } from './intensities.output';
@@ -12,6 +13,7 @@ export const RiceOutputSchema = emissionsOutput('Rice', {
   scope2: Scope2OutputSchema,
   scope3: RiceScope3OutputSchema,
   intermediate: z.array(RiceIntermediateOutputSchema),
+  lulucf: LULUCFTotalOutputSchema,
   net: EnterpriseNetOutputSchema,
   intensities: RiceIntensitiesOutputSchema,
 });

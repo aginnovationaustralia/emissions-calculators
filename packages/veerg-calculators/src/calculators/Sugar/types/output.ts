@@ -1,5 +1,6 @@
 import { EnterpriseNetOutputSchema } from '@/calculators/types/enterprise-net.output';
 import { Scope2OutputSchema } from '@/calculators/types/scope2.output';
+import { LULUCFTotalOutputSchema } from '@/modules/lulucf/output';
 import { emissionsOutput } from '@/types/schemas';
 import { z } from 'zod';
 import { SugarIntensitiesOutputSchema } from './intensities.output';
@@ -12,6 +13,7 @@ export const SugarOutputSchema = emissionsOutput('Sugar', {
   scope2: Scope2OutputSchema,
   scope3: SugarScope3OutputSchema,
   intermediate: z.array(SugarIntermediateOutputSchema),
+  lulucf: LULUCFTotalOutputSchema,
   net: EnterpriseNetOutputSchema,
   intensities: SugarIntensitiesOutputSchema,
 });
