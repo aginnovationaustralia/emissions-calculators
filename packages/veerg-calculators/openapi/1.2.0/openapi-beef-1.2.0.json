@@ -30,7 +30,7 @@
     "/beef": {
       "post": {
         "summary": "Perform beef calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "A dedicated calculator for beef pasture range and paddock, based on the module map in VEERG 2.2",
         "operationId": "post-beef",
         "deprecated": false,
         "tags": [

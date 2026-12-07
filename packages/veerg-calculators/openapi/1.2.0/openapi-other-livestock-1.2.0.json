@@ -30,7 +30,7 @@
     "/other-livestock": {
       "post": {
         "summary": "Perform other-livestock calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "A dedicated calculator for other livestock, based on the module map in VEERG 2.8",
         "operationId": "post-other-livestock",
         "deprecated": false,
         "tags": [

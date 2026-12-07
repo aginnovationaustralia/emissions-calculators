@@ -30,7 +30,7 @@
     "/cropping": {
       "post": {
         "summary": "Perform cropping calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "A dedicated calculator for cropping, based on the module map for cropping in VEERG 2.3. If there is a dedicated calculator for a specific crop type like rice and sugar, it is recommended you use that calculator instead",
         "operationId": "post-cropping",
         "deprecated": false,
         "tags": [

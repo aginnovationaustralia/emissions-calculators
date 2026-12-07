@@ -30,7 +30,7 @@
     "/dairy": {
       "post": {
         "summary": "Perform dairy calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "A dedicated calculator for dairy, based on the module map in VEERG 2.4",
         "operationId": "post-dairy",
         "deprecated": false,
         "tags": [

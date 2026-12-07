@@ -30,7 +30,7 @@
     "/all-modules": {
       "post": {
         "summary": "Perform all-modules calculation",
-        "description": "Retrieve a simple JSON response",
+        "description": "This calculator offers access to the full scope of the VEERG methodology in a single request. It is a useful building block and can support a wide range of use cases. The module maps in chapter 2 of VEERG provide a set of expected modules for specific industries, but require you to consider all other modules if they are material for your operation. This calculator allows that to happen",
         "operationId": "post-all-modules",
         "deprecated": false,
         "tags": [
