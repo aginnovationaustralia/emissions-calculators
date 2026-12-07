@@ -1232,9 +1232,9 @@ export const commonConstants: CommonConstants = {
    * @description Purchased packaging emission factors by mass. Values sourced from AusLCI V48 (March 2026)
    */
   PURCHASED_PACKAGING_FACTORS_BY_MASS: {
-    'Corrugated board': massPerMass('CO2e', 'Packaging', 1.050716),
-    'Plastic film LDPE': massPerMass('CO2e', 'Packaging', 3.4411615),
-    'Plastic sheet HDPE': massPerMass('CO2e', 'Packaging', 3.7225687),
+    'Corrugated board': massPerMass('CO2e', 'Packaging', 1.05),
+    'Plastic film LDPE': massPerMass('CO2e', 'Packaging', 3.44),
+    'Plastic sheet HDPE': massPerMass('CO2e', 'Packaging', 3.72),
   },
 
   /**
