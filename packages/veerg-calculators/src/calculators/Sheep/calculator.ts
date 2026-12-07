@@ -1,3 +1,5 @@
+import { isDefined } from '@/common/filters';
+import { SheepClass } from '@/constants/enums';
 import { calculate10SolidWasteEmissions } from '@/modules/scope1/10-solid-waste';
 import { calculate34SheepEntericMethane } from '@/modules/scope1/3-enteric-methane/3.4-sheep-enteric';
 import { calculate44SheepManureManagement } from '@/modules/scope1/4-manure-management/4.4-sheep-manure';
@@ -43,9 +45,9 @@ import {
   zeroMassLiveweight,
 } from '@/tools/sentinels';
 import { sum } from '@/tools/sum';
-import { Mass } from '@/tools/units';
+import { Mass, NumberUnit } from '@/tools/units';
 import { createCalculator } from '../common/calculator';
-import { divideBySafeFromZero } from '../common/tools';
+import { divideBySafeFromZero, entriesFromObject } from '../common/tools';
 import { ExecutionContext } from '../executionContext';
 import { ConstantsForSheepCalculator } from './constants';
 import { SheepInputTransformed } from './types/input';
@@ -109,21 +111,82 @@ function calculateGreasyWoolProteinInPeriod(
     .multiply(proteinInCleanWool);
 }
 
+type SheepClassInput = NonNullable<
+  SheepFlockInputTransformed['classes'][SheepClass]
+>;
+
+/**
+ * Sums a greasy wool based amount across all classes in a flock.
+ *
+ * Where a class has `headShorn`, the user has told us how many animals were shorn.
+ * Greasy wool production is an annual amount per head, so it is applied directly to the
+ * head shorn, and passed to `forShornClass`.
+ *
+ * Otherwise every animal in each period is assumed to have been shorn, and `forPeriod`
+ * is used for each period of the class.
+ */
+function sumGreasyWoolForFlock<N extends NumberUnit>(
+  flock: SheepFlockInputTransformed,
+  context: ExecutionContext<ConstantsForSheepCalculator>,
+  isFebruaryInLeapYear: SheepInputTransformed['isFebruaryInLeapYear'],
+  options: {
+    resultName: string;
+    fallback: Container<N>;
+    forShornClass: (
+      classInput: SheepClassInput,
+      greasyWoolShorn: NumberContainer<Mass<'Greasy Wool'>>,
+    ) => NumberContainer<N>;
+    forPeriod: (periodProps: SheepPeriodProps) => NumberContainer<N>;
+  },
+) {
+  const { resultName, fallback, forShornClass, forPeriod } = options;
+  const { period: _period, ...classes } = flock.classes;
+
+  const shornClassResults = entriesFromObject(classes)
+    .map(([className, classInput]) => {
+      if (!classInput?.headShorn) {
+        return undefined;
+      }
+      const greasyWoolShorn = classInput.headShorn.multiply(
+        classInput.greasyWoolProductionKilograms,
+      );
+      return forShornClass(classInput, greasyWoolShorn).named(
+        `${resultName}=${className}`,
+      );
+    })
+    .filter(isDefined);
+
+  // Classes with head shorn are zeroed here as they're already counted above
+  const periodBasedResult = calculateForAllClassPeriods(
+    { flock, context },
+    (periodProps) =>
+      flock.classes[periodProps.className]?.headShorn
+        ? fallback
+        : forPeriod(periodProps),
+    {
+      classResultName: (className) => `${resultName}=${className}`,
+      flockResultName: `${resultName}FromPeriods`,
+      isFebruaryInLeapYear,
+      fallback,
+    },
+  );
+
+  return sum([...shornClassResults, periodBasedResult], fallback, {
+    name: resultName,
+  });
+}
+
 function getGreasyWoolProducedForFlock(
   flock: SheepFlockInputTransformed,
   context: ExecutionContext<ConstantsForSheepCalculator>,
   isFebruaryInLeapYear: SheepInputTransformed['isFebruaryInLeapYear'],
 ) {
-  return calculateForAllClassPeriods(
-    { flock, context },
-    calculateGreasyWoolProducedInPeriod,
-    {
-      classResultName: (className) => `greasyWoolProduced=${className}`,
-      flockResultName: 'greasyWoolProduced',
-      isFebruaryInLeapYear,
-      fallback: zeroMassGreasyWool,
-    },
-  );
+  return sumGreasyWoolForFlock(flock, context, isFebruaryInLeapYear, {
+    resultName: 'greasyWoolProduced',
+    fallback: zeroMassGreasyWool,
+    forShornClass: (_classInput, greasyWoolShorn) => greasyWoolShorn,
+    forPeriod: calculateGreasyWoolProducedInPeriod,
+  });
 }
 
 function getGreasyWoolProteinForFlock(
@@ -131,16 +194,20 @@ function getGreasyWoolProteinForFlock(
   context: ExecutionContext<ConstantsForSheepCalculator>,
   isFebruaryInLeapYear: SheepInputTransformed['isFebruaryInLeapYear'],
 ) {
-  return calculateForAllClassPeriods(
-    { flock, context },
-    calculateGreasyWoolProteinInPeriod,
-    {
-      classResultName: (className) => `greasyWoolProtein=${className}`,
-      flockResultName: 'greasyWoolProtein',
-      isFebruaryInLeapYear,
-      fallback: zeroMassCrudeProtein,
-    },
+  const proteinInCleanWool = selectConstant(
+    context.constants.SHEEP,
+    'WOOL_PROTEIN',
   );
+
+  return sumGreasyWoolForFlock(flock, context, isFebruaryInLeapYear, {
+    resultName: 'greasyWoolProtein',
+    fallback: zeroMassCrudeProtein,
+    forShornClass: (classInput, greasyWoolShorn) =>
+      greasyWoolShorn
+        .multiply(classInput.fractionOfYieldCleanWool)
+        .multiply(proteinInCleanWool),
+    forPeriod: calculateGreasyWoolProteinInPeriod,
+  });
 }
 
 /**
