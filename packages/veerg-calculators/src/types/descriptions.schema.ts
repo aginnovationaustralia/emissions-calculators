@@ -126,6 +126,30 @@ export const OUTPUTDESCRIPTIONS = {
   manureManagementCH4: et1('CH4', 'manure management'),
   manureAtmosphericDepositionN2O: et1('N2O', 'manure atmospheric deposition'),
   manureLeachingRunoffN2O: et1('N2O', 'manure leaching and runoff'),
+  manureMMSDirectN2O: et1(
+    'N2O',
+    'manure in manure management systems (direct)',
+  ),
+  manurePastureDirectN2O: et1(
+    'N2O',
+    'manure deposited on pasture, range and paddock (direct)',
+  ),
+  manureMMSAtmosphericDepositionN2O: et1(
+    'N2O',
+    'atmospheric deposition of nitrogen volatilised from manure in manure management systems',
+  ),
+  manurePastureAtmosphericDepositionN2O: et1(
+    'N2O',
+    'atmospheric deposition of nitrogen volatilised from manure deposited on pasture, range and paddock',
+  ),
+  manureMMSLeachingRunoffN2O: et1(
+    'N2O',
+    'leaching and runoff of manure in manure management systems',
+  ),
+  manurePastureLeachingRunoffN2O: et1(
+    'N2O',
+    'leaching and runoff of manure deposited on pasture, range and paddock',
+  ),
   manureSoilDirectN2O: et1('N2O', 'manure soil direct'),
   manureManagementN2O: et1('N2O', 'manure management'),
   fertiliserUseN2O: et1('N2O', 'fertiliser use'),

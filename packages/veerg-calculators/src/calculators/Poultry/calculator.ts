@@ -17,10 +17,10 @@ import { generateIntensity } from '@/tools/intensity';
 import { zeroMassEggs, zeroMassLiveweight } from '@/tools/sentinels';
 import { sum } from '@/tools/sum';
 import { Mass } from '@/tools/units';
-import { calculatePoultryOutputs } from './outputs';
 import { createCalculator } from '../common/calculator';
 import { ExecutionContext } from '../executionContext';
 import { ConstantsForPoultryCalculator } from './constants';
+import { calculatePoultryOutputs } from './outputs';
 import { PoultryIntensitiesOutput } from './types/intensities.output';
 import { PoultryIntermediateIntensitiesOutput } from './types/intermediate-intensities.output';
 import { PoultryOutputSchema } from './types/output';
@@ -121,6 +121,12 @@ const calculateScope1PoultryFlock = (
   // 4.6
   const {
     manureManagementCH4,
+    manureMMSDirectN2O,
+    manurePastureDirectN2O,
+    manureMMSAtmosphericDepositionN2O,
+    manurePastureAtmosphericDepositionN2O,
+    manureMMSLeachingRunoffN2O,
+    manurePastureLeachingRunoffN2O,
     manureDirectN2O,
     manureAtmosphericDepositionN2O,
     manureLeachingRunoffN2O,
@@ -136,8 +142,16 @@ const calculateScope1PoultryFlock = (
   // 10.1
   const { solidWasteCO2, solidWasteCH4, solidWasteN2O } =
     calculate10SolidWasteEmissions(flock, context);
+
   return {
     manureManagementCH4,
+    manureMMSDirectN2O,
+    manurePastureDirectN2O,
+    manureMMSAtmosphericDepositionN2O,
+    manurePastureAtmosphericDepositionN2O,
+    manureMMSLeachingRunoffN2O,
+    manurePastureLeachingRunoffN2O,
+    // Deprecated: each is the sum of its MMS and pasture keys above, and is not in the totals
     manureDirectN2O,
     manureAtmosphericDepositionN2O,
     manureLeachingRunoffN2O,

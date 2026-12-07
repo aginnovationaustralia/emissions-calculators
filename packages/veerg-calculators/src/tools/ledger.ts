@@ -87,11 +87,21 @@ export const scope23TotalRules = {
   total: sumCO2e,
 } satisfies Record<'total', TotalRule>;
 
+/**
+ * Builds a scope's totals from its emissions. Keys in `excludedFromTotals` are kept on the
+ * ledger, so they are still reported, but no total includes them.
+ */
 export function buildScopeLedger<
   E extends Record<string, GasContainer>,
   R extends Record<string, TotalRule>,
->(emissions: E, rules: R): ScopeLedger<E, keyof R & string> {
-  const containers: GasContainer[] = Object.values(emissions);
+>(
+  emissions: E,
+  rules: R,
+  excludedFromTotals: ReadonlySet<string> = new Set(),
+): ScopeLedger<E, keyof R & string> {
+  const containers: GasContainer[] = entriesFromObject(emissions)
+    .filter(([key]) => !excludedFromTotals.has(key))
+    .map(([, container]) => container);
   const totals = objectFromEntries<Record<keyof R & string, CO2eContainer>>(
     entriesFromObject(rules).map(([key, rule]) => [key, rule(containers)]),
   );
@@ -144,16 +154,27 @@ export type CalculatorLedger<
   net: CO2eContainer;
 };
 
+/**
+ * Builds every scope's totals, and the net total from them. `scope1ExcludedFromTotals` names
+ * scope 1 keys that are reported but left out of every total (see `buildScopeLedger`).
+ */
 export function buildCalculatorLedger<
   E1 extends Record<string, GasContainer>,
   E2 extends Record<string, GasContainer>,
   E3 extends Record<string, GasContainer>,
->(scopes: {
-  scope1: E1;
-  scope2: E2;
-  scope3: E3;
-}): CalculatorLedger<E1, E2, E3> {
-  const scope1 = buildScopeLedger(scopes.scope1, scope1TotalRules);
+>(
+  scopes: {
+    scope1: E1;
+    scope2: E2;
+    scope3: E3;
+  },
+  scope1ExcludedFromTotals?: ReadonlySet<string>,
+): CalculatorLedger<E1, E2, E3> {
+  const scope1 = buildScopeLedger(
+    scopes.scope1,
+    scope1TotalRules,
+    scope1ExcludedFromTotals,
+  );
   const scope2 = buildScopeLedger(scopes.scope2, scope23TotalRules);
   const scope3 = buildScopeLedger(scopes.scope3, scope23TotalRules);
   const net = sum(

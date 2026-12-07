@@ -241,6 +241,16 @@ export const createCalculator =
       Record<Exclude<KS1, keyof LULUCFOutput>, z.ZodType>
     >(entriesFromObject(outputSchema.scope1.shape).filter(isNotLulucfKey));
 
+    // Scope 1 keys the output schema marks as deprecated have been replaced by other keys that
+    // carry the same emissions (e.g. a combined manure N2O key split into its MMS and pasture
+    // parts). They're still reported for backwards compatibility, but left out of every total
+    // so those emissions aren't counted twice.
+    const scope1KeysExcludedFromTotals = new Set<string>(
+      entriesFromObject(outputSchema.scope1.shape)
+        .filter(([, schema]) => schema.meta()?.deprecated)
+        .map(([key]) => key),
+    );
+
     const merged = mergeScopeOutputs(activityResults, {
       scope1: { shape: scope1ShapeWithoutLulucf },
       scope2: outputSchema.scope2,
@@ -251,7 +261,10 @@ export const createCalculator =
     // intensity calculations. Only the final serialise step turns them into plain numbers.
     // LULUCF is not part of scope 1, so the enterprise ledger (and its scope 1 totals) is built
     // without it, and LULUCF is added to the net total separately.
-    const enterprise = buildCalculatorLedger(merged);
+    const enterprise = buildCalculatorLedger(
+      merged,
+      scope1KeysExcludedFromTotals,
+    );
     const lulucfTotal = sumCO2e(
       entriesFromObject(lulucf)
         .filter(([key]) => !lulucfKeysExcludedFromTotal.has(key))
@@ -262,7 +275,7 @@ export const createCalculator =
 
     const activityLedgers = activityResults.map((activity) => ({
       meta: activity.meta,
-      ledger: buildCalculatorLedger(activity),
+      ledger: buildCalculatorLedger(activity, scope1KeysExcludedFromTotals),
       outputs: activity.outputs,
     }));
 
