@@ -64,7 +64,7 @@ import {
 } from '@/tools/ledger';
 import { zeroCH4, zeroCO2, zeroCO2e, zeroN2O } from '@/tools/sentinels';
 import { sum } from '@/tools/sum';
-import { serialiseOutputs } from '../common/calculator';
+import { deprecatedKeys, serialiseOutputs } from '../common/calculator';
 import { calculateDairyOutputs } from '../Dairy/outputs';
 import { ExecutionContext } from '../executionContext';
 import { calculateFeedlotOutputs } from '../Feedlot/outputs';
@@ -72,7 +72,10 @@ import { calculatePigsOutputs } from '../Pigs/outputs';
 import { calculatePoultryOutputs } from '../Poultry/outputs';
 import { Scope2Output } from '../types/scope2.output';
 import { AllModulesInputTransformed } from './types/input';
-import { AllModulesScope1Output } from './types/scope1.output';
+import {
+  AllModulesScope1Output,
+  AllModulesScope1OutputSchema,
+} from './types/scope1.output';
 import { AllModulesScope3Output } from './types/scope3.output';
 
 // Every top-level key of AllModulesInputTransformed is optional (see types/input.ts), so
@@ -186,12 +189,27 @@ const calculateScope1AllModules = (
   // 4.6 poultry manure management
   const {
     manureManagementCH4: manureManagementPoultryCH4,
+    manureMMSDirectN2O: manureMMSDirectPoultryN2O,
+    manurePastureDirectN2O: manurePastureDirectPoultryN2O,
+    manureMMSAtmosphericDepositionN2O: manureMMSAtmosphericDepositionPoultryN2O,
+    manurePastureAtmosphericDepositionN2O:
+      manurePastureAtmosphericDepositionPoultryN2O,
+    manureMMSLeachingRunoffN2O: manureMMSLeachingRunoffPoultryN2O,
+    manurePastureLeachingRunoffN2O: manurePastureLeachingRunoffPoultryN2O,
     manureDirectN2O: manureDirectPoultryN2O,
     manureAtmosphericDepositionN2O: manureAtmosphericDepositionPoultryN2O,
     manureLeachingRunoffN2O: manureLeachingRunoffPoultryN2O,
   } = input.poultry
     ? calculate46PoultryManureManagement(input.poultry, context)
-    : zeroManureManagement;
+    : {
+        ...zeroManureManagement,
+        manureMMSDirectN2O: zeroN2O,
+        manurePastureDirectN2O: zeroN2O,
+        manureMMSAtmosphericDepositionN2O: zeroN2O,
+        manurePastureAtmosphericDepositionN2O: zeroN2O,
+        manureMMSLeachingRunoffN2O: zeroN2O,
+        manurePastureLeachingRunoffN2O: zeroN2O,
+      };
 
   // 4.7 other livestock manure management
   const {
@@ -357,6 +375,13 @@ const calculateScope1AllModules = (
     manureAtmosphericDepositionPigsN2O,
     manureLeachingRunoffPigsN2O,
     manureManagementPoultryCH4,
+    manureMMSDirectPoultryN2O,
+    manurePastureDirectPoultryN2O,
+    manureMMSAtmosphericDepositionPoultryN2O,
+    manurePastureAtmosphericDepositionPoultryN2O,
+    manureMMSLeachingRunoffPoultryN2O,
+    manurePastureLeachingRunoffPoultryN2O,
+    // Deprecated: each is the sum of its MMS and pasture keys above, and is not in the totals
     manureDirectPoultryN2O,
     manureAtmosphericDepositionPoultryN2O,
     manureLeachingRunoffPoultryN2O,
@@ -520,7 +545,10 @@ export const calculateAllModules = (
 
   const scope3 = calculateScope3AllModules(input, context);
 
-  const ledger = buildCalculatorLedger({ scope1, scope2, scope3 });
+  const ledger = buildCalculatorLedger(
+    { scope1, scope2, scope3 },
+    deprecatedKeys(AllModulesScope1OutputSchema.shape),
+  );
   const serialised = serialiseCalculatorLedger(ledger);
 
   return {

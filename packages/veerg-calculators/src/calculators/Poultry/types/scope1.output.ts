@@ -7,10 +7,10 @@ import { z } from 'zod';
 
 /**
  * A combined manure N2O key, kept for backwards compatibility now that it's split into MMS and
- * pasture keys. Being deprecated keeps it out of the scope 1 totals (see `createCalculator`),
- * so its emissions aren't counted twice.
+ * pasture keys. Being deprecated keeps it out of the scope 1 totals (see `deprecatedKeys`), so
+ * its emissions aren't counted twice.
  */
-const combinedManureN2OKey = (
+export const combinedManureN2OKey = (
   description: string,
   mms: string,
   pasture: string,

@@ -1,6 +1,9 @@
 import { calculateEmissions, RiceInput, SugarInput } from '@/calculators';
 import { testContext } from '@/test/Grains/context';
-import { ZERO_ALL_MODULES_INPUT } from '@/test/inputs/zero-input';
+import {
+  ZERO_ALL_MODULES_INPUT,
+  zeroPoultryMMS2Allocation,
+} from '@/test/inputs/zero-input';
 import { nv } from '@/tools/inputs';
 import { calculateAllModules } from './calculator';
 import { AllModulesInput, AllModulesInputSchema } from './types/input';
@@ -279,5 +282,99 @@ describe('calculateAllModules crop residues (6.1, 6.3, 6.4)', () => {
     expect(pastureOnly).toBeGreaterThan(0);
     expect(riceOnly).toBeGreaterThan(0);
     expect(all).toBeCloseTo(cropOnly + pastureOnly + riceOnly, 6);
+  });
+});
+
+describe('calculateAllModules poultry manure N2O', () => {
+  // Each combined (deprecated) key, and the MMS and pasture keys that replace it
+  const splitKeys = [
+    [
+      'manureDirectPoultryN2O',
+      'manureMMSDirectPoultryN2O',
+      'manurePastureDirectPoultryN2O',
+    ],
+    [
+      'manureAtmosphericDepositionPoultryN2O',
+      'manureMMSAtmosphericDepositionPoultryN2O',
+      'manurePastureAtmosphericDepositionPoultryN2O',
+    ],
+    [
+      'manureLeachingRunoffPoultryN2O',
+      'manureMMSLeachingRunoffPoultryN2O',
+      'manurePastureLeachingRunoffPoultryN2O',
+    ],
+  ] as const;
+
+  // Manure goes both to a housed system (then on to solid storage, which leaches) and to
+  // pasture, in a leaching zone, so every MMS and pasture key has emissions
+  const calculate = () =>
+    calculateAllModules(
+      AllModulesInputSchema.parse({
+        poultry: {
+          state: 'NSW',
+          climateZone: 'dry',
+          grazingSystem: 'Non-irrigated pasture',
+          isInLeachingZone: true,
+          classes: {
+            layers: {
+              head: nv(1000),
+              durationDays: nv(365),
+              manureAllocations: {
+                manureWithLitter: {
+                  manureAllocated: nv(0.6),
+                  treatmentStage2Allocations: {
+                    ...zeroPoultryMMS2Allocation,
+                    solidStorage: nv(1),
+                  },
+                },
+                beltManureRemoval: {
+                  manureAllocated: nv(0),
+                  treatmentStage2Allocations: zeroPoultryMMS2Allocation,
+                },
+                manureStoredInHouse: {
+                  manureAllocated: nv(0),
+                  treatmentStage2Allocations: zeroPoultryMMS2Allocation,
+                },
+                pastureRangeAndPaddock: nv(0.4),
+              },
+            },
+          },
+        },
+      }),
+      testContext('AllModules'),
+    );
+
+  it('reports MMS and pasture separately', () => {
+    const { scope1 } = calculate();
+
+    for (const [, mms, pasture] of splitKeys) {
+      expect(scope1[mms].amountGasKg).toBeGreaterThan(0);
+      expect(scope1[pasture].amountGasKg).toBeGreaterThan(0);
+    }
+  });
+
+  it('keeps each combined key as the sum of its MMS and pasture keys', () => {
+    const { scope1 } = calculate();
+
+    for (const [combined, mms, pasture] of splitKeys) {
+      expect(scope1[combined].amountGasKg).toBeCloseTo(
+        scope1[mms].amountGasKg + scope1[pasture].amountGasKg,
+        6,
+      );
+    }
+  });
+
+  it('counts poultry manure N2O once in the scope 1 totals', () => {
+    const { scope1 } = calculate();
+
+    // Poultry manure is the only source of N2O here, so it's the whole N2O total
+    const splitTonnes = splitKeys
+      .flatMap(([, mms, pasture]) => [mms, pasture])
+      .reduce((total, key) => total + scope1[key].amountTonnesCO2e, 0);
+    expect(scope1.totalN2O.tonnesCO2e).toBeCloseTo(splitTonnes, 6);
+    expect(scope1.total.tonnesCO2e).toBeCloseTo(
+      splitTonnes + scope1.manureManagementPoultryCH4.amountTonnesCO2e,
+      6,
+    );
   });
 });

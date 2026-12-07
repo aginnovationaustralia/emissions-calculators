@@ -1,3 +1,4 @@
+import { combinedManureN2OKey } from '@/calculators/Poultry/types/scope1.output';
 import { Scope1TotalsSchema } from '@/calculators/types/scope1.output';
 import { LULUCFOutputSchema } from '@/modules/lulucf/output';
 import { outputKey } from '@/tools/zod';
@@ -48,12 +49,36 @@ export const AllModulesScope1OutputSchema = LULUCFOutputSchema.safeExtend({
     OUTPUTDESCRIPTIONS.manureLeachingRunoffN2O,
   ),
   manureManagementPoultryCH4: outputKey(OUTPUTDESCRIPTIONS.manureManagementCH4),
-  manureDirectPoultryN2O: outputKey(OUTPUTDESCRIPTIONS.manureDirectN2O),
-  manureAtmosphericDepositionPoultryN2O: outputKey(
-    OUTPUTDESCRIPTIONS.manureAtmosphericDepositionN2O,
+  manureMMSDirectPoultryN2O: outputKey(OUTPUTDESCRIPTIONS.manureMMSDirectN2O),
+  manurePastureDirectPoultryN2O: outputKey(
+    OUTPUTDESCRIPTIONS.manurePastureDirectN2O,
   ),
-  manureLeachingRunoffPoultryN2O: outputKey(
+  manureMMSAtmosphericDepositionPoultryN2O: outputKey(
+    OUTPUTDESCRIPTIONS.manureMMSAtmosphericDepositionN2O,
+  ),
+  manurePastureAtmosphericDepositionPoultryN2O: outputKey(
+    OUTPUTDESCRIPTIONS.manurePastureAtmosphericDepositionN2O,
+  ),
+  manureMMSLeachingRunoffPoultryN2O: outputKey(
+    OUTPUTDESCRIPTIONS.manureMMSLeachingRunoffN2O,
+  ),
+  manurePastureLeachingRunoffPoultryN2O: outputKey(
+    OUTPUTDESCRIPTIONS.manurePastureLeachingRunoffN2O,
+  ),
+  manureDirectPoultryN2O: combinedManureN2OKey(
+    OUTPUTDESCRIPTIONS.manureDirectN2O,
+    'manureMMSDirectPoultryN2O',
+    'manurePastureDirectPoultryN2O',
+  ),
+  manureAtmosphericDepositionPoultryN2O: combinedManureN2OKey(
+    OUTPUTDESCRIPTIONS.manureAtmosphericDepositionN2O,
+    'manureMMSAtmosphericDepositionPoultryN2O',
+    'manurePastureAtmosphericDepositionPoultryN2O',
+  ),
+  manureLeachingRunoffPoultryN2O: combinedManureN2OKey(
     OUTPUTDESCRIPTIONS.manureLeachingRunoffN2O,
+    'manureMMSLeachingRunoffPoultryN2O',
+    'manurePastureLeachingRunoffPoultryN2O',
   ),
   entericOtherLivestockCH4: outputKey(OUTPUTDESCRIPTIONS.entericCH4),
   manureManagementOtherLivestockCH4: outputKey(
