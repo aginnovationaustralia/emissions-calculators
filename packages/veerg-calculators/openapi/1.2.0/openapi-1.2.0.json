@@ -24427,7 +24427,7 @@
     "/cropping": {
       "post": {
         "summary": "Perform cropping calculation",
-        "description": "A dedicated calculator for cropping, based on the module map for cropping in VEERG 2.3",
+        "description": "A dedicated calculator for cropping, based on the module map for cropping in VEERG 2.3. If there is a dedicated calculator for a specific crop type like rice and sugar, it is recommended you use that calculator instead",
         "operationId": "post-cropping",
         "deprecated": false,
         "tags": [
@@ -70176,7 +70176,7 @@
     "/rice": {
       "post": {
         "summary": "Perform rice calculation",
-        "description": "A dedicated calculator for rice, based on the module map for cropping in VEERG 2.3, but then optimised so that inputs and options are relevant to rice activities",
+        "description": "A dedicated calculator for rice, based on the module map for cropping in VEERG 2.3, but then optimised so that inputs and options are relevant to rice activities. Some output keys specific to rice are only available in this calculator, and not in the cropping calculator",
         "operationId": "post-rice",
         "deprecated": false,
         "tags": [

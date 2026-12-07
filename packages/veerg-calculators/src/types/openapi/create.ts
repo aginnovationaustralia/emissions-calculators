@@ -99,7 +99,7 @@ const endpoints: Record<CalculatorNames | 'fullcam', Endpoint> = {
     inputSchema: CroppingInputSchema,
     outputSchema: CroppingOutputSchema,
     description:
-      'A dedicated calculator for cropping, based on the module map for cropping in VEERG 2.3',
+      'A dedicated calculator for cropping, based on the module map for cropping in VEERG 2.3. If there is a dedicated calculator for a specific crop type like rice and sugar, it is recommended you use that calculator instead',
   },
   dairy: {
     inputSchema: DairyInputSchema,
@@ -167,7 +167,7 @@ const endpoints: Record<CalculatorNames | 'fullcam', Endpoint> = {
     inputSchema: RiceInputSchema,
     outputSchema: RiceOutputSchema,
     description:
-      'A dedicated calculator for rice, based on the module map for cropping in VEERG 2.3, but then optimised so that inputs and options are relevant to rice activities',
+      'A dedicated calculator for rice, based on the module map for cropping in VEERG 2.3, but then optimised so that inputs and options are relevant to rice activities. Some output keys specific to rice are only available in this calculator, and not in the cropping calculator',
   },
   sheep: {
     inputSchema: SheepInputSchema,

@@ -30,7 +30,7 @@
     "/rice": {
       "post": {
         "summary": "Perform rice calculation",
-        "description": "A dedicated calculator for rice, based on the module map for cropping in VEERG 2.3, but then optimised so that inputs and options are relevant to rice activities",
+        "description": "A dedicated calculator for rice, based on the module map for cropping in VEERG 2.3, but then optimised so that inputs and options are relevant to rice activities. Some output keys specific to rice are only available in this calculator, and not in the cropping calculator",
         "operationId": "post-rice",
         "deprecated": false,
         "tags": [
