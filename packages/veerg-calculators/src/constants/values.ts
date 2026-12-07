@@ -1334,7 +1334,7 @@ export const cropConstants: CropConstants = {
   },
 
   /**
-   * @description Fraction of N in inorganic fertiliser types. Appendix Tables A.2.2.3, A.2.2.4, A.2.2.6. Scope 3 values taken from AusLCI v46 May 2026
+   * @description Fraction of N in inorganic fertiliser types. Appendix Tables A.2.2.3, A.2.2.4, A.2.2.6. Scope 3 values taken from AusLCI v48 May 2026
    * @appendixA A.2.2.3, A.2.2.4, A.2.2.6
    */
   INORGANIC_FERTILISER_FRACTIONS: {
@@ -1366,7 +1366,7 @@ export const cropConstants: CropConstants = {
       N: massPerMass('N', 'Inorganic Fertiliser', 0.32),
       Urea: massPerMass('Urea', 'Inorganic Fertiliser', 0.35),
       Volatilises: fracGasfUreaBased,
-      Scope3EF: massPerMass('CO2e', 'Inorganic Fertiliser', 1.46),
+      Scope3EF: massPerMass('CO2e', 'Inorganic Fertiliser', 1.75),
     },
     'Ammonium Nitrate (AN)': {
       N: massPerMass('N', 'Inorganic Fertiliser', 0.337),
@@ -1378,13 +1378,13 @@ export const cropConstants: CropConstants = {
       N: massPerMass('N', 'Inorganic Fertiliser', 0.27),
       Urea: massPerMass('Urea', 'Inorganic Fertiliser', 0),
       Volatilises: fracGasfAmmoniumNitrateBased,
-      Scope3EF: massPerMass('CO2e', 'Inorganic Fertiliser', 1.25),
+      Scope3EF: massPerMass('CO2e', 'Inorganic Fertiliser', 1.15),
     },
     'Calcium Nitrate': {
       N: massPerMass('N', 'Inorganic Fertiliser', 0.155),
       Urea: massPerMass('Urea', 'Inorganic Fertiliser', 0),
       Volatilises: fracGasfNitrateBased,
-      Scope3EF: massPerMass('CO2e', 'Inorganic Fertiliser', 0.53),
+      Scope3EF: massPerMass('CO2e', 'Inorganic Fertiliser', 0.749),
     },
     'Single Super Phosphate': {
       N: massPerMass('N', 'Inorganic Fertiliser', 0),
@@ -1442,7 +1442,7 @@ export const cropConstants: CropConstants = {
     'Sulfur - Generic': massPerMass('CO2e', 'Inorganic Fertiliser', 2.5),
     'Zinc - Generic': massPerMass('CO2e', 'Inorganic Fertiliser', 4.82),
     // AusLCI emission factors browse
-    'Calcium nitrate': massPerMass('CO2e', 'Inorganic Fertiliser', 0.53),
+    'Calcium nitrate': massPerMass('CO2e', 'Inorganic Fertiliser', 0.749),
   },
 
   /**
