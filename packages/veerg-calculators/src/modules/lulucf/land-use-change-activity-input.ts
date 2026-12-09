@@ -2,8 +2,14 @@ import {
   CropOnlyProductionSystems,
   IBRA7Regions,
   PastureOnlyProductionSystems,
+  YearsSinceClearing,
 } from '@/constants/enums';
-import { enumInput, literalInput, numberInput } from '@/tools/inputs';
+import {
+  booleanInput,
+  enumInput,
+  literalInput,
+  numberInput,
+} from '@/tools/inputs';
 import {
   hectaresToSquareMetres,
   tonnesPerHectareToKgPerSquareMetres,
@@ -13,6 +19,7 @@ import { object } from '@/types/schemas';
 
 import { hasIsInLeachingZoneInputSchema } from '@/calculators/types/has-is-in-leaching.input';
 import {
+  INTENSITIES,
   LAND_USE_16_2,
   N_LEACHING_16_4,
   N_SOIL_LOSS_16_3,
@@ -95,7 +102,6 @@ export const LandUseChangeActivityBaseInputSchema = object({
     },
     (s) => s.min(0),
   ),
-
   areaBurntHectares: numberInput(
     (val) => area(hectaresToSquareMetres(val)),
     {
@@ -115,6 +121,57 @@ const LandUseLandClearingBaseInputSchema =
       description: 'IBRA7 region of the activity area',
       modules: [LAND_USE_16_2, N_SOIL_LOSS_16_3, N_LEACHING_16_4],
     }),
+    carbonMassInTreesSimulationStartTonnesPerHectare: numberInput(
+      (val) => massPerArea('Carbon', tonnesPerHectareToKgPerSquareMetres(val)),
+      {
+        name: 'Ctijy simulation start',
+        description:
+          'Carbon mass in trees at start of simulation. Derived from FullCAM output.',
+        modules: [INTENSITIES],
+      },
+      (s) => s.min(0),
+    ),
+    carbonMassInTreesSimulationEndTonnesPerHectare: numberInput(
+      (val) => massPerArea('Carbon', tonnesPerHectareToKgPerSquareMetres(val)),
+      {
+        name: 'Ctijy simulation end',
+        description:
+          'Carbon mass in trees at end of simulation. Derived from FullCAM output.',
+        modules: [INTENSITIES],
+      },
+      (s) => s.min(0),
+    ),
+    carbonMassInDebrisSimulationStartTonnesPerHectare: numberInput(
+      (val) => massPerArea('Carbon', tonnesPerHectareToKgPerSquareMetres(val)),
+      {
+        name: 'Cdijy simulation start',
+        description:
+          'Carbon mass in debris at start of simulation. Derived from FullCAM output.',
+        modules: [INTENSITIES],
+      },
+      (s) => s.min(0),
+    ),
+    carbonMassInDebrisSimulationEndTonnesPerHectare: numberInput(
+      (val) => massPerArea('Carbon', tonnesPerHectareToKgPerSquareMetres(val)),
+      {
+        name: 'Cdijy simulation end',
+        description:
+          'Carbon mass in debris at end of simulation. Derived from FullCAM output.',
+        modules: [INTENSITIES],
+      },
+      (s) => s.min(0),
+    ),
+    yearsSinceClearing: enumInput(YearsSinceClearing, {
+      name: 'Years since clearing',
+      description:
+        'Number of years since the land clearing activity occurred. Used to determine the discount factor for carbon stock changes.',
+      modules: [INTENSITIES],
+    }),
+    burningOccurredWithinThreeYearsOfClearing: booleanInput(
+      'Burning occurred within 3 years of clearing',
+      'Did planned burning occur within 3 years of the land clearing activity? This is used to determine the discount factor for emissions from burning.',
+      [INTENSITIES],
+    ),
   });
 
 const carbonMassOfWoodProductsFromFullCAMSchema = z

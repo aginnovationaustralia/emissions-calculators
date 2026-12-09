@@ -110,6 +110,7 @@ import {
   VesselFuelType,
   WastewaterCommodity,
   WastewaterFacilityType,
+  YearSinceClearing,
 } from './enums';
 
 export type ReplaceNumberUnits<T> = T extends NumberUnitBase
@@ -774,6 +775,8 @@ export type LULUCFConstants = NamedConstants & {
     PerennialWoodyCropPartial,
     WoodyPerennialCropsPartialConstants
   >;
+
+  DISCOUNT_FACTORS: Record<YearSinceClearing, RealNumber>;
 };
 
 type SeasonalSheepFactors = {
