@@ -7,6 +7,7 @@ import {
 } from '@/constants/enums';
 import {
   booleanInput,
+  booleanInputOptional,
   enumInput,
   enumInputOptional,
   literalInput,
@@ -119,6 +120,21 @@ export const LandUseChangeActivityBaseInputSchema = object({
       'The carbon credit status of the reductions or removals from this LULUCF activity area. All emissions are included in the net total. Reductions that are transferred as a carbon credit to another party are not included in product emission intensities',
     modules: [INTENSITIES],
   }),
+  excludeBurningDueToWildfire: booleanInputOptional(
+    'exclude burning due to wildfire',
+    'Emissions from natural disturbance events like wildfires may be excluded from emissions calculations',
+    [INTENSITIES, LAND_USE_16_2],
+  ),
+  // fractionToAllocateToIntensities: numberInputOptional(
+  //   realNumber,
+  //   {
+  //     name: 'fraction of lulucf to allocate',
+  //     description:
+  //       'What fraction of the total LULUCF emissions should be allocated to the products of this enterprise?',
+  //     modules: [INTENSITIES],
+  //   },
+  //   isProportion,
+  // ),
 });
 
 const LandUseLandClearingBaseInputSchema =

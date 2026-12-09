@@ -5291,6 +5291,13 @@
                       "additionalProperties": false,
                       "x-units": "hectares"
                     },
+                    "carbonCreditStatus": {
+                      "description": "The carbon credit status of the reductions or removals from this LULUCF activity area. All emissions are included in the net total. Reductions that are transferred as a carbon credit to another party are not included in product emission intensities",
+                      "x-modules": [
+                        "Intensities"
+                      ],
+                      "$ref": "#/components/schemas/CarbonCreditStatus"
+                    },
                     "isInLeachingZone": {
                       "type": "boolean",
                       "description": "Is the activity in a leaching zone. See chapter 1.8.2 for more details on leaching zones.",
@@ -5614,6 +5621,13 @@
                       "additionalProperties": false,
                       "x-units": "hectares"
                     },
+                    "carbonCreditStatus": {
+                      "description": "The carbon credit status of the reductions or removals from this LULUCF activity area. All emissions are included in the net total. Reductions that are transferred as a carbon credit to another party are not included in product emission intensities",
+                      "x-modules": [
+                        "Intensities"
+                      ],
+                      "$ref": "#/components/schemas/CarbonCreditStatus"
+                    },
                     "isInLeachingZone": {
                       "type": "boolean",
                       "description": "Is the activity in a leaching zone. See chapter 1.8.2 for more details on leaching zones.",
@@ -5936,6 +5950,13 @@
                       ],
                       "additionalProperties": false,
                       "x-units": "hectares"
+                    },
+                    "carbonCreditStatus": {
+                      "description": "The carbon credit status of the reductions or removals from this LULUCF activity area. All emissions are included in the net total. Reductions that are transferred as a carbon credit to another party are not included in product emission intensities",
+                      "x-modules": [
+                        "Intensities"
+                      ],
+                      "$ref": "#/components/schemas/CarbonCreditStatus"
                     },
                     "isInLeachingZone": {
                       "type": "boolean",
@@ -6263,6 +6284,13 @@
                       "additionalProperties": false,
                       "x-units": "hectares"
                     },
+                    "carbonCreditStatus": {
+                      "description": "The carbon credit status of the reductions or removals from this LULUCF activity area. All emissions are included in the net total. Reductions that are transferred as a carbon credit to another party are not included in product emission intensities",
+                      "x-modules": [
+                        "Intensities"
+                      ],
+                      "$ref": "#/components/schemas/CarbonCreditStatus"
+                    },
                     "type": {
                       "type": "string",
                       "const": "revegetationByPlanting"
@@ -6456,6 +6484,13 @@
                       "additionalProperties": false,
                       "x-units": "hectares"
                     },
+                    "carbonCreditStatus": {
+                      "description": "The carbon credit status of the reductions or removals from this LULUCF activity area. All emissions are included in the net total. Reductions that are transferred as a carbon credit to another party are not included in product emission intensities",
+                      "x-modules": [
+                        "Intensities"
+                      ],
+                      "$ref": "#/components/schemas/CarbonCreditStatus"
+                    },
                     "type": {
                       "type": "string",
                       "const": "humanInducedNaturalRegeneration"
@@ -6648,6 +6683,13 @@
                       ],
                       "additionalProperties": false,
                       "x-units": "hectares"
+                    },
+                    "carbonCreditStatus": {
+                      "description": "The carbon credit status of the reductions or removals from this LULUCF activity area. All emissions are included in the net total. Reductions that are transferred as a carbon credit to another party are not included in product emission intensities",
+                      "x-modules": [
+                        "Intensities"
+                      ],
+                      "$ref": "#/components/schemas/CarbonCreditStatus"
                     },
                     "carbonMassOfWoodProducts": {
                       "oneOf": [
@@ -6918,6 +6960,13 @@
                       "additionalProperties": false,
                       "x-units": "hectares"
                     },
+                    "carbonCreditStatus": {
+                      "description": "The carbon credit status of the reductions or removals from this LULUCF activity area. All emissions are included in the net total. Reductions that are transferred as a carbon credit to another party are not included in product emission intensities",
+                      "x-modules": [
+                        "Intensities"
+                      ],
+                      "$ref": "#/components/schemas/CarbonCreditStatus"
+                    },
                     "carbonMassOfWoodProducts": {
                       "oneOf": [
                         {
@@ -7060,6 +7109,14 @@
       "NonNegativeNumberInput": {
         "type": "number",
         "minimum": 0
+      },
+      "CarbonCreditStatus": {
+        "type": "string",
+        "enum": [
+          "Transferred",
+          "Local",
+          "None"
+        ]
       },
       "IBRA7Region": {
         "type": "string",
