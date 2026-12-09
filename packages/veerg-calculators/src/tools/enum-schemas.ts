@@ -17,6 +17,7 @@ const namedEnums = {
   BeefClass: E.BeefClasses,
   BeefPurchaseCategory: E.BeefPurchaseCategories,
   BurnableCropType: E.BurnableCropTypes,
+  CarbonCreditStatus: E.CarbonCreditStatuses,
   CarsLightCommercialFuelType: E.CarsLightCommercialFuelTypes,
   CarsLightCommercialPre2004FuelType: E.CarsLightCommercialPre2004FuelTypes,
   ClimateZoneOrZoneType: E.ClimateZoneOrZoneTypes,

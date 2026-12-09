@@ -346,6 +346,69 @@ describe('Cropping Calculator', () => {
     });
   });
 
+  describe('LULUCF activities with transferred carbon credits', () => {
+    const revegetation = {
+      type: 'revegetationByPlanting',
+      carbonMassInTreesCurrentYearTonnesPerHectare: nv(50),
+      carbonMassInTreesPreviousYearTonnesPerHectare: nv(10),
+      carbonMassInDebrisCurrentYearTonnesPerHectare: nv(20),
+      carbonMassInDebrisPreviousYearTonnesPerHectare: nv(5),
+      activityAreaHectares: nv(10),
+      areaBurntHectares: nv(1),
+      massCH4FromBiomassBurningTonnesPerHectare: nv(1),
+      massN2OFromBiomassBurningTonnesPerHectare: nv(2),
+    } as const;
+    const [clearing] = lulucfLandUseInput.activities ?? [];
+
+    const lulucfFor = (activities: LULUCFInput['activities']) =>
+      calculateLULUCF(
+        CroppingInputSchema.parse({
+          ...lulucfCroppingTestInput,
+          landUse: { activities },
+        }),
+        testContext('Cropping'),
+      );
+    const totalKg = (values: Parameters<typeof sumOfValuesInKgCO2e>[0]) =>
+      sumOfValuesInKgCO2e(values).toNumber();
+
+    it('includes transferred activities in emissions but not intensities', () => {
+      const clearingOnly = lulucfFor([clearing]);
+      const withTransferred = lulucfFor([
+        clearing,
+        { ...revegetation, carbonCreditStatus: 'Transferred' },
+      ]);
+      const withLocal = lulucfFor([
+        clearing,
+        { ...revegetation, carbonCreditStatus: 'Local' },
+      ]);
+
+      // Emissions are the same whatever the carbon credit status
+      expect(totalKg(withTransferred.emissions)).toBeCloseTo(
+        totalKg(withLocal.emissions),
+      );
+      expect(totalKg(withTransferred.emissions)).not.toBeCloseTo(
+        totalKg(clearingOnly.emissions),
+      );
+
+      // Intensities leave out the transferred revegetation entirely
+      expect(totalKg(withTransferred.intensities)).toBeCloseTo(
+        totalKg(clearingOnly.intensities),
+      );
+      expect(totalKg(withLocal.intensities)).toBeLessThan(
+        totalKg(withTransferred.intensities),
+      );
+    });
+
+    it('leaves out a transferred land clearing activity from intensities', () => {
+      const transferredClearing = lulucfFor([
+        { ...clearing, carbonCreditStatus: 'Transferred' },
+      ]);
+
+      expect(totalKg(transferredClearing.emissions)).toBeGreaterThan(0);
+      expect(totalKg(transferredClearing.intensities)).toBeCloseTo(0);
+    });
+  });
+
   describe('scope outputs correctly sum to reported totals', () => {
     let input: CroppingInputTransformed;
     let emissions: CroppingOutput;

@@ -1567,3 +1567,6 @@ export const YearsSinceClearing = [
   '19',
 ] as const;
 export type YearSinceClearing = (typeof YearsSinceClearing)[number];
+
+export const CarbonCreditStatuses = ['Transferred', 'Local', 'None'] as const;
+export type CarbonCreditStatus = (typeof CarbonCreditStatuses)[number];

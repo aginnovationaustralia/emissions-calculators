@@ -30,7 +30,10 @@ import {
 import { ConstantsForLULUCF } from './constants';
 import { LULUCFParentInputTransformed } from './input';
 import { calculateLulucfEmissionsForIntensities } from './intensities';
-import { isLandClearingActivity } from './land-use-change-activity-input';
+import {
+  isLandClearingActivity,
+  LandUseChangeActivityInputTransformed,
+} from './land-use-change-activity-input';
 import {
   LULUCFEmissionsOutput,
   LULUCFIntensitiesOutput,
@@ -85,20 +88,41 @@ function calculateLulucfEmissions(
   };
 }
 
-function calculateLulucfIntensities(
+/** The input with only the land use activities that match the predicate */
+function filterLandUseActivities(
   input: LULUCFParentInputTransformed,
-  context: ExecutionContext<ConstantsForLULUCF>,
-): IntermediateScope1<LULUCFIntensitiesOutput> {
-  // Land clearing activities are handled separately for intensities (chapter 16 A 2.6), so the
-  // regular 16.2 calculations only see the activities that are not land clearing
-  const landUseWithoutClearing: LULUCFParentInputTransformed = {
+  predicate: (activity: LandUseChangeActivityInputTransformed) => boolean,
+): LULUCFParentInputTransformed {
+  return {
+    ...input,
     landUse: input.landUse && {
       ...input.landUse,
-      activities: input.landUse.activities?.filter(
-        (activity) => !isLandClearingActivity(activity),
-      ),
+      activities: input.landUse.activities?.filter(predicate),
     },
   };
+}
+
+/**
+ * Intensities leave out every activity whose reductions or removals have been transferred to
+ * another party as a carbon credit. Emissions include all activities, regardless of status.
+ */
+const isIncludedInIntensities = (
+  activity: LandUseChangeActivityInputTransformed,
+) => activity.carbonCreditStatus?.unit !== 'Transferred';
+
+function calculateLulucfIntensities(
+  fullInput: LULUCFParentInputTransformed,
+  context: ExecutionContext<ConstantsForLULUCF>,
+): IntermediateScope1<LULUCFIntensitiesOutput> {
+  // Every intensities calculation below works from this filtered input
+  const input = filterLandUseActivities(fullInput, isIncludedInIntensities);
+
+  // Land clearing activities are handled separately for intensities (chapter 16 A 2.6), so the
+  // regular 16.2 calculations only see the activities that are not land clearing
+  const landUseWithoutClearing = filterLandUseActivities(
+    input,
+    (activity) => !isLandClearingActivity(activity),
+  );
 
   const woodyCarbonStocksNonLandClearingCO2 =
     calculate_16_2_1_2_ChangesInWoodyCarbonStocks(
@@ -121,7 +145,7 @@ function calculateLulucfIntensities(
     biomassBurningLandClearingN2O,
   } = calculateLulucfEmissionsForIntensities(input, context);
 
-  // The remaining keys are identical to the emissions keys, so use the full input
+  // The remaining keys are calculated the same way as the emissions keys
   const soilOrganicStockLossesCO2 = calculate_16_2_1_5_SoilOrganicStockLosses(
     input,
     context,

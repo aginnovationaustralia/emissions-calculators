@@ -1,4 +1,5 @@
 import {
+  CarbonCreditStatuses,
   CropOnlyProductionSystems,
   IBRA7Regions,
   PastureOnlyProductionSystems,
@@ -7,6 +8,7 @@ import {
 import {
   booleanInput,
   enumInput,
+  enumInputOptional,
   literalInput,
   numberInput,
 } from '@/tools/inputs';
@@ -111,6 +113,12 @@ export const LandUseChangeActivityBaseInputSchema = object({
     },
     (s) => s.min(0),
   ),
+  carbonCreditStatus: enumInputOptional(CarbonCreditStatuses, {
+    name: 'Carbon credit status',
+    description:
+      'The carbon credit status of the reductions or removals from this LULUCF activity area. All emissions are included in the net total. Reductions that are transferred as a carbon credit to another party are not included in product emission intensities',
+    modules: [INTENSITIES],
+  }),
 });
 
 const LandUseLandClearingBaseInputSchema =
