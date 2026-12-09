@@ -21,14 +21,18 @@ export const calculateLulucfEmissionsForIntensities = (
     const ai = activity.activityAreaHectares;
 
     // ∆Ct,i,j=1-3 = Ct,i,j=1-3,after - Ct,i,j=1-3,before
-    const Ctbefore = activity.carbonMassInTreesSimulationStartTonnesPerHectare;
-    const Ctafter = activity.carbonMassInTreesSimulationEndTonnesPerHectare;
+    const Ctbefore =
+      activity.carbonMassInTreesYearBeforeClearingTonnesPerHectare;
+    const Ctafter =
+      activity.carbonMassInTrees20YearsAfterClearingTonnesPerHectare;
 
     const Ct = Ctafter.minus(Ctbefore);
 
     // ∆Cd,i,j=1-3 = Cd,i,j=1-3,after - Cd,i,j=1-3,before
-    const Cdbefore = activity.carbonMassInDebrisSimulationStartTonnesPerHectare;
-    const Cdafter = activity.carbonMassInDebrisSimulationEndTonnesPerHectare;
+    const Cdbefore =
+      activity.carbonMassInDebrisYearBeforeClearingTonnesPerHectare;
+    const Cdafter =
+      activity.carbonMassInDebris20YearsAfterClearingTonnesPerHectare;
 
     const Cd = Cdafter.minus(Cdbefore);
 
@@ -42,7 +46,7 @@ export const calculateLulucfEmissionsForIntensities = (
     );
 
     // Ci,j=1-3,y = Ci,j=1-3 * Ds
-    const clearingWoodyStocksCO2 = ci.multiply(Ds);
+    const woodyStocksCO2 = ci.multiply(Ds);
 
     const EgCH4 = activity.massCH4FromBiomassBurningTonnesPerHectare;
     const EgN2O = activity.massN2OFromBiomassBurningTonnesPerHectare;
@@ -51,33 +55,35 @@ export const calculateLulucfEmissionsForIntensities = (
 
     // Eg,i,j=1-3 = SUM (Eg,i,j=1-3,y * ag,i,j=1-3,y)
     // Eg,i,j=1-3,y = Eg,i,j=1-3 * Ds
-    const clearingBurningCH4 =
-      activity.burningOccurredWithinThreeYearsOfClearing
-        ? EgCH4.multiply(ag).multiply(Ds)
-        : zeroCH4;
+    const burningCH4 = activity.burningOccurredWithinThreeYearsOfClearing
+      ? EgCH4.multiply(ag).multiply(Ds)
+      : zeroCH4;
 
-    const clearingBurningN2O =
-      activity.burningOccurredWithinThreeYearsOfClearing
-        ? EgN2O.multiply(ag).multiply(Ds)
-        : zeroN2O;
+    const burningN2O = activity.burningOccurredWithinThreeYearsOfClearing
+      ? EgN2O.multiply(ag).multiply(Ds)
+      : zeroN2O;
 
-    return { clearingWoodyStocksCO2, clearingBurningCH4, clearingBurningN2O };
+    return { woodyStocksCO2, burningCH4, burningN2O };
   });
 
-  const clearingWoodyStocksCO2 = sum(
-    emissionsRecords.map((r) => r.clearingWoodyStocksCO2),
+  const woodyStocksCO2 = sum(
+    emissionsRecords.map((r) => r.woodyStocksCO2),
     zeroCO2,
   );
 
-  const clearingBurningCH4 = sum(
-    emissionsRecords.map((r) => r.clearingBurningCH4),
+  const burningCH4 = sum(
+    emissionsRecords.map((r) => r.burningCH4),
     zeroCH4,
   );
 
-  const clearingBurningN2O = sum(
-    emissionsRecords.map((r) => r.clearingBurningN2O),
+  const burningN2O = sum(
+    emissionsRecords.map((r) => r.burningN2O),
     zeroN2O,
   );
 
-  return { clearingWoodyStocksCO2, clearingBurningCH4, clearingBurningN2O };
+  return {
+    woodyCarbonStocksLandClearingCO2: woodyStocksCO2,
+    biomassBurningLandClearingCH4: burningCH4,
+    biomassBurningLandClearingN2O: burningN2O,
+  };
 };

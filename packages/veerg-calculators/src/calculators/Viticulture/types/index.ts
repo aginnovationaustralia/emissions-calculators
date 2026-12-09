@@ -19,9 +19,7 @@ export {
 export { ViticultureOutput, ViticultureOutputSchema } from './output';
 export {
   ViticultureScope1Output,
-  ViticultureScope1OutputPlusLULUCF,
   ViticultureScope1OutputSchema,
-  ViticultureScope1OutputSchemaPlusLULUCF,
 } from './scope1.output';
 export {
   ViticultureScope3Output,

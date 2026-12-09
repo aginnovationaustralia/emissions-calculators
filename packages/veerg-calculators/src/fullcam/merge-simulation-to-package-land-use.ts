@@ -33,6 +33,21 @@ const carbonMassFields = (keyFields: FullCAMOutputKeyFields) => ({
     keyFields.n2oFromBiomassBurningPerHectare,
   ),
 });
+
+const landClearingFields = (keyFields: FullCAMOutputKeyFields) => ({
+  carbonMassInTreesYearBeforeClearingTonnesPerHectare: nv(
+    keyFields.carbonMassInTreesYearBeforeClearingTonnesPerHectare,
+  ),
+  carbonMassInTrees20YearsAfterClearingTonnesPerHectare: nv(
+    keyFields.carbonMassInTrees20YearsAfterClearingTonnesPerHectare,
+  ),
+  carbonMassInDebrisYearBeforeClearingTonnesPerHectare: nv(
+    keyFields.carbonMassInDebrisYearBeforeClearingTonnesPerHectare,
+  ),
+  carbonMassInDebris20YearsAfterClearingTonnesPerHectare: nv(
+    keyFields.carbonMassInDebris20YearsAfterClearingTonnesPerHectare,
+  ),
+});
 /**
  * Maps FullCAM simulation output into the emissions package `landUse` shape. The key values that can be extracted from the
  * FullCAM simulation results are inserted into a representative 'token' activity of the right type, for the calculator to consume and inject into the
@@ -89,6 +104,9 @@ export function generateLulucfInput(
                 keyFields.n2oFromBiomassBurningPerHectare,
               ),
               region: input.region,
+              burningOccurredWithinThreeYearsOfClearing: false,
+              yearsSinceClearing: clearingEvent.yearsSinceClearing,
+              ...landClearingFields(keyFields),
             };
 
             baseActivities.push(clearedToCrops);
@@ -107,6 +125,9 @@ export function generateLulucfInput(
                 keyFields.n2oFromBiomassBurningPerHectare,
               ),
               region: input.region,
+              burningOccurredWithinThreeYearsOfClearing: false,
+              yearsSinceClearing: clearingEvent.yearsSinceClearing,
+              ...landClearingFields(keyFields),
             };
 
             baseActivities.push(clearedToPasture);
@@ -125,6 +146,9 @@ export function generateLulucfInput(
                 keyFields.n2oFromBiomassBurningPerHectare,
               ),
               region: input.region,
+              burningOccurredWithinThreeYearsOfClearing: false,
+              yearsSinceClearing: clearingEvent.yearsSinceClearing,
+              ...landClearingFields(keyFields),
             };
 
             baseActivities.push(clearedToSettlement);

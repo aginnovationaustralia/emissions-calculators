@@ -1,19 +1,19 @@
 import { EnterpriseNetOutputSchema } from '@/calculators/types/enterprise-net.output';
 import { Scope2OutputSchema } from '@/calculators/types/scope2.output';
-import { LULUCFTotalOutputSchema } from '@/modules/lulucf/output';
+import { LULUCFOutputSchema } from '@/modules/lulucf/output';
 import { emissionsOutput } from '@/types/schemas';
 import { z } from 'zod';
 import { SugarIntensitiesOutputSchema } from './intensities.output';
 import { SugarIntermediateOutputSchema } from './intermediate.output';
-import { SugarScope1OutputSchemaPlusLULUCF } from './scope1.output';
+import { SugarScope1OutputSchema } from './scope1.output';
 import { SugarScope3OutputSchema } from './scope3.output';
 
 export const SugarOutputSchema = emissionsOutput('Sugar', {
-  scope1: SugarScope1OutputSchemaPlusLULUCF,
+  scope1: SugarScope1OutputSchema,
   scope2: Scope2OutputSchema,
   scope3: SugarScope3OutputSchema,
   intermediate: z.array(SugarIntermediateOutputSchema),
-  lulucf: LULUCFTotalOutputSchema,
+  lulucf: LULUCFOutputSchema,
   net: EnterpriseNetOutputSchema,
   intensities: SugarIntensitiesOutputSchema,
 });

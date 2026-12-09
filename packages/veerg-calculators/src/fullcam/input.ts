@@ -2,6 +2,7 @@ import { IBRA7Regions } from '@/constants';
 import {
   CropOnlyProductionSystems,
   PastureOnlyProductionSystems,
+  YearSinceClearing,
 } from '@/constants/enums';
 import { LandUseChangeActivityInputSchema } from '@/modules/lulucf/land-use-change-activity-input';
 import { object } from '@/types/schemas';
@@ -83,6 +84,11 @@ const ClearingEventBaseSchema = object({
   clearingDate: z.iso.date().transform((v) => new Date(v)),
   percentThinned: z.number().min(0).max(100),
   percentMassRecoveredAsProducts: z.number().min(0).max(100),
+  yearsSinceClearing: z
+    .number()
+    .min(0)
+    .max(19)
+    .transform((v) => v.toString() as YearSinceClearing),
 });
 
 const ClearingEventCropSchema = ClearingEventBaseSchema.safeExtend({

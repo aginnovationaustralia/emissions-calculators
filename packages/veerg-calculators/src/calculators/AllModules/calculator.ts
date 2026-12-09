@@ -1,7 +1,10 @@
 import { isDefined } from '@/common/filters';
 import { AllConstants } from '@/constants/types';
-import { calculateLULUCF } from '@/modules/lulucf/calculate';
-import { LULUCFOutput } from '@/modules/lulucf/output';
+import {
+  calculateLULUCF,
+  serialiseLULUCF,
+  totalLULUCF,
+} from '@/modules/lulucf/calculate';
 import { calculate10SolidWasteEmissions } from '@/modules/scope1/10-solid-waste';
 import { calculate11Scope1WastewaterTreatment } from '@/modules/scope1/11-wastewater';
 import { calculate12Scope1SupplementaryCO2 } from '@/modules/scope1/12-supplementary-co2';
@@ -60,7 +63,6 @@ import {
   buildCalculatorLedger,
   exposeTonnesCO2e,
   serialiseCalculatorLedger,
-  sumCO2e,
 } from '@/tools/ledger';
 import { zeroCH4, zeroCO2, zeroCO2e, zeroN2O } from '@/tools/sentinels';
 import { sum } from '@/tools/sum';
@@ -90,7 +92,6 @@ const zeroManureManagement = {
 
 const calculateScope1AllModules = (
   input: AllModulesInputTransformed,
-  lulucf: IntermediateScope1<LULUCFOutput>,
   context: ExecutionContext<AllConstants>,
 ): IntermediateScope1<AllModulesScope1Output> => {
   // 3.1
@@ -392,7 +393,6 @@ const calculateScope1AllModules = (
     wastewaterN2O,
     supplementaryCO2,
     aquaticN2O,
-    ...lulucf,
   };
 };
 
@@ -513,8 +513,9 @@ export const calculateAllModules = (
   context: ExecutionContext<AllConstants>,
 ) => {
   const lulucf = calculateLULUCF(input, context);
+  const lulucfTotals = totalLULUCF(lulucf);
 
-  const scope1 = calculateScope1AllModules(input, lulucf, context);
+  const scope1 = calculateScope1AllModules(input, context);
 
   const scope2 = calculateScope2(input, context);
 
@@ -525,9 +526,10 @@ export const calculateAllModules = (
 
   return {
     ...serialised,
+    lulucf: serialiseLULUCF(lulucf, lulucfTotals),
     net: {
-      ...serialised.net,
-      lulucf: exposeTonnesCO2e(sumCO2e(Object.values(lulucf))),
+      total: exposeTonnesCO2e(ledger.net.plus(lulucfTotals.emissions)),
+      lulucf: exposeTonnesCO2e(lulucfTotals.emissions),
     },
     outputs: {
       feedlot: serialiseOutputs(

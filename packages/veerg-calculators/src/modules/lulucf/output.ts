@@ -1,65 +1,100 @@
-import { outputKey, OutputKeySchema, outputTonnesCO2e } from '@/tools/zod';
-import { deprecated, object } from '@/types/schemas';
+import { outputKey, outputTonnesCO2e } from '@/tools/zod';
+import { object } from '@/types/schemas';
 import { z } from 'zod';
 
-/** Builds the LULUCF output keys, with `key` deciding how each key's schema is made */
-const lulucfShape = (key: (description: string) => OutputKeySchema) => ({
-  woodyCarbonStocksCO2: key('Woody Carbon Stocks CO2 (16.2.1.12)'),
-  biomassBurningCH4: key('Biomass Burning CH4 (16.2.1.4)'),
-  biomassBurningN2O: key('Biomass Burning N2O (16.2.1.4)'),
-  soilOrganicStockLossesCO2: key('Soil Organic Stock Losses CO2 (16.2.1.5)'),
-  harvestedWoodProductsCO2: key('Harvested Wood Products CO2 (16.2.1.7)'),
-  nitrogenMineralisationSoilLossesN2O: key(
+export const LULUCFEmissionsOutputSchema = object({
+  woodyCarbonStocksCO2: outputKey('Woody Carbon Stocks CO2 (16.2.1.12)'),
+  biomassBurningCH4: outputKey('Biomass Burning CH4 (16.2.1.4)'),
+  biomassBurningN2O: outputKey('Biomass Burning N2O (16.2.1.4)'),
+  soilOrganicStockLossesCO2: outputKey(
+    'Soil Organic Stock Losses CO2 (16.2.1.5)',
+  ),
+  nitrogenMineralisationSoilLossesN2O: outputKey(
     'Nitrogen Mineralisation Soil Losses N2O (16.3.1.1)',
   ),
-  leachingAndRunoffSoilLossesN2O: key(
+  leachingAndRunoffSoilLossesN2O: outputKey(
     'Leaching and Runoff Soil Losses N2O (16.4.1.1)',
   ),
-  savannaFireWoodyCarbonStocksCO2e: key(
+  savannaFireWoodyCarbonStocksCO2e: outputKey(
     'Savanna Fire Woody Carbon Stocks CO2e (16.5.1.2)',
   ),
-  savannaFireBiomassBurningCO2e: key(
+  savannaFireBiomassBurningCO2e: outputKey(
     'Savanna Fire Biomass Burning CO2e (16.5.1.4)',
   ),
-  perennialWoodyCropsRemovalsCO2: key(
+  perennialWoodyCropsRemovalsCO2: outputKey(
     'Perennial Woody Crops Removals CO2 (16.6.1.1)',
   ),
-  perennialWoodyCropsEmissionsCO2: key(
+  perennialWoodyCropsEmissionsCO2: outputKey(
     'Perennial Woody Crops Emissions CO2 (16.6.1.3)',
   ),
+  total: outputTonnesCO2e(
+    'Total net LULUCF emissions for the reporting year, in tonnes-CO2e. Excludes harvested wood products',
+  ),
+}).meta({
+  description:
+    'LULUCF net emissions calculated using the methodology described in VEERG chapter 16. These are the emissions that are included in the net total.',
 });
 
-export const LULUCFOutputSchema = object(lulucfShape(outputKey));
+export type LULUCFEmissionsOutput = z.infer<typeof LULUCFEmissionsOutputSchema>;
 
-export type LULUCFOutput = z.infer<typeof LULUCFOutputSchema>;
-
-/**
- * LULUCF keys that are reported but left out of the LULUCF total, and so out of the net total.
- * VEERG reports harvested wood products (16.2.1.7) separately from the regular totals.
- */
-export const lulucfKeysExcludedFromTotal = new Set<string>([
-  'harvestedWoodProductsCO2',
-] satisfies (keyof LULUCFOutput)[]);
-
-/**
- * The LULUCF keys as they still appear on a calculator's scope 1 output. LULUCF is not part of
- * scope 1 and is not included in any scope 1 total; the keys are only kept there for backwards
- * compatibility with the shape released as part of 1.2.0; `lulucf` on the calculator output is where they belong.
- */
-export const LULUCFInScope1OutputSchema = object(
-  lulucfShape((description) =>
-    outputKey(description).meta(
-      deprecated(
-        description,
-        'LULUCF is not part of scope 1, and is not included in the scope 1 totals. Use the same key under lulucf instead',
-      ),
-    ),
+export const LULUCFIntensitiesOutputSchema = object({
+  woodyCarbonStocksNonLandClearingCO2: outputKey(
+    'Woody Carbon Stocks CO2 from activities not related to land clearing (16.2.1.12)',
   ),
-);
+  woodyCarbonStocksLandClearingCO2: outputKey(
+    'Woody Carbon Stocks CO2 from activities related to land clearing (A 2.6)',
+  ),
+  biomassBurningNonLandClearingCH4: outputKey(
+    'Biomass Burning CH4 from activities not related to land clearing (16.2.1.4)',
+  ),
+  biomassBurningLandClearingCH4: outputKey(
+    'Biomass Burning CH4 from activities related to land clearing (A 2.6)',
+  ),
+  biomassBurningNonLandClearingN2O: outputKey(
+    'Biomass Burning N2O from activities not related to land clearing (16.2.1.4)',
+  ),
+  biomassBurningLandClearingN2O: outputKey(
+    'Biomass Burning N2O from activities related to land clearing (A 2.6)',
+  ),
 
-export const LULUCFTotalOutputSchema = LULUCFOutputSchema.safeExtend({
+  soilOrganicStockLossesCO2: outputKey(
+    'Soil Organic Stock Losses CO2 (16.2.1.5)',
+  ),
+  nitrogenMineralisationSoilLossesN2O: outputKey(
+    'Nitrogen Mineralisation Soil Losses N2O (16.3.1.1)',
+  ),
+  leachingAndRunoffSoilLossesN2O: outputKey(
+    'Leaching and Runoff Soil Losses N2O (16.4.1.1)',
+  ),
+  savannaFireWoodyCarbonStocksCO2e: outputKey(
+    'Savanna Fire Woody Carbon Stocks CO2e (16.5.1.2)',
+  ),
+  savannaFireBiomassBurningCO2e: outputKey(
+    'Savanna Fire Biomass Burning CO2e (16.5.1.4)',
+  ),
+  perennialWoodyCropsRemovalsCO2: outputKey(
+    'Perennial Woody Crops Removals CO2 (16.6.1.1)',
+  ),
+  perennialWoodyCropsEmissionsCO2: outputKey(
+    'Perennial Woody Crops Emissions CO2 (16.6.1.3)',
+  ),
   total: outputTonnesCO2e(
-    'Total LULUCF emissions, in tonnes-CO2e. Excludes harvested wood products',
+    'Total LULUCF emissions that can be allocated to products for intensities, in tonnes-CO2e',
+  ),
+}).meta({
+  description:
+    'LULUCF emissions that can be allocated to intensities, following the specific guidance in CRF 10.3 and chapter 16 A2.6. Land clearing emissions in particular must be calculated correctly for allocation to product intensities',
+});
+
+export type LULUCFIntensitiesOutput = z.infer<
+  typeof LULUCFIntensitiesOutputSchema
+>;
+
+export const LULUCFOutputSchema = object({
+  emissions: LULUCFEmissionsOutputSchema,
+  intensities: LULUCFIntensitiesOutputSchema,
+  harvestedWoodProductsCO2: outputKey(
+    'Harvested Wood Products CO2 (16.2.1.7). Note this is not included in the LULUCF emissions total, and is reported here separately',
   ),
 }).meta({
   id: 'LULUCFOutput',
@@ -67,4 +102,4 @@ export const LULUCFTotalOutputSchema = LULUCFOutputSchema.safeExtend({
     'Land use, land use change and forestry (LULUCF) emissions for the enterprise. Reported separately from scopes 1, 2 and 3, and included in the net total',
 });
 
-export type LULUCFTotalOutput = z.infer<typeof LULUCFTotalOutputSchema>;
+export type LULUCFOutput = z.infer<typeof LULUCFOutputSchema>;

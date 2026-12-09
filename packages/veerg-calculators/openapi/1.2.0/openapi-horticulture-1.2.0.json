@@ -2848,7 +2848,482 @@
                   "type": "object",
                   "properties": {
                     "scope1": {
-                      "$ref": "#/components/schemas/HorticultureScope1OutputPlusLULUCF"
+                      "type": "object",
+                      "properties": {
+                        "totalCO2": {
+                          "type": "object",
+                          "properties": {
+                            "tonnesCO2e": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "tonnesCO2e"
+                          ],
+                          "additionalProperties": false,
+                          "description": "Total CO2 scope 1 emissions, in tonnes-CO2e"
+                        },
+                        "totalCH4": {
+                          "type": "object",
+                          "properties": {
+                            "tonnesCO2e": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "tonnesCO2e"
+                          ],
+                          "additionalProperties": false,
+                          "description": "Total CH4 scope 1 emissions, in tonnes-CO2e"
+                        },
+                        "totalN2O": {
+                          "type": "object",
+                          "properties": {
+                            "tonnesCO2e": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "tonnesCO2e"
+                          ],
+                          "additionalProperties": false,
+                          "description": "Total N2O scope 1 emissions, in tonnes-CO2e"
+                        },
+                        "totalOtherGases": {
+                          "type": "object",
+                          "properties": {
+                            "tonnesCO2e": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "tonnesCO2e"
+                          ],
+                          "additionalProperties": false,
+                          "description": "Total scope 1 emissions from other greenhouse gases, in tonnes-CO2e"
+                        },
+                        "total": {
+                          "type": "object",
+                          "properties": {
+                            "tonnesCO2e": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "tonnesCO2e"
+                          ],
+                          "additionalProperties": false,
+                          "description": "Total scope 1 emissions, in tonnes-CO2e"
+                        },
+                        "fuelTransportCO2": {
+                          "oneOf": [
+                            {
+                              "$ref": "#/components/schemas/OutputMethod1"
+                            },
+                            {
+                              "$ref": "#/components/schemas/OutputMethod2"
+                            }
+                          ],
+                          "description": "CO2 emissions from fuel transport, in tonnes-CO2e",
+                          "type": "object",
+                          "discriminator": {
+                            "propertyName": "method",
+                            "mapping": {
+                              "1": "#/components/schemas/OutputMethod1",
+                              "2": "#/components/schemas/OutputMethod2"
+                            }
+                          }
+                        },
+                        "fuelTransportCH4": {
+                          "oneOf": [
+                            {
+                              "$ref": "#/components/schemas/OutputMethod1"
+                            },
+                            {
+                              "$ref": "#/components/schemas/OutputMethod2"
+                            }
+                          ],
+                          "description": "CH4 emissions from fuel transport, in tonnes-CO2e",
+                          "type": "object",
+                          "discriminator": {
+                            "propertyName": "method",
+                            "mapping": {
+                              "1": "#/components/schemas/OutputMethod1",
+                              "2": "#/components/schemas/OutputMethod2"
+                            }
+                          }
+                        },
+                        "fuelTransportN2O": {
+                          "oneOf": [
+                            {
+                              "$ref": "#/components/schemas/OutputMethod1"
+                            },
+                            {
+                              "$ref": "#/components/schemas/OutputMethod2"
+                            }
+                          ],
+                          "description": "N2O emissions from fuel transport, in tonnes-CO2e",
+                          "type": "object",
+                          "discriminator": {
+                            "propertyName": "method",
+                            "mapping": {
+                              "1": "#/components/schemas/OutputMethod1",
+                              "2": "#/components/schemas/OutputMethod2"
+                            }
+                          }
+                        },
+                        "fuelStationaryCO2": {
+                          "oneOf": [
+                            {
+                              "$ref": "#/components/schemas/OutputMethod1"
+                            },
+                            {
+                              "$ref": "#/components/schemas/OutputMethod2"
+                            }
+                          ],
+                          "description": "CO2 emissions from fuel stationary, in tonnes-CO2e",
+                          "type": "object",
+                          "discriminator": {
+                            "propertyName": "method",
+                            "mapping": {
+                              "1": "#/components/schemas/OutputMethod1",
+                              "2": "#/components/schemas/OutputMethod2"
+                            }
+                          }
+                        },
+                        "fuelStationaryCH4": {
+                          "oneOf": [
+                            {
+                              "$ref": "#/components/schemas/OutputMethod1"
+                            },
+                            {
+                              "$ref": "#/components/schemas/OutputMethod2"
+                            }
+                          ],
+                          "description": "CH4 emissions from fuel stationary, in tonnes-CO2e",
+                          "type": "object",
+                          "discriminator": {
+                            "propertyName": "method",
+                            "mapping": {
+                              "1": "#/components/schemas/OutputMethod1",
+                              "2": "#/components/schemas/OutputMethod2"
+                            }
+                          }
+                        },
+                        "fuelStationaryN2O": {
+                          "oneOf": [
+                            {
+                              "$ref": "#/components/schemas/OutputMethod1"
+                            },
+                            {
+                              "$ref": "#/components/schemas/OutputMethod2"
+                            }
+                          ],
+                          "description": "N2O emissions from fuel stationary, in tonnes-CO2e",
+                          "type": "object",
+                          "discriminator": {
+                            "propertyName": "method",
+                            "mapping": {
+                              "1": "#/components/schemas/OutputMethod1",
+                              "2": "#/components/schemas/OutputMethod2"
+                            }
+                          }
+                        },
+                        "limeCO2": {
+                          "oneOf": [
+                            {
+                              "$ref": "#/components/schemas/OutputMethod1"
+                            },
+                            {
+                              "$ref": "#/components/schemas/OutputMethod2"
+                            }
+                          ],
+                          "description": "CO2 emissions from lime, in tonnes-CO2e",
+                          "type": "object",
+                          "discriminator": {
+                            "propertyName": "method",
+                            "mapping": {
+                              "1": "#/components/schemas/OutputMethod1",
+                              "2": "#/components/schemas/OutputMethod2"
+                            }
+                          }
+                        },
+                        "inorganicFertiliserN2O": {
+                          "oneOf": [
+                            {
+                              "$ref": "#/components/schemas/OutputMethod1"
+                            },
+                            {
+                              "$ref": "#/components/schemas/OutputMethod2"
+                            }
+                          ],
+                          "description": "N2O emissions from inorganic fertiliser, in tonnes-CO2e",
+                          "type": "object",
+                          "discriminator": {
+                            "propertyName": "method",
+                            "mapping": {
+                              "1": "#/components/schemas/OutputMethod1",
+                              "2": "#/components/schemas/OutputMethod2"
+                            }
+                          }
+                        },
+                        "inorganicFertiliserCO2": {
+                          "oneOf": [
+                            {
+                              "$ref": "#/components/schemas/OutputMethod1"
+                            },
+                            {
+                              "$ref": "#/components/schemas/OutputMethod2"
+                            }
+                          ],
+                          "description": "CO2 emissions from inorganic fertiliser, in tonnes-CO2e",
+                          "type": "object",
+                          "discriminator": {
+                            "propertyName": "method",
+                            "mapping": {
+                              "1": "#/components/schemas/OutputMethod1",
+                              "2": "#/components/schemas/OutputMethod2"
+                            }
+                          }
+                        },
+                        "organicFertiliserN2O": {
+                          "oneOf": [
+                            {
+                              "$ref": "#/components/schemas/OutputMethod1"
+                            },
+                            {
+                              "$ref": "#/components/schemas/OutputMethod2"
+                            }
+                          ],
+                          "description": "N2O emissions from organic fertiliser, in tonnes-CO2e",
+                          "type": "object",
+                          "discriminator": {
+                            "propertyName": "method",
+                            "mapping": {
+                              "1": "#/components/schemas/OutputMethod1",
+                              "2": "#/components/schemas/OutputMethod2"
+                            }
+                          }
+                        },
+                        "inorganicFertiliserAtmosphericDepositionN2O": {
+                          "oneOf": [
+                            {
+                              "$ref": "#/components/schemas/OutputMethod1"
+                            },
+                            {
+                              "$ref": "#/components/schemas/OutputMethod2"
+                            }
+                          ],
+                          "description": "N2O emissions from atmospheric deposition, in tonnes-CO2e",
+                          "type": "object",
+                          "discriminator": {
+                            "propertyName": "method",
+                            "mapping": {
+                              "1": "#/components/schemas/OutputMethod1",
+                              "2": "#/components/schemas/OutputMethod2"
+                            }
+                          }
+                        },
+                        "organicFertiliserAtmosphericDepositionN2O": {
+                          "oneOf": [
+                            {
+                              "$ref": "#/components/schemas/OutputMethod1"
+                            },
+                            {
+                              "$ref": "#/components/schemas/OutputMethod2"
+                            }
+                          ],
+                          "description": "N2O emissions from atmospheric deposition, in tonnes-CO2e",
+                          "type": "object",
+                          "discriminator": {
+                            "propertyName": "method",
+                            "mapping": {
+                              "1": "#/components/schemas/OutputMethod1",
+                              "2": "#/components/schemas/OutputMethod2"
+                            }
+                          }
+                        },
+                        "fertiliserLeachingAndRunoffN2O": {
+                          "oneOf": [
+                            {
+                              "$ref": "#/components/schemas/OutputMethod1"
+                            },
+                            {
+                              "$ref": "#/components/schemas/OutputMethod2"
+                            }
+                          ],
+                          "description": "N2O emissions from leeching and runoff, in tonnes-CO2e",
+                          "type": "object",
+                          "discriminator": {
+                            "propertyName": "method",
+                            "mapping": {
+                              "1": "#/components/schemas/OutputMethod1",
+                              "2": "#/components/schemas/OutputMethod2"
+                            }
+                          }
+                        },
+                        "residueLeachingAndRunoffN2O": {
+                          "oneOf": [
+                            {
+                              "$ref": "#/components/schemas/OutputMethod1"
+                            },
+                            {
+                              "$ref": "#/components/schemas/OutputMethod2"
+                            }
+                          ],
+                          "description": "N2O emissions from leeching and runoff, in tonnes-CO2e",
+                          "type": "object",
+                          "discriminator": {
+                            "propertyName": "method",
+                            "mapping": {
+                              "1": "#/components/schemas/OutputMethod1",
+                              "2": "#/components/schemas/OutputMethod2"
+                            }
+                          }
+                        },
+                        "cropResidueN2O": {
+                          "oneOf": [
+                            {
+                              "$ref": "#/components/schemas/OutputMethod1"
+                            },
+                            {
+                              "$ref": "#/components/schemas/OutputMethod2"
+                            }
+                          ],
+                          "description": "N2O emissions from crop residue, in tonnes-CO2e",
+                          "type": "object",
+                          "discriminator": {
+                            "propertyName": "method",
+                            "mapping": {
+                              "1": "#/components/schemas/OutputMethod1",
+                              "2": "#/components/schemas/OutputMethod2"
+                            }
+                          }
+                        },
+                        "fieldBurningN2O": {
+                          "oneOf": [
+                            {
+                              "$ref": "#/components/schemas/OutputMethod1"
+                            },
+                            {
+                              "$ref": "#/components/schemas/OutputMethod2"
+                            }
+                          ],
+                          "description": "N2O emissions from field burning, in tonnes-CO2e",
+                          "type": "object",
+                          "discriminator": {
+                            "propertyName": "method",
+                            "mapping": {
+                              "1": "#/components/schemas/OutputMethod1",
+                              "2": "#/components/schemas/OutputMethod2"
+                            }
+                          }
+                        },
+                        "fieldBurningCH4": {
+                          "oneOf": [
+                            {
+                              "$ref": "#/components/schemas/OutputMethod1"
+                            },
+                            {
+                              "$ref": "#/components/schemas/OutputMethod2"
+                            }
+                          ],
+                          "description": "CH4 emissions from field burning, in tonnes-CO2e",
+                          "type": "object",
+                          "discriminator": {
+                            "propertyName": "method",
+                            "mapping": {
+                              "1": "#/components/schemas/OutputMethod1",
+                              "2": "#/components/schemas/OutputMethod2"
+                            }
+                          }
+                        },
+                        "solidWasteCO2": {
+                          "oneOf": [
+                            {
+                              "$ref": "#/components/schemas/OutputMethod1"
+                            },
+                            {
+                              "$ref": "#/components/schemas/OutputMethod2"
+                            }
+                          ],
+                          "description": "CO2 emissions from solid waste, in tonnes-CO2e",
+                          "type": "object",
+                          "discriminator": {
+                            "propertyName": "method",
+                            "mapping": {
+                              "1": "#/components/schemas/OutputMethod1",
+                              "2": "#/components/schemas/OutputMethod2"
+                            }
+                          }
+                        },
+                        "solidWasteCH4": {
+                          "oneOf": [
+                            {
+                              "$ref": "#/components/schemas/OutputMethod1"
+                            },
+                            {
+                              "$ref": "#/components/schemas/OutputMethod2"
+                            }
+                          ],
+                          "description": "CH4 emissions from solid waste, in tonnes-CO2e",
+                          "type": "object",
+                          "discriminator": {
+                            "propertyName": "method",
+                            "mapping": {
+                              "1": "#/components/schemas/OutputMethod1",
+                              "2": "#/components/schemas/OutputMethod2"
+                            }
+                          }
+                        },
+                        "solidWasteN2O": {
+                          "oneOf": [
+                            {
+                              "$ref": "#/components/schemas/OutputMethod1"
+                            },
+                            {
+                              "$ref": "#/components/schemas/OutputMethod2"
+                            }
+                          ],
+                          "description": "N2O emissions from solid waste, in tonnes-CO2e",
+                          "type": "object",
+                          "discriminator": {
+                            "propertyName": "method",
+                            "mapping": {
+                              "1": "#/components/schemas/OutputMethod1",
+                              "2": "#/components/schemas/OutputMethod2"
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "totalCO2",
+                        "totalCH4",
+                        "totalN2O",
+                        "totalOtherGases",
+                        "total",
+                        "fuelTransportCO2",
+                        "fuelTransportCH4",
+                        "fuelTransportN2O",
+                        "fuelStationaryCO2",
+                        "fuelStationaryCH4",
+                        "fuelStationaryN2O",
+                        "limeCO2",
+                        "inorganicFertiliserN2O",
+                        "inorganicFertiliserCO2",
+                        "organicFertiliserN2O",
+                        "inorganicFertiliserAtmosphericDepositionN2O",
+                        "organicFertiliserAtmosphericDepositionN2O",
+                        "fertiliserLeachingAndRunoffN2O",
+                        "residueLeachingAndRunoffN2O",
+                        "cropResidueN2O",
+                        "fieldBurningN2O",
+                        "fieldBurningCH4",
+                        "solidWasteCO2",
+                        "solidWasteCH4",
+                        "solidWasteN2O"
+                      ],
+                      "additionalProperties": false
                     },
                     "scope2": {
                       "$ref": "#/components/schemas/Scope2Output"
@@ -3718,6 +4193,104 @@
                       ],
                       "$ref": "#/components/schemas/IBRA7Region"
                     },
+                    "carbonMassInTreesYearBeforeClearingTonnesPerHectare": {
+                      "description": "Carbon mass in trees at the end of the year before clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
+                      "x-modules": [
+                        "Intensities"
+                      ],
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "$ref": "#/components/schemas/NonNegativeNumberInput"
+                        },
+                        "quality": {
+                          "default": {},
+                          "$ref": "#/components/schemas/QualityTable"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "additionalProperties": false,
+                      "x-units": "tonnes carbon per hectare"
+                    },
+                    "carbonMassInTrees20YearsAfterClearingTonnesPerHectare": {
+                      "description": "Carbon mass in trees at the end of the 20th year after clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
+                      "x-modules": [
+                        "Intensities"
+                      ],
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "$ref": "#/components/schemas/NonNegativeNumberInput"
+                        },
+                        "quality": {
+                          "default": {},
+                          "$ref": "#/components/schemas/QualityTable"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "additionalProperties": false,
+                      "x-units": "tonnes carbon per hectare"
+                    },
+                    "carbonMassInDebrisYearBeforeClearingTonnesPerHectare": {
+                      "description": "Carbon mass in debris at the end of the year before clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
+                      "x-modules": [
+                        "Intensities"
+                      ],
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "$ref": "#/components/schemas/NonNegativeNumberInput"
+                        },
+                        "quality": {
+                          "default": {},
+                          "$ref": "#/components/schemas/QualityTable"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "additionalProperties": false,
+                      "x-units": "tonnes carbon per hectare"
+                    },
+                    "carbonMassInDebris20YearsAfterClearingTonnesPerHectare": {
+                      "description": "Carbon mass in debris at the end of the 20th year after clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
+                      "x-modules": [
+                        "Intensities"
+                      ],
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "$ref": "#/components/schemas/NonNegativeNumberInput"
+                        },
+                        "quality": {
+                          "default": {},
+                          "$ref": "#/components/schemas/QualityTable"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "additionalProperties": false,
+                      "x-units": "tonnes carbon per hectare"
+                    },
+                    "yearsSinceClearing": {
+                      "description": "Number of years since the land clearing activity occurred. Used to determine the discount factor for carbon stock changes.",
+                      "x-modules": [
+                        "Intensities"
+                      ],
+                      "$ref": "#/components/schemas/YearSinceClearing"
+                    },
+                    "burningOccurredWithinThreeYearsOfClearing": {
+                      "type": "boolean",
+                      "description": "Did planned burning occur within 3 years of the land clearing activity? This is used to determine the discount factor for emissions from burning.",
+                      "x-modules": [
+                        "Intensities"
+                      ]
+                    },
                     "type": {
                       "type": "string",
                       "const": "landClearingForestToCropland"
@@ -3741,6 +4314,12 @@
                     "areaBurntHectares",
                     "isInLeachingZone",
                     "region",
+                    "carbonMassInTreesYearBeforeClearingTonnesPerHectare",
+                    "carbonMassInTrees20YearsAfterClearingTonnesPerHectare",
+                    "carbonMassInDebrisYearBeforeClearingTonnesPerHectare",
+                    "carbonMassInDebris20YearsAfterClearingTonnesPerHectare",
+                    "yearsSinceClearing",
+                    "burningOccurredWithinThreeYearsOfClearing",
                     "type",
                     "cropProductionSystem"
                   ],
@@ -3937,6 +4516,104 @@
                       ],
                       "$ref": "#/components/schemas/IBRA7Region"
                     },
+                    "carbonMassInTreesYearBeforeClearingTonnesPerHectare": {
+                      "description": "Carbon mass in trees at the end of the year before clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
+                      "x-modules": [
+                        "Intensities"
+                      ],
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "$ref": "#/components/schemas/NonNegativeNumberInput"
+                        },
+                        "quality": {
+                          "default": {},
+                          "$ref": "#/components/schemas/QualityTable"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "additionalProperties": false,
+                      "x-units": "tonnes carbon per hectare"
+                    },
+                    "carbonMassInTrees20YearsAfterClearingTonnesPerHectare": {
+                      "description": "Carbon mass in trees at the end of the 20th year after clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
+                      "x-modules": [
+                        "Intensities"
+                      ],
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "$ref": "#/components/schemas/NonNegativeNumberInput"
+                        },
+                        "quality": {
+                          "default": {},
+                          "$ref": "#/components/schemas/QualityTable"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "additionalProperties": false,
+                      "x-units": "tonnes carbon per hectare"
+                    },
+                    "carbonMassInDebrisYearBeforeClearingTonnesPerHectare": {
+                      "description": "Carbon mass in debris at the end of the year before clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
+                      "x-modules": [
+                        "Intensities"
+                      ],
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "$ref": "#/components/schemas/NonNegativeNumberInput"
+                        },
+                        "quality": {
+                          "default": {},
+                          "$ref": "#/components/schemas/QualityTable"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "additionalProperties": false,
+                      "x-units": "tonnes carbon per hectare"
+                    },
+                    "carbonMassInDebris20YearsAfterClearingTonnesPerHectare": {
+                      "description": "Carbon mass in debris at the end of the 20th year after clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
+                      "x-modules": [
+                        "Intensities"
+                      ],
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "$ref": "#/components/schemas/NonNegativeNumberInput"
+                        },
+                        "quality": {
+                          "default": {},
+                          "$ref": "#/components/schemas/QualityTable"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "additionalProperties": false,
+                      "x-units": "tonnes carbon per hectare"
+                    },
+                    "yearsSinceClearing": {
+                      "description": "Number of years since the land clearing activity occurred. Used to determine the discount factor for carbon stock changes.",
+                      "x-modules": [
+                        "Intensities"
+                      ],
+                      "$ref": "#/components/schemas/YearSinceClearing"
+                    },
+                    "burningOccurredWithinThreeYearsOfClearing": {
+                      "type": "boolean",
+                      "description": "Did planned burning occur within 3 years of the land clearing activity? This is used to determine the discount factor for emissions from burning.",
+                      "x-modules": [
+                        "Intensities"
+                      ]
+                    },
                     "type": {
                       "type": "string",
                       "const": "landClearingForestToGrassland"
@@ -3960,6 +4637,12 @@
                     "areaBurntHectares",
                     "isInLeachingZone",
                     "region",
+                    "carbonMassInTreesYearBeforeClearingTonnesPerHectare",
+                    "carbonMassInTrees20YearsAfterClearingTonnesPerHectare",
+                    "carbonMassInDebrisYearBeforeClearingTonnesPerHectare",
+                    "carbonMassInDebris20YearsAfterClearingTonnesPerHectare",
+                    "yearsSinceClearing",
+                    "burningOccurredWithinThreeYearsOfClearing",
                     "type",
                     "pastureProductionSystem"
                   ],
@@ -4156,6 +4839,104 @@
                       ],
                       "$ref": "#/components/schemas/IBRA7Region"
                     },
+                    "carbonMassInTreesYearBeforeClearingTonnesPerHectare": {
+                      "description": "Carbon mass in trees at the end of the year before clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
+                      "x-modules": [
+                        "Intensities"
+                      ],
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "$ref": "#/components/schemas/NonNegativeNumberInput"
+                        },
+                        "quality": {
+                          "default": {},
+                          "$ref": "#/components/schemas/QualityTable"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "additionalProperties": false,
+                      "x-units": "tonnes carbon per hectare"
+                    },
+                    "carbonMassInTrees20YearsAfterClearingTonnesPerHectare": {
+                      "description": "Carbon mass in trees at the end of the 20th year after clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
+                      "x-modules": [
+                        "Intensities"
+                      ],
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "$ref": "#/components/schemas/NonNegativeNumberInput"
+                        },
+                        "quality": {
+                          "default": {},
+                          "$ref": "#/components/schemas/QualityTable"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "additionalProperties": false,
+                      "x-units": "tonnes carbon per hectare"
+                    },
+                    "carbonMassInDebrisYearBeforeClearingTonnesPerHectare": {
+                      "description": "Carbon mass in debris at the end of the year before clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
+                      "x-modules": [
+                        "Intensities"
+                      ],
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "$ref": "#/components/schemas/NonNegativeNumberInput"
+                        },
+                        "quality": {
+                          "default": {},
+                          "$ref": "#/components/schemas/QualityTable"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "additionalProperties": false,
+                      "x-units": "tonnes carbon per hectare"
+                    },
+                    "carbonMassInDebris20YearsAfterClearingTonnesPerHectare": {
+                      "description": "Carbon mass in debris at the end of the 20th year after clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
+                      "x-modules": [
+                        "Intensities"
+                      ],
+                      "type": "object",
+                      "properties": {
+                        "value": {
+                          "$ref": "#/components/schemas/NonNegativeNumberInput"
+                        },
+                        "quality": {
+                          "default": {},
+                          "$ref": "#/components/schemas/QualityTable"
+                        }
+                      },
+                      "required": [
+                        "value"
+                      ],
+                      "additionalProperties": false,
+                      "x-units": "tonnes carbon per hectare"
+                    },
+                    "yearsSinceClearing": {
+                      "description": "Number of years since the land clearing activity occurred. Used to determine the discount factor for carbon stock changes.",
+                      "x-modules": [
+                        "Intensities"
+                      ],
+                      "$ref": "#/components/schemas/YearSinceClearing"
+                    },
+                    "burningOccurredWithinThreeYearsOfClearing": {
+                      "type": "boolean",
+                      "description": "Did planned burning occur within 3 years of the land clearing activity? This is used to determine the discount factor for emissions from burning.",
+                      "x-modules": [
+                        "Intensities"
+                      ]
+                    },
                     "type": {
                       "type": "string",
                       "const": "landClearingForestToSettlements"
@@ -4182,6 +4963,12 @@
                     "areaBurntHectares",
                     "isInLeachingZone",
                     "region",
+                    "carbonMassInTreesYearBeforeClearingTonnesPerHectare",
+                    "carbonMassInTrees20YearsAfterClearingTonnesPerHectare",
+                    "carbonMassInDebrisYearBeforeClearingTonnesPerHectare",
+                    "carbonMassInDebris20YearsAfterClearingTonnesPerHectare",
+                    "yearsSinceClearing",
+                    "burningOccurredWithinThreeYearsOfClearing",
                     "type",
                     "pastureProductionSystem"
                   ],
@@ -5248,6 +6035,31 @@
           "Warren",
           "Wet Tropics",
           "Yalgoo"
+        ]
+      },
+      "YearSinceClearing": {
+        "type": "string",
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19"
         ]
       },
       "CropOnlyProductionSystem": {
@@ -15830,716 +16642,6 @@
           "Other organic fertiliser"
         ]
       },
-      "HorticultureScope1OutputPlusLULUCF": {
-        "type": "object",
-        "properties": {
-          "totalCO2": {
-            "type": "object",
-            "properties": {
-              "tonnesCO2e": {
-                "type": "number"
-              }
-            },
-            "required": [
-              "tonnesCO2e"
-            ],
-            "additionalProperties": false,
-            "description": "Total CO2 scope 1 emissions, in tonnes-CO2e"
-          },
-          "totalCH4": {
-            "type": "object",
-            "properties": {
-              "tonnesCO2e": {
-                "type": "number"
-              }
-            },
-            "required": [
-              "tonnesCO2e"
-            ],
-            "additionalProperties": false,
-            "description": "Total CH4 scope 1 emissions, in tonnes-CO2e"
-          },
-          "totalN2O": {
-            "type": "object",
-            "properties": {
-              "tonnesCO2e": {
-                "type": "number"
-              }
-            },
-            "required": [
-              "tonnesCO2e"
-            ],
-            "additionalProperties": false,
-            "description": "Total N2O scope 1 emissions, in tonnes-CO2e"
-          },
-          "totalOtherGases": {
-            "type": "object",
-            "properties": {
-              "tonnesCO2e": {
-                "type": "number"
-              }
-            },
-            "required": [
-              "tonnesCO2e"
-            ],
-            "additionalProperties": false,
-            "description": "Total scope 1 emissions from other greenhouse gases, in tonnes-CO2e"
-          },
-          "total": {
-            "type": "object",
-            "properties": {
-              "tonnesCO2e": {
-                "type": "number"
-              }
-            },
-            "required": [
-              "tonnesCO2e"
-            ],
-            "additionalProperties": false,
-            "description": "Total scope 1 emissions, in tonnes-CO2e"
-          },
-          "fuelTransportCO2": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "CO2 emissions from fuel transport, in tonnes-CO2e",
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "fuelTransportCH4": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "CH4 emissions from fuel transport, in tonnes-CO2e",
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "fuelTransportN2O": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "N2O emissions from fuel transport, in tonnes-CO2e",
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "fuelStationaryCO2": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "CO2 emissions from fuel stationary, in tonnes-CO2e",
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "fuelStationaryCH4": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "CH4 emissions from fuel stationary, in tonnes-CO2e",
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "fuelStationaryN2O": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "N2O emissions from fuel stationary, in tonnes-CO2e",
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "limeCO2": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "CO2 emissions from lime, in tonnes-CO2e",
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "inorganicFertiliserN2O": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "N2O emissions from inorganic fertiliser, in tonnes-CO2e",
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "inorganicFertiliserCO2": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "CO2 emissions from inorganic fertiliser, in tonnes-CO2e",
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "organicFertiliserN2O": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "N2O emissions from organic fertiliser, in tonnes-CO2e",
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "inorganicFertiliserAtmosphericDepositionN2O": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "N2O emissions from atmospheric deposition, in tonnes-CO2e",
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "organicFertiliserAtmosphericDepositionN2O": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "N2O emissions from atmospheric deposition, in tonnes-CO2e",
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "fertiliserLeachingAndRunoffN2O": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "N2O emissions from leeching and runoff, in tonnes-CO2e",
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "residueLeachingAndRunoffN2O": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "N2O emissions from leeching and runoff, in tonnes-CO2e",
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "cropResidueN2O": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "N2O emissions from crop residue, in tonnes-CO2e",
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "fieldBurningN2O": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "N2O emissions from field burning, in tonnes-CO2e",
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "fieldBurningCH4": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "CH4 emissions from field burning, in tonnes-CO2e",
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "solidWasteCO2": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "CO2 emissions from solid waste, in tonnes-CO2e",
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "solidWasteCH4": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "CH4 emissions from solid waste, in tonnes-CO2e",
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "solidWasteN2O": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "N2O emissions from solid waste, in tonnes-CO2e",
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "woodyCarbonStocksCO2": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "Woody Carbon Stocks CO2 (16.2.1.12). Deprecation note: LULUCF is not part of scope 1, and is not included in the scope 1 totals. Use the same key under lulucf instead",
-            "deprecated": true,
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "biomassBurningCH4": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "Biomass Burning CH4 (16.2.1.4). Deprecation note: LULUCF is not part of scope 1, and is not included in the scope 1 totals. Use the same key under lulucf instead",
-            "deprecated": true,
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "biomassBurningN2O": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "Biomass Burning N2O (16.2.1.4). Deprecation note: LULUCF is not part of scope 1, and is not included in the scope 1 totals. Use the same key under lulucf instead",
-            "deprecated": true,
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "soilOrganicStockLossesCO2": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "Soil Organic Stock Losses CO2 (16.2.1.5). Deprecation note: LULUCF is not part of scope 1, and is not included in the scope 1 totals. Use the same key under lulucf instead",
-            "deprecated": true,
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "harvestedWoodProductsCO2": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "Harvested Wood Products CO2 (16.2.1.7). Deprecation note: LULUCF is not part of scope 1, and is not included in the scope 1 totals. Use the same key under lulucf instead",
-            "deprecated": true,
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "nitrogenMineralisationSoilLossesN2O": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "Nitrogen Mineralisation Soil Losses N2O (16.3.1.1). Deprecation note: LULUCF is not part of scope 1, and is not included in the scope 1 totals. Use the same key under lulucf instead",
-            "deprecated": true,
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "leachingAndRunoffSoilLossesN2O": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "Leaching and Runoff Soil Losses N2O (16.4.1.1). Deprecation note: LULUCF is not part of scope 1, and is not included in the scope 1 totals. Use the same key under lulucf instead",
-            "deprecated": true,
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "savannaFireWoodyCarbonStocksCO2e": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "Savanna Fire Woody Carbon Stocks CO2e (16.5.1.2). Deprecation note: LULUCF is not part of scope 1, and is not included in the scope 1 totals. Use the same key under lulucf instead",
-            "deprecated": true,
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "savannaFireBiomassBurningCO2e": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "Savanna Fire Biomass Burning CO2e (16.5.1.4). Deprecation note: LULUCF is not part of scope 1, and is not included in the scope 1 totals. Use the same key under lulucf instead",
-            "deprecated": true,
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "perennialWoodyCropsRemovalsCO2": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "Perennial Woody Crops Removals CO2 (16.6.1.1). Deprecation note: LULUCF is not part of scope 1, and is not included in the scope 1 totals. Use the same key under lulucf instead",
-            "deprecated": true,
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "perennialWoodyCropsEmissionsCO2": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "Perennial Woody Crops Emissions CO2 (16.6.1.3). Deprecation note: LULUCF is not part of scope 1, and is not included in the scope 1 totals. Use the same key under lulucf instead",
-            "deprecated": true,
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          }
-        },
-        "required": [
-          "totalCO2",
-          "totalCH4",
-          "totalN2O",
-          "totalOtherGases",
-          "total",
-          "fuelTransportCO2",
-          "fuelTransportCH4",
-          "fuelTransportN2O",
-          "fuelStationaryCO2",
-          "fuelStationaryCH4",
-          "fuelStationaryN2O",
-          "limeCO2",
-          "inorganicFertiliserN2O",
-          "inorganicFertiliserCO2",
-          "organicFertiliserN2O",
-          "inorganicFertiliserAtmosphericDepositionN2O",
-          "organicFertiliserAtmosphericDepositionN2O",
-          "fertiliserLeachingAndRunoffN2O",
-          "residueLeachingAndRunoffN2O",
-          "cropResidueN2O",
-          "fieldBurningN2O",
-          "fieldBurningCH4",
-          "solidWasteCO2",
-          "solidWasteCH4",
-          "solidWasteN2O",
-          "woodyCarbonStocksCO2",
-          "biomassBurningCH4",
-          "biomassBurningN2O",
-          "soilOrganicStockLossesCO2",
-          "harvestedWoodProductsCO2",
-          "nitrogenMineralisationSoilLossesN2O",
-          "leachingAndRunoffSoilLossesN2O",
-          "savannaFireWoodyCarbonStocksCO2e",
-          "savannaFireBiomassBurningCO2e",
-          "perennialWoodyCropsRemovalsCO2",
-          "perennialWoodyCropsEmissionsCO2"
-        ],
-        "additionalProperties": false,
-        "description": "Scope 1 greenhouse gas emissions are the emissions released to the atmosphere as a direct result of an activity, in tonnes-CO2e (tonnes of carbon dioxide equivalent)"
-      },
       "OutputMethod1": {
         "type": "object",
         "properties": {
@@ -17007,81 +17109,511 @@
       "LULUCFOutput": {
         "type": "object",
         "properties": {
-          "woodyCarbonStocksCO2": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "Woody Carbon Stocks CO2 (16.2.1.12)",
+          "emissions": {
             "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
+            "properties": {
+              "woodyCarbonStocksCO2": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/OutputMethod1"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OutputMethod2"
+                  }
+                ],
+                "description": "Woody Carbon Stocks CO2 (16.2.1.12)",
+                "type": "object",
+                "discriminator": {
+                  "propertyName": "method",
+                  "mapping": {
+                    "1": "#/components/schemas/OutputMethod1",
+                    "2": "#/components/schemas/OutputMethod2"
+                  }
+                }
+              },
+              "biomassBurningCH4": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/OutputMethod1"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OutputMethod2"
+                  }
+                ],
+                "description": "Biomass Burning CH4 (16.2.1.4)",
+                "type": "object",
+                "discriminator": {
+                  "propertyName": "method",
+                  "mapping": {
+                    "1": "#/components/schemas/OutputMethod1",
+                    "2": "#/components/schemas/OutputMethod2"
+                  }
+                }
+              },
+              "biomassBurningN2O": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/OutputMethod1"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OutputMethod2"
+                  }
+                ],
+                "description": "Biomass Burning N2O (16.2.1.4)",
+                "type": "object",
+                "discriminator": {
+                  "propertyName": "method",
+                  "mapping": {
+                    "1": "#/components/schemas/OutputMethod1",
+                    "2": "#/components/schemas/OutputMethod2"
+                  }
+                }
+              },
+              "soilOrganicStockLossesCO2": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/OutputMethod1"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OutputMethod2"
+                  }
+                ],
+                "description": "Soil Organic Stock Losses CO2 (16.2.1.5)",
+                "type": "object",
+                "discriminator": {
+                  "propertyName": "method",
+                  "mapping": {
+                    "1": "#/components/schemas/OutputMethod1",
+                    "2": "#/components/schemas/OutputMethod2"
+                  }
+                }
+              },
+              "nitrogenMineralisationSoilLossesN2O": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/OutputMethod1"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OutputMethod2"
+                  }
+                ],
+                "description": "Nitrogen Mineralisation Soil Losses N2O (16.3.1.1)",
+                "type": "object",
+                "discriminator": {
+                  "propertyName": "method",
+                  "mapping": {
+                    "1": "#/components/schemas/OutputMethod1",
+                    "2": "#/components/schemas/OutputMethod2"
+                  }
+                }
+              },
+              "leachingAndRunoffSoilLossesN2O": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/OutputMethod1"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OutputMethod2"
+                  }
+                ],
+                "description": "Leaching and Runoff Soil Losses N2O (16.4.1.1)",
+                "type": "object",
+                "discriminator": {
+                  "propertyName": "method",
+                  "mapping": {
+                    "1": "#/components/schemas/OutputMethod1",
+                    "2": "#/components/schemas/OutputMethod2"
+                  }
+                }
+              },
+              "savannaFireWoodyCarbonStocksCO2e": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/OutputMethod1"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OutputMethod2"
+                  }
+                ],
+                "description": "Savanna Fire Woody Carbon Stocks CO2e (16.5.1.2)",
+                "type": "object",
+                "discriminator": {
+                  "propertyName": "method",
+                  "mapping": {
+                    "1": "#/components/schemas/OutputMethod1",
+                    "2": "#/components/schemas/OutputMethod2"
+                  }
+                }
+              },
+              "savannaFireBiomassBurningCO2e": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/OutputMethod1"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OutputMethod2"
+                  }
+                ],
+                "description": "Savanna Fire Biomass Burning CO2e (16.5.1.4)",
+                "type": "object",
+                "discriminator": {
+                  "propertyName": "method",
+                  "mapping": {
+                    "1": "#/components/schemas/OutputMethod1",
+                    "2": "#/components/schemas/OutputMethod2"
+                  }
+                }
+              },
+              "perennialWoodyCropsRemovalsCO2": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/OutputMethod1"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OutputMethod2"
+                  }
+                ],
+                "description": "Perennial Woody Crops Removals CO2 (16.6.1.1)",
+                "type": "object",
+                "discriminator": {
+                  "propertyName": "method",
+                  "mapping": {
+                    "1": "#/components/schemas/OutputMethod1",
+                    "2": "#/components/schemas/OutputMethod2"
+                  }
+                }
+              },
+              "perennialWoodyCropsEmissionsCO2": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/OutputMethod1"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OutputMethod2"
+                  }
+                ],
+                "description": "Perennial Woody Crops Emissions CO2 (16.6.1.3)",
+                "type": "object",
+                "discriminator": {
+                  "propertyName": "method",
+                  "mapping": {
+                    "1": "#/components/schemas/OutputMethod1",
+                    "2": "#/components/schemas/OutputMethod2"
+                  }
+                }
+              },
+              "total": {
+                "type": "object",
+                "properties": {
+                  "tonnesCO2e": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "tonnesCO2e"
+                ],
+                "additionalProperties": false,
+                "description": "Total net LULUCF emissions for the reporting year, in tonnes-CO2e. Excludes harvested wood products"
               }
-            }
+            },
+            "required": [
+              "woodyCarbonStocksCO2",
+              "biomassBurningCH4",
+              "biomassBurningN2O",
+              "soilOrganicStockLossesCO2",
+              "nitrogenMineralisationSoilLossesN2O",
+              "leachingAndRunoffSoilLossesN2O",
+              "savannaFireWoodyCarbonStocksCO2e",
+              "savannaFireBiomassBurningCO2e",
+              "perennialWoodyCropsRemovalsCO2",
+              "perennialWoodyCropsEmissionsCO2",
+              "total"
+            ],
+            "additionalProperties": false,
+            "description": "LULUCF net emissions calculated using the methodology described in VEERG chapter 16. These are the emissions that are included in the net total."
           },
-          "biomassBurningCH4": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "Biomass Burning CH4 (16.2.1.4)",
+          "intensities": {
             "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "biomassBurningN2O": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
+            "properties": {
+              "woodyCarbonStocksNonLandClearingCO2": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/OutputMethod1"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OutputMethod2"
+                  }
+                ],
+                "description": "Woody Carbon Stocks CO2 from activities not related to land clearing (16.2.1.12)",
+                "type": "object",
+                "discriminator": {
+                  "propertyName": "method",
+                  "mapping": {
+                    "1": "#/components/schemas/OutputMethod1",
+                    "2": "#/components/schemas/OutputMethod2"
+                  }
+                }
               },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "Biomass Burning N2O (16.2.1.4)",
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "soilOrganicStockLossesCO2": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
+              "woodyCarbonStocksLandClearingCO2": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/OutputMethod1"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OutputMethod2"
+                  }
+                ],
+                "description": "Woody Carbon Stocks CO2 from activities related to land clearing (A 2.6)",
+                "type": "object",
+                "discriminator": {
+                  "propertyName": "method",
+                  "mapping": {
+                    "1": "#/components/schemas/OutputMethod1",
+                    "2": "#/components/schemas/OutputMethod2"
+                  }
+                }
               },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
+              "biomassBurningNonLandClearingCH4": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/OutputMethod1"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OutputMethod2"
+                  }
+                ],
+                "description": "Biomass Burning CH4 from activities not related to land clearing (16.2.1.4)",
+                "type": "object",
+                "discriminator": {
+                  "propertyName": "method",
+                  "mapping": {
+                    "1": "#/components/schemas/OutputMethod1",
+                    "2": "#/components/schemas/OutputMethod2"
+                  }
+                }
+              },
+              "biomassBurningLandClearingCH4": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/OutputMethod1"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OutputMethod2"
+                  }
+                ],
+                "description": "Biomass Burning CH4 from activities related to land clearing (A 2.6)",
+                "type": "object",
+                "discriminator": {
+                  "propertyName": "method",
+                  "mapping": {
+                    "1": "#/components/schemas/OutputMethod1",
+                    "2": "#/components/schemas/OutputMethod2"
+                  }
+                }
+              },
+              "biomassBurningNonLandClearingN2O": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/OutputMethod1"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OutputMethod2"
+                  }
+                ],
+                "description": "Biomass Burning N2O from activities not related to land clearing (16.2.1.4)",
+                "type": "object",
+                "discriminator": {
+                  "propertyName": "method",
+                  "mapping": {
+                    "1": "#/components/schemas/OutputMethod1",
+                    "2": "#/components/schemas/OutputMethod2"
+                  }
+                }
+              },
+              "biomassBurningLandClearingN2O": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/OutputMethod1"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OutputMethod2"
+                  }
+                ],
+                "description": "Biomass Burning N2O from activities related to land clearing (A 2.6)",
+                "type": "object",
+                "discriminator": {
+                  "propertyName": "method",
+                  "mapping": {
+                    "1": "#/components/schemas/OutputMethod1",
+                    "2": "#/components/schemas/OutputMethod2"
+                  }
+                }
+              },
+              "soilOrganicStockLossesCO2": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/OutputMethod1"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OutputMethod2"
+                  }
+                ],
+                "description": "Soil Organic Stock Losses CO2 (16.2.1.5)",
+                "type": "object",
+                "discriminator": {
+                  "propertyName": "method",
+                  "mapping": {
+                    "1": "#/components/schemas/OutputMethod1",
+                    "2": "#/components/schemas/OutputMethod2"
+                  }
+                }
+              },
+              "nitrogenMineralisationSoilLossesN2O": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/OutputMethod1"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OutputMethod2"
+                  }
+                ],
+                "description": "Nitrogen Mineralisation Soil Losses N2O (16.3.1.1)",
+                "type": "object",
+                "discriminator": {
+                  "propertyName": "method",
+                  "mapping": {
+                    "1": "#/components/schemas/OutputMethod1",
+                    "2": "#/components/schemas/OutputMethod2"
+                  }
+                }
+              },
+              "leachingAndRunoffSoilLossesN2O": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/OutputMethod1"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OutputMethod2"
+                  }
+                ],
+                "description": "Leaching and Runoff Soil Losses N2O (16.4.1.1)",
+                "type": "object",
+                "discriminator": {
+                  "propertyName": "method",
+                  "mapping": {
+                    "1": "#/components/schemas/OutputMethod1",
+                    "2": "#/components/schemas/OutputMethod2"
+                  }
+                }
+              },
+              "savannaFireWoodyCarbonStocksCO2e": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/OutputMethod1"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OutputMethod2"
+                  }
+                ],
+                "description": "Savanna Fire Woody Carbon Stocks CO2e (16.5.1.2)",
+                "type": "object",
+                "discriminator": {
+                  "propertyName": "method",
+                  "mapping": {
+                    "1": "#/components/schemas/OutputMethod1",
+                    "2": "#/components/schemas/OutputMethod2"
+                  }
+                }
+              },
+              "savannaFireBiomassBurningCO2e": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/OutputMethod1"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OutputMethod2"
+                  }
+                ],
+                "description": "Savanna Fire Biomass Burning CO2e (16.5.1.4)",
+                "type": "object",
+                "discriminator": {
+                  "propertyName": "method",
+                  "mapping": {
+                    "1": "#/components/schemas/OutputMethod1",
+                    "2": "#/components/schemas/OutputMethod2"
+                  }
+                }
+              },
+              "perennialWoodyCropsRemovalsCO2": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/OutputMethod1"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OutputMethod2"
+                  }
+                ],
+                "description": "Perennial Woody Crops Removals CO2 (16.6.1.1)",
+                "type": "object",
+                "discriminator": {
+                  "propertyName": "method",
+                  "mapping": {
+                    "1": "#/components/schemas/OutputMethod1",
+                    "2": "#/components/schemas/OutputMethod2"
+                  }
+                }
+              },
+              "perennialWoodyCropsEmissionsCO2": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/OutputMethod1"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OutputMethod2"
+                  }
+                ],
+                "description": "Perennial Woody Crops Emissions CO2 (16.6.1.3)",
+                "type": "object",
+                "discriminator": {
+                  "propertyName": "method",
+                  "mapping": {
+                    "1": "#/components/schemas/OutputMethod1",
+                    "2": "#/components/schemas/OutputMethod2"
+                  }
+                }
+              },
+              "total": {
+                "type": "object",
+                "properties": {
+                  "tonnesCO2e": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "tonnesCO2e"
+                ],
+                "additionalProperties": false,
+                "description": "Total LULUCF emissions that can be allocated to products for intensities, in tonnes-CO2e"
               }
+            },
+            "required": [
+              "woodyCarbonStocksNonLandClearingCO2",
+              "woodyCarbonStocksLandClearingCO2",
+              "biomassBurningNonLandClearingCH4",
+              "biomassBurningLandClearingCH4",
+              "biomassBurningNonLandClearingN2O",
+              "biomassBurningLandClearingN2O",
+              "soilOrganicStockLossesCO2",
+              "nitrogenMineralisationSoilLossesN2O",
+              "leachingAndRunoffSoilLossesN2O",
+              "savannaFireWoodyCarbonStocksCO2e",
+              "savannaFireBiomassBurningCO2e",
+              "perennialWoodyCropsRemovalsCO2",
+              "perennialWoodyCropsEmissionsCO2",
+              "total"
             ],
-            "description": "Soil Organic Stock Losses CO2 (16.2.1.5)",
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
+            "additionalProperties": false,
+            "description": "LULUCF emissions that can be allocated to intensities, following the specific guidance in CRF 10.3 and chapter 16 A2.6. Land clearing emissions in particular must be calculated correctly for allocation to product intensities"
           },
           "harvestedWoodProductsCO2": {
             "oneOf": [
@@ -17092,7 +17624,7 @@
                 "$ref": "#/components/schemas/OutputMethod2"
               }
             ],
-            "description": "Harvested Wood Products CO2 (16.2.1.7)",
+            "description": "Harvested Wood Products CO2 (16.2.1.7). Note this is not included in the LULUCF emissions total, and is reported here separately",
             "type": "object",
             "discriminator": {
               "propertyName": "method",
@@ -17101,148 +17633,12 @@
                 "2": "#/components/schemas/OutputMethod2"
               }
             }
-          },
-          "nitrogenMineralisationSoilLossesN2O": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "Nitrogen Mineralisation Soil Losses N2O (16.3.1.1)",
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "leachingAndRunoffSoilLossesN2O": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "Leaching and Runoff Soil Losses N2O (16.4.1.1)",
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "savannaFireWoodyCarbonStocksCO2e": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "Savanna Fire Woody Carbon Stocks CO2e (16.5.1.2)",
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "savannaFireBiomassBurningCO2e": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "Savanna Fire Biomass Burning CO2e (16.5.1.4)",
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "perennialWoodyCropsRemovalsCO2": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "Perennial Woody Crops Removals CO2 (16.6.1.1)",
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "perennialWoodyCropsEmissionsCO2": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OutputMethod1"
-              },
-              {
-                "$ref": "#/components/schemas/OutputMethod2"
-              }
-            ],
-            "description": "Perennial Woody Crops Emissions CO2 (16.6.1.3)",
-            "type": "object",
-            "discriminator": {
-              "propertyName": "method",
-              "mapping": {
-                "1": "#/components/schemas/OutputMethod1",
-                "2": "#/components/schemas/OutputMethod2"
-              }
-            }
-          },
-          "total": {
-            "type": "object",
-            "properties": {
-              "tonnesCO2e": {
-                "type": "number"
-              }
-            },
-            "required": [
-              "tonnesCO2e"
-            ],
-            "additionalProperties": false,
-            "description": "Total LULUCF emissions, in tonnes-CO2e. Excludes harvested wood products"
           }
         },
         "required": [
-          "woodyCarbonStocksCO2",
-          "biomassBurningCH4",
-          "biomassBurningN2O",
-          "soilOrganicStockLossesCO2",
-          "harvestedWoodProductsCO2",
-          "nitrogenMineralisationSoilLossesN2O",
-          "leachingAndRunoffSoilLossesN2O",
-          "savannaFireWoodyCarbonStocksCO2e",
-          "savannaFireBiomassBurningCO2e",
-          "perennialWoodyCropsRemovalsCO2",
-          "perennialWoodyCropsEmissionsCO2",
-          "total"
+          "emissions",
+          "intensities",
+          "harvestedWoodProductsCO2"
         ],
         "additionalProperties": false,
         "description": "Land use, land use change and forestry (LULUCF) emissions for the enterprise. Reported separately from scopes 1, 2 and 3, and included in the net total"

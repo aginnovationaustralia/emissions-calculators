@@ -1,5 +1,4 @@
 import { Scope1TotalsSchema } from '@/calculators/types/scope1.output';
-import { LULUCFInScope1OutputSchema } from '@/modules/lulucf/output';
 import { outputKey } from '@/tools/zod';
 import { OUTPUTDESCRIPTIONS } from '@/types/descriptions.schema';
 import { z } from 'zod';
@@ -42,13 +41,3 @@ export const GrainsScope1OutputSchema =
   }).meta({ id: 'GrainsScope1Output', description: OUTPUTDESCRIPTIONS.scope1 });
 
 export type GrainsScope1Output = z.infer<typeof GrainsScope1OutputSchema>;
-
-export const GrainsScope1OutputSchemaPlusLULUCF =
-  GrainsScope1OutputSchema.extend(LULUCFInScope1OutputSchema.shape).meta({
-    id: 'GrainsScope1OutputPlusLULUCF',
-    description: OUTPUTDESCRIPTIONS.scope1,
-  });
-
-export type GrainsScope1OutputPlusLULUCF = z.infer<
-  typeof GrainsScope1OutputSchemaPlusLULUCF
->;

@@ -1,10 +1,10 @@
-import { calculateLULUCF } from '@/modules/lulucf/calculate';
-import { ConstantsForLULUCF } from '@/modules/lulucf/constants';
+import { HasCommonConstants } from '@/constants/types';
 import {
-  LULUCFOutput,
-  LULUCFOutputSchema,
-  lulucfKeysExcludedFromTotal,
-} from '@/modules/lulucf/output';
+  calculateLULUCF,
+  serialiseLULUCF,
+  totalLULUCF,
+} from '@/modules/lulucf/calculate';
+import { ConstantsForLULUCF } from '@/modules/lulucf/constants';
 import { calculateElectricityScope2 } from '@/modules/scope2/14-electricity';
 import { calculateElectricityScope3 } from '@/modules/scope3/15.11-electricity';
 import {
@@ -14,46 +14,19 @@ import {
   ScopesSchema,
 } from '@/tools/calculators';
 import { Container } from '@/tools/containers';
+import { exposeMassValue } from '@/tools/extract';
 import {
   buildCalculatorLedger,
   exposeTonnesCO2e,
   serialiseCalculatorLedger,
-  serialiseScope,
-  sumCO2e,
 } from '@/tools/ledger';
-import { exposeMassValue } from '@/tools/extract';
 import { Mass } from '@/tools/units';
 import z from 'zod';
-import { HasCommonConstants } from '@/constants/types';
 import { ExecutionContext } from '../executionContext';
 import { ActivityInputTransformed } from '../types/activity.input';
 import { EnterpriseInputTransformed } from '../types/enterprise.input';
 import { Scope2Output } from '../types/scope2.output';
 import { entriesFromObject, objectFromEntries } from './tools/object';
-
-/**
- * The scope 1 shape an individual calculator produces per activity: every scope 1 key on its
- * output schema except the LULUCF ones. LULUCF is calculated once for the whole enterprise and
- * folded into the top level scope 1 totals below, so it never appears on a per-activity result.
- */
-type Scope1WithoutLULUCF<KS1 extends string> = Record<
-  Exclude<KS1, keyof LULUCFOutput>,
-  unknown
->;
-
-const lulucfKeys = new Set<string>(Object.keys(LULUCFOutputSchema.shape));
-
-/**
- * Narrows a `[key, schema]` entry off a scope1 output shape to exclude LULUCF keys, so
- * `entriesFromObject(...).filter(isNotLulucfKey)` gives back an array TS can rebuild into
- * exactly the `Scope1WithoutLULUCF<KS1>` shape - no cast needed, same as the `isN2O`/`isCH4`
- * type guards in `tools/totals.ts` narrow a filtered array without one.
- */
-function isNotLulucfKey<K extends string>(
-  entry: [K, z.ZodType],
-): entry is [Exclude<K, keyof LULUCFOutput>, z.ZodType] {
-  return !lulucfKeys.has(entry[0]);
-}
 
 /*
   2.2.1 Module Map
@@ -149,9 +122,11 @@ const addOutputs = <KOutputs extends string>(
  * LULUCF numbers, since LULUCF is only ever calculated for the whole enterprise. Like
  * calculateScope1, it also receives the whole input.
  * @param getTotalIntensities - Calculates the enterprise-wide intensities, including LULUCF.
- * The net total it receives already includes the LULUCF total, so intensities excluding LULUCF
- * must subtract the LULUCF total from it. Both totals are CO2e mass containers, and both leave
- * out harvested wood products. Like calculateScope1, it also receives the whole input.
+ * The LULUCF used for intensities is `lulucf.intensities` (land clearing handled per chapter 16
+ * A 2.6), not `lulucf.emissions`. The net total it receives already includes that LULUCF
+ * intensities total, so intensities excluding LULUCF must subtract the LULUCF total from it.
+ * Both totals are CO2e mass containers, and both leave out harvested wood products. Like
+ * calculateScope1, it also receives the whole input.
  * @param calculateOutputs - Optional, see `CalculateOutputs`. Each activity's outputs are
  * reported under `intermediate[].outputs`, and their sum (starting from the outputs for no
  * activity, all 0) under the top level `outputs`.
@@ -166,7 +141,7 @@ export const createCalculator =
     },
     TContext extends ConstantsForLULUCF,
     KS1 extends string,
-    S1 extends Scope1WithoutLULUCF<KS1>,
+    S1 extends Record<KS1, unknown>,
     KS3 extends string,
     S3 extends Record<KS3, unknown>,
     TSingleIntensities extends object,
@@ -233,16 +208,8 @@ export const createCalculator =
       };
     });
 
-    // calculateScope1 never returns LULUCF keys (they're added to the top level scope 1 below),
-    // so mergeScopeOutputs needs a scope1 schema that agrees - built here by filtering them out
-    // of outputSchema.scope1, whose shape does declare them (they belong on the calculator's
-    // full output, not on any one activity's contribution to it).
-    const scope1ShapeWithoutLulucf = objectFromEntries<
-      Record<Exclude<KS1, keyof LULUCFOutput>, z.ZodType>
-    >(entriesFromObject(outputSchema.scope1.shape).filter(isNotLulucfKey));
-
     const merged = mergeScopeOutputs(activityResults, {
-      scope1: { shape: scope1ShapeWithoutLulucf },
+      scope1: outputSchema.scope1,
       scope2: outputSchema.scope2,
       scope3: outputSchema.scope3,
     });
@@ -252,12 +219,13 @@ export const createCalculator =
     // LULUCF is not part of scope 1, so the enterprise ledger (and its scope 1 totals) is built
     // without it, and LULUCF is added to the net total separately.
     const enterprise = buildCalculatorLedger(merged);
-    const lulucfTotal = sumCO2e(
-      entriesFromObject(lulucf)
-        .filter(([key]) => !lulucfKeysExcludedFromTotal.has(key))
-        .map(([, value]) => value),
+    const lulucfTotals = totalLULUCF(lulucf);
+    const netTotal = enterprise.net.plus(lulucfTotals.emissions);
+    // Intensities allocate LULUCF to products using the intensities LULUCF total, which differs
+    // from the emissions total in how land clearing is accounted for (chapter 16 A 2.6)
+    const netTotalForIntensities = enterprise.net.plus(
+      lulucfTotals.intensities,
     );
-    const netTotal = enterprise.net.plus(lulucfTotal);
     const serialisedEnterprise = serialiseCalculatorLedger(enterprise);
 
     const activityLedgers = activityResults.map((activity) => ({
@@ -280,20 +248,10 @@ export const createCalculator =
       );
 
     return {
-      // The LULUCF keys stay on scope 1 for backwards compatibility, but are not in its totals
-      scope1: serialiseScope(
-        {
-          emissions: { ...merged.scope1, ...lulucf },
-          totals: enterprise.scope1.totals,
-        },
-        1,
-      ),
+      scope1: serialisedEnterprise.scope1,
       scope2: serialisedEnterprise.scope2,
       scope3: serialisedEnterprise.scope3,
-      lulucf: serialiseScope(
-        { emissions: lulucf, totals: { total: lulucfTotal } },
-        1,
-      ),
+      lulucf: serialiseLULUCF(lulucf, lulucfTotals),
       net: {
         total: exposeTonnesCO2e(netTotal),
       },
@@ -309,8 +267,8 @@ export const createCalculator =
         ...outputsPart(outputs),
       })),
       intensities: getTotalIntensities(
-        netTotal,
-        lulucfTotal,
+        netTotalForIntensities,
+        lulucfTotals.intensities,
         activities,
         context,
         input,

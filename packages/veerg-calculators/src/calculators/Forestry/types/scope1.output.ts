@@ -1,11 +1,9 @@
 import { Scope1TotalsSchema } from '@/calculators/types/scope1.output';
-import { LULUCFOutputSchema } from '@/modules/lulucf/output';
 import { outputKey } from '@/tools/zod';
 import { OUTPUTDESCRIPTIONS } from '@/types/descriptions.schema';
 import { z } from 'zod';
 
-export const ForestryScope1OutputSchema = LULUCFOutputSchema.safeExtend({
-  ...Scope1TotalsSchema.shape,
+export const ForestryScope1OutputSchema = Scope1TotalsSchema.safeExtend({
   fuelTransportCO2: outputKey(OUTPUTDESCRIPTIONS.fuelTransportCO2),
   fuelTransportCH4: outputKey(OUTPUTDESCRIPTIONS.fuelTransportCH4),
   fuelTransportN2O: outputKey(OUTPUTDESCRIPTIONS.fuelTransportN2O),

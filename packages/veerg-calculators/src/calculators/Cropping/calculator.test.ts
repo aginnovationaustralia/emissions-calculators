@@ -1,7 +1,7 @@
 import { divideBySafeFromZero } from '@/calculators/common/tools/calculate';
 import { LULUCFInput } from '@/modules';
 import { calculateLULUCF } from '@/modules/lulucf/calculate';
-import { LULUCFOutputSchema } from '@/modules/lulucf/output';
+import { LULUCFEmissionsOutputSchema } from '@/modules/lulucf/output';
 import { testContext } from '@/test/Grains/context';
 import {
   grainsTestData,
@@ -30,6 +30,12 @@ const lulucfLandUseInput: LULUCFInput = {
       carbonMassInTreesPreviousYearTonnesPerHectare: nv(50),
       carbonMassInDebrisCurrentYearTonnesPerHectare: nv(5),
       carbonMassInDebrisPreviousYearTonnesPerHectare: nv(20),
+      carbonMassInTreesYearBeforeClearingTonnesPerHectare: nv(50),
+      carbonMassInTrees20YearsAfterClearingTonnesPerHectare: nv(10),
+      carbonMassInDebrisYearBeforeClearingTonnesPerHectare: nv(20),
+      carbonMassInDebris20YearsAfterClearingTonnesPerHectare: nv(5),
+      yearsSinceClearing: '0',
+      burningOccurredWithinThreeYearsOfClearing: false,
       massCH4FromBiomassBurningTonnesPerHectare: nv(0),
       massN2OFromBiomassBurningTonnesPerHectare: nv(0),
       region: 'Arnhem Coast',
@@ -151,17 +157,23 @@ describe('Cropping Calculator', () => {
       const context = testContext('Cropping');
       const lulucf = calculateLULUCF(input, context);
       fullLulucfWoodyCarbonStocksCO2 =
-        lulucf.woodyCarbonStocksCO2.unit.store.toNumber();
+        lulucf.emissions.woodyCarbonStocksCO2.unit.store.toNumber();
       emissions = calculateCropping(input, context);
     });
 
-    it('includes the full, unallocated LULUCF total only in the merged scope 1 output', () => {
-      expect(emissions.scope1.woodyCarbonStocksCO2.amountGasKg).toBeCloseTo(
-        fullLulucfWoodyCarbonStocksCO2,
-      );
+    it('reports the full, unallocated LULUCF only under lulucf', () => {
+      expect(
+        emissions.lulucf.emissions.woodyCarbonStocksCO2.amountGasKg,
+      ).toBeCloseTo(fullLulucfWoodyCarbonStocksCO2);
     });
 
-    it('does not include LULUCF keys in per-crop intermediate scope 1 outputs', () => {
+    it('does not include LULUCF keys in any scope 1 output', () => {
+      const lulucfKeys = Object.keys(LULUCFEmissionsOutputSchema.shape).filter(
+        (key) => key !== 'total',
+      );
+      for (const key of lulucfKeys) {
+        expect(emissions.scope1).not.toHaveProperty(key);
+      }
       for (const crop of emissions.intermediate) {
         expect(crop.scope1).not.toHaveProperty('woodyCarbonStocksCO2');
       }
@@ -171,13 +183,18 @@ describe('Cropping Calculator', () => {
   describe('intensities', () => {
     let input: CroppingInputTransformed;
     let emissions: CroppingOutput;
-    let lulucfTotalCO2e: number;
+    let lulucfEmissionsTotalCO2e: number;
+    let lulucfIntensitiesTotalCO2e: number;
 
     beforeEach(() => {
       input = CroppingInputSchema.parse(lulucfCroppingTestInput);
       const context = testContext('Cropping');
-      lulucfTotalCO2e = sumOfValuesInKgCO2e(
-        calculateLULUCF(input, context),
+      const lulucf = calculateLULUCF(input, context);
+      lulucfEmissionsTotalCO2e = sumOfValuesInKgCO2e(
+        lulucf.emissions,
+      ).toNumber();
+      lulucfIntensitiesTotalCO2e = sumOfValuesInKgCO2e(
+        lulucf.intensities,
       ).toNumber();
       emissions = calculateCropping(input, context);
     });
@@ -190,18 +207,18 @@ describe('Cropping Calculator', () => {
       } = emissions.intensities;
 
       expect(grainProducedKg.value).toBe(1800 * 1000); // Convert tonnes to kg
+      const netExcludingLulucfKg =
+        tonnesToKg(emissions.net.total.tonnesCO2e).toNumber() -
+        lulucfEmissionsTotalCO2e;
+      // Intensities including LULUCF use the LULUCF intensities total, not the emissions total
       expect(grainsIncludingLULUCF.value).toBeCloseTo(
         divideBySafeFromZero(
-          tonnesToKg(emissions.net.total.tonnesCO2e).toNumber(),
+          netExcludingLulucfKg + lulucfIntensitiesTotalCO2e,
           grainProducedKg.value,
         ),
       );
       expect(grainsExcludingLULUCF.value).toBeCloseTo(
-        divideBySafeFromZero(
-          tonnesToKg(emissions.net.total.tonnesCO2e).toNumber() -
-            lulucfTotalCO2e,
-          grainProducedKg.value,
-        ),
+        divideBySafeFromZero(netExcludingLulucfKg, grainProducedKg.value),
       );
       // Land clearing is a net LULUCF emission, so excluding it lowers the intensity
       expect(grainsExcludingLULUCF.value).toBeLessThan(
@@ -295,14 +312,16 @@ describe('Cropping Calculator', () => {
       const input = CroppingInputSchema.parse(sequestrationInput);
       const context = testContext('Cropping');
       lulucfTotalKgCO2e = sumOfValuesInKgCO2e(
-        calculateLULUCF(input, context),
+        calculateLULUCF(input, context).emissions,
       ).toNumber();
       emissions = calculateCropping(input, context);
     });
 
     it('has negative LULUCF emissions included in the net total', () => {
       expect(lulucfTotalKgCO2e).toBeLessThan(0);
-      expect(emissions.scope1.woodyCarbonStocksCO2.amountGasKg).toBeLessThan(0);
+      expect(
+        emissions.lulucf.emissions.woodyCarbonStocksCO2.amountGasKg,
+      ).toBeLessThan(0);
     });
 
     it('reports a higher intensity when sequestration is excluded', () => {
@@ -348,11 +367,7 @@ describe('Cropping Calculator', () => {
         ...individualOutputs
       } = emissions.scope1;
 
-      // The LULUCF keys are still on scope 1 for backwards compatibility, but LULUCF is not
-      // part of scope 1, so they are not included in any scope 1 total
-      const lulucfKeys = new Set(Object.keys(LULUCFOutputSchema.shape));
-      Object.entries(individualOutputs).forEach(([key, value]) => {
-        if (lulucfKeys.has(key)) return;
+      Object.values(individualOutputs).forEach((value) => {
         switch (value.gas) {
           case 'CO2':
             totalFromCO2keys += value.amountTonnesCO2e;
@@ -418,12 +433,8 @@ describe('Cropping Calculator', () => {
       expect(total.tonnesCO2e).toBeCloseTo(sumOfKeys, 7);
     });
 
-    it('calculates the LULUCF total correctly, excluding harvested wood products', () => {
-      const {
-        total,
-        harvestedWoodProductsCO2: _harvestedWoodProducts,
-        ...lulucfIncludedInTotal
-      } = emissions.lulucf;
+    it('calculates the LULUCF emissions total correctly, excluding harvested wood products', () => {
+      const { total, ...lulucfIncludedInTotal } = emissions.lulucf.emissions;
       const sumOfKeys = Object.values(lulucfIncludedInTotal).reduce(
         (acc, curr) => acc + curr.amountTonnesCO2e,
         0,
@@ -433,12 +444,21 @@ describe('Cropping Calculator', () => {
       expect(total.tonnesCO2e).not.toBeCloseTo(0);
     });
 
+    it('calculates the LULUCF intensities total correctly, excluding harvested wood products', () => {
+      const { total, ...lulucfIncludedInTotal } = emissions.lulucf.intensities;
+      const sumOfKeys = Object.values(lulucfIncludedInTotal).reduce(
+        (acc, curr) => acc + curr.amountTonnesCO2e,
+        0,
+      );
+      expect(total.tonnesCO2e).toBeCloseTo(sumOfKeys, 7);
+    });
+
     it('calculates net total correctly', () => {
       const scopeSum =
         emissions.scope1.total.tonnesCO2e +
         emissions.scope2.total.tonnesCO2e +
         emissions.scope3.total.tonnesCO2e +
-        emissions.lulucf.total.tonnesCO2e;
+        emissions.lulucf.emissions.total.tonnesCO2e;
       expect(emissions.net.total.tonnesCO2e).toBeCloseTo(scopeSum, 7);
     });
   });

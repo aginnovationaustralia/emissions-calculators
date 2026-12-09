@@ -38,8 +38,7 @@ const DEFAULT_INITIAL_TREES: FullCAMClearableAreaInput['initialTrees'] = {
 
 function isClearableOverrides(
   overrides:
-    | Partial<FullCAMClearableAreaInput>
-    | Partial<FullCAMUnclearableAreaInput>,
+    Partial<FullCAMClearableAreaInput> | Partial<FullCAMUnclearableAreaInput>,
 ): overrides is Partial<FullCAMClearableAreaInput> {
   return (
     ('isInLeachingZone' in overrides &&
@@ -508,6 +507,11 @@ describe('extractKeyFieldsFromFullCAMOutput', () => {
           carbonMassInForestProductsPerHectare: 0,
           ch4FromBiomassBurningPerHectare: 0.5,
           n2oFromBiomassBurningPerHectare: 0.1,
+          // No clearing event, so the land clearing fields are all 0
+          carbonMassInTreesYearBeforeClearingTonnesPerHectare: 0,
+          carbonMassInTrees20YearsAfterClearingTonnesPerHectare: 0,
+          carbonMassInDebrisYearBeforeClearingTonnesPerHectare: 0,
+          carbonMassInDebris20YearsAfterClearingTonnesPerHectare: 0,
         },
       }),
     );

@@ -121,42 +121,42 @@ const LandUseLandClearingBaseInputSchema =
       description: 'IBRA7 region of the activity area',
       modules: [LAND_USE_16_2, N_SOIL_LOSS_16_3, N_LEACHING_16_4],
     }),
-    carbonMassInTreesSimulationStartTonnesPerHectare: numberInput(
+    carbonMassInTreesYearBeforeClearingTonnesPerHectare: numberInput(
       (val) => massPerArea('Carbon', tonnesPerHectareToKgPerSquareMetres(val)),
       {
-        name: 'Ctijy simulation start',
+        name: 'Ctijy year before clearing',
         description:
-          'Carbon mass in trees at start of simulation. Derived from FullCAM output.',
+          'Carbon mass in trees at the end of the year before clearing. Derived from FullCAM output.',
         modules: [INTENSITIES],
       },
       (s) => s.min(0),
     ),
-    carbonMassInTreesSimulationEndTonnesPerHectare: numberInput(
+    carbonMassInTrees20YearsAfterClearingTonnesPerHectare: numberInput(
       (val) => massPerArea('Carbon', tonnesPerHectareToKgPerSquareMetres(val)),
       {
-        name: 'Ctijy simulation end',
+        name: 'Ctijy 20 years after clearing',
         description:
-          'Carbon mass in trees at end of simulation. Derived from FullCAM output.',
+          'Carbon mass in trees at the end of the 20th year after clearing. Derived from FullCAM output.',
         modules: [INTENSITIES],
       },
       (s) => s.min(0),
     ),
-    carbonMassInDebrisSimulationStartTonnesPerHectare: numberInput(
+    carbonMassInDebrisYearBeforeClearingTonnesPerHectare: numberInput(
       (val) => massPerArea('Carbon', tonnesPerHectareToKgPerSquareMetres(val)),
       {
-        name: 'Cdijy simulation start',
+        name: 'Cdijy year before clearing',
         description:
-          'Carbon mass in debris at start of simulation. Derived from FullCAM output.',
+          'Carbon mass in debris at the end of the year before clearing. Derived from FullCAM output.',
         modules: [INTENSITIES],
       },
       (s) => s.min(0),
     ),
-    carbonMassInDebrisSimulationEndTonnesPerHectare: numberInput(
+    carbonMassInDebris20YearsAfterClearingTonnesPerHectare: numberInput(
       (val) => massPerArea('Carbon', tonnesPerHectareToKgPerSquareMetres(val)),
       {
-        name: 'Cdijy simulation end',
+        name: 'Cdijy 20 years after clearing',
         description:
-          'Carbon mass in debris at end of simulation. Derived from FullCAM output.',
+          'Carbon mass in debris at the end of the 20th year after clearing. Derived from FullCAM output.',
         modules: [INTENSITIES],
       },
       (s) => s.min(0),

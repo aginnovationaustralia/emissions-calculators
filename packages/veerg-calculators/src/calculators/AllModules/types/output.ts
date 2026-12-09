@@ -1,6 +1,7 @@
 import { ManureOutputsSchema } from '@/calculators/types/manure.output';
 import { NetTotalPlusLulucfOutputSchema } from '@/calculators/types/net-total-lulucf.output';
 import { Scope2OutputSchema } from '@/calculators/types/scope2.output';
+import { LULUCFOutputSchema } from '@/modules/lulucf/output';
 import { emissionsOutput, object } from '@/types/schemas';
 import { z } from 'zod';
 import { AllModulesScope1OutputSchema } from './scope1.output';
@@ -10,6 +11,7 @@ export const AllModulesOutputSchema = emissionsOutput('AllModules', {
   scope1: AllModulesScope1OutputSchema,
   scope2: Scope2OutputSchema,
   scope3: AllModulesScope3OutputSchema,
+  lulucf: LULUCFOutputSchema,
   net: NetTotalPlusLulucfOutputSchema,
   outputs: object({
     feedlot: ManureOutputsSchema,

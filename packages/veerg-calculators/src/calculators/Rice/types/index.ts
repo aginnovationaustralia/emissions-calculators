@@ -13,10 +13,5 @@ export {
   RiceIntermediateOutputSchema,
 } from './intermediate.output';
 export { RiceOutput, RiceOutputSchema } from './output';
-export {
-  RiceScope1Output,
-  RiceScope1OutputPlusLULUCF,
-  RiceScope1OutputSchema,
-  RiceScope1OutputSchemaPlusLULUCF,
-} from './scope1.output';
+export { RiceScope1Output, RiceScope1OutputSchema } from './scope1.output';
 export { RiceScope3Output, RiceScope3OutputSchema } from './scope3.output';

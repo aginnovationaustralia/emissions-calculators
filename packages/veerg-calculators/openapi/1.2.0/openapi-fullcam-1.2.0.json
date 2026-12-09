@@ -365,6 +365,11 @@
                                       "minimum": 0,
                                       "maximum": 100
                                     },
+                                    "yearsSinceClearing": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 19
+                                    },
                                     "useAfterClearing": {
                                       "type": "string",
                                       "const": "crops"
@@ -382,6 +387,7 @@
                                     "clearingDate",
                                     "percentThinned",
                                     "percentMassRecoveredAsProducts",
+                                    "yearsSinceClearing",
                                     "useAfterClearing",
                                     "cropProductionSystem"
                                   ],
@@ -406,6 +412,11 @@
                                       "minimum": 0,
                                       "maximum": 100
                                     },
+                                    "yearsSinceClearing": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 19
+                                    },
                                     "useAfterClearing": {
                                       "type": "string",
                                       "const": "pasture"
@@ -422,6 +433,7 @@
                                     "clearingDate",
                                     "percentThinned",
                                     "percentMassRecoveredAsProducts",
+                                    "yearsSinceClearing",
                                     "useAfterClearing",
                                     "pastureProductionSystem"
                                   ],
@@ -446,6 +458,11 @@
                                       "minimum": 0,
                                       "maximum": 100
                                     },
+                                    "yearsSinceClearing": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "maximum": 19
+                                    },
                                     "useAfterClearing": {
                                       "type": "string",
                                       "const": "settlement"
@@ -455,6 +472,7 @@
                                     "clearingDate",
                                     "percentThinned",
                                     "percentMassRecoveredAsProducts",
+                                    "yearsSinceClearing",
                                     "useAfterClearing"
                                   ],
                                   "additionalProperties": false,
@@ -922,6 +940,104 @@
                                 ],
                                 "$ref": "#/components/schemas/IBRA7Region"
                               },
+                              "carbonMassInTreesYearBeforeClearingTonnesPerHectare": {
+                                "description": "Carbon mass in trees at the end of the year before clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
+                                "x-modules": [
+                                  "Intensities"
+                                ],
+                                "type": "object",
+                                "properties": {
+                                  "value": {
+                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
+                                  },
+                                  "quality": {
+                                    "default": {},
+                                    "$ref": "#/components/schemas/QualityTable"
+                                  }
+                                },
+                                "required": [
+                                  "value"
+                                ],
+                                "additionalProperties": false,
+                                "x-units": "tonnes carbon per hectare"
+                              },
+                              "carbonMassInTrees20YearsAfterClearingTonnesPerHectare": {
+                                "description": "Carbon mass in trees at the end of the 20th year after clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
+                                "x-modules": [
+                                  "Intensities"
+                                ],
+                                "type": "object",
+                                "properties": {
+                                  "value": {
+                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
+                                  },
+                                  "quality": {
+                                    "default": {},
+                                    "$ref": "#/components/schemas/QualityTable"
+                                  }
+                                },
+                                "required": [
+                                  "value"
+                                ],
+                                "additionalProperties": false,
+                                "x-units": "tonnes carbon per hectare"
+                              },
+                              "carbonMassInDebrisYearBeforeClearingTonnesPerHectare": {
+                                "description": "Carbon mass in debris at the end of the year before clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
+                                "x-modules": [
+                                  "Intensities"
+                                ],
+                                "type": "object",
+                                "properties": {
+                                  "value": {
+                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
+                                  },
+                                  "quality": {
+                                    "default": {},
+                                    "$ref": "#/components/schemas/QualityTable"
+                                  }
+                                },
+                                "required": [
+                                  "value"
+                                ],
+                                "additionalProperties": false,
+                                "x-units": "tonnes carbon per hectare"
+                              },
+                              "carbonMassInDebris20YearsAfterClearingTonnesPerHectare": {
+                                "description": "Carbon mass in debris at the end of the 20th year after clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
+                                "x-modules": [
+                                  "Intensities"
+                                ],
+                                "type": "object",
+                                "properties": {
+                                  "value": {
+                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
+                                  },
+                                  "quality": {
+                                    "default": {},
+                                    "$ref": "#/components/schemas/QualityTable"
+                                  }
+                                },
+                                "required": [
+                                  "value"
+                                ],
+                                "additionalProperties": false,
+                                "x-units": "tonnes carbon per hectare"
+                              },
+                              "yearsSinceClearing": {
+                                "description": "Number of years since the land clearing activity occurred. Used to determine the discount factor for carbon stock changes.",
+                                "x-modules": [
+                                  "Intensities"
+                                ],
+                                "$ref": "#/components/schemas/YearSinceClearing"
+                              },
+                              "burningOccurredWithinThreeYearsOfClearing": {
+                                "type": "boolean",
+                                "description": "Did planned burning occur within 3 years of the land clearing activity? This is used to determine the discount factor for emissions from burning.",
+                                "x-modules": [
+                                  "Intensities"
+                                ]
+                              },
                               "type": {
                                 "type": "string",
                                 "const": "landClearingForestToCropland"
@@ -945,6 +1061,12 @@
                               "areaBurntHectares",
                               "isInLeachingZone",
                               "region",
+                              "carbonMassInTreesYearBeforeClearingTonnesPerHectare",
+                              "carbonMassInTrees20YearsAfterClearingTonnesPerHectare",
+                              "carbonMassInDebrisYearBeforeClearingTonnesPerHectare",
+                              "carbonMassInDebris20YearsAfterClearingTonnesPerHectare",
+                              "yearsSinceClearing",
+                              "burningOccurredWithinThreeYearsOfClearing",
                               "type",
                               "cropProductionSystem"
                             ],
@@ -1141,6 +1263,104 @@
                                 ],
                                 "$ref": "#/components/schemas/IBRA7Region"
                               },
+                              "carbonMassInTreesYearBeforeClearingTonnesPerHectare": {
+                                "description": "Carbon mass in trees at the end of the year before clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
+                                "x-modules": [
+                                  "Intensities"
+                                ],
+                                "type": "object",
+                                "properties": {
+                                  "value": {
+                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
+                                  },
+                                  "quality": {
+                                    "default": {},
+                                    "$ref": "#/components/schemas/QualityTable"
+                                  }
+                                },
+                                "required": [
+                                  "value"
+                                ],
+                                "additionalProperties": false,
+                                "x-units": "tonnes carbon per hectare"
+                              },
+                              "carbonMassInTrees20YearsAfterClearingTonnesPerHectare": {
+                                "description": "Carbon mass in trees at the end of the 20th year after clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
+                                "x-modules": [
+                                  "Intensities"
+                                ],
+                                "type": "object",
+                                "properties": {
+                                  "value": {
+                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
+                                  },
+                                  "quality": {
+                                    "default": {},
+                                    "$ref": "#/components/schemas/QualityTable"
+                                  }
+                                },
+                                "required": [
+                                  "value"
+                                ],
+                                "additionalProperties": false,
+                                "x-units": "tonnes carbon per hectare"
+                              },
+                              "carbonMassInDebrisYearBeforeClearingTonnesPerHectare": {
+                                "description": "Carbon mass in debris at the end of the year before clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
+                                "x-modules": [
+                                  "Intensities"
+                                ],
+                                "type": "object",
+                                "properties": {
+                                  "value": {
+                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
+                                  },
+                                  "quality": {
+                                    "default": {},
+                                    "$ref": "#/components/schemas/QualityTable"
+                                  }
+                                },
+                                "required": [
+                                  "value"
+                                ],
+                                "additionalProperties": false,
+                                "x-units": "tonnes carbon per hectare"
+                              },
+                              "carbonMassInDebris20YearsAfterClearingTonnesPerHectare": {
+                                "description": "Carbon mass in debris at the end of the 20th year after clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
+                                "x-modules": [
+                                  "Intensities"
+                                ],
+                                "type": "object",
+                                "properties": {
+                                  "value": {
+                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
+                                  },
+                                  "quality": {
+                                    "default": {},
+                                    "$ref": "#/components/schemas/QualityTable"
+                                  }
+                                },
+                                "required": [
+                                  "value"
+                                ],
+                                "additionalProperties": false,
+                                "x-units": "tonnes carbon per hectare"
+                              },
+                              "yearsSinceClearing": {
+                                "description": "Number of years since the land clearing activity occurred. Used to determine the discount factor for carbon stock changes.",
+                                "x-modules": [
+                                  "Intensities"
+                                ],
+                                "$ref": "#/components/schemas/YearSinceClearing"
+                              },
+                              "burningOccurredWithinThreeYearsOfClearing": {
+                                "type": "boolean",
+                                "description": "Did planned burning occur within 3 years of the land clearing activity? This is used to determine the discount factor for emissions from burning.",
+                                "x-modules": [
+                                  "Intensities"
+                                ]
+                              },
                               "type": {
                                 "type": "string",
                                 "const": "landClearingForestToGrassland"
@@ -1164,6 +1384,12 @@
                               "areaBurntHectares",
                               "isInLeachingZone",
                               "region",
+                              "carbonMassInTreesYearBeforeClearingTonnesPerHectare",
+                              "carbonMassInTrees20YearsAfterClearingTonnesPerHectare",
+                              "carbonMassInDebrisYearBeforeClearingTonnesPerHectare",
+                              "carbonMassInDebris20YearsAfterClearingTonnesPerHectare",
+                              "yearsSinceClearing",
+                              "burningOccurredWithinThreeYearsOfClearing",
                               "type",
                               "pastureProductionSystem"
                             ],
@@ -1360,6 +1586,104 @@
                                 ],
                                 "$ref": "#/components/schemas/IBRA7Region"
                               },
+                              "carbonMassInTreesYearBeforeClearingTonnesPerHectare": {
+                                "description": "Carbon mass in trees at the end of the year before clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
+                                "x-modules": [
+                                  "Intensities"
+                                ],
+                                "type": "object",
+                                "properties": {
+                                  "value": {
+                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
+                                  },
+                                  "quality": {
+                                    "default": {},
+                                    "$ref": "#/components/schemas/QualityTable"
+                                  }
+                                },
+                                "required": [
+                                  "value"
+                                ],
+                                "additionalProperties": false,
+                                "x-units": "tonnes carbon per hectare"
+                              },
+                              "carbonMassInTrees20YearsAfterClearingTonnesPerHectare": {
+                                "description": "Carbon mass in trees at the end of the 20th year after clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
+                                "x-modules": [
+                                  "Intensities"
+                                ],
+                                "type": "object",
+                                "properties": {
+                                  "value": {
+                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
+                                  },
+                                  "quality": {
+                                    "default": {},
+                                    "$ref": "#/components/schemas/QualityTable"
+                                  }
+                                },
+                                "required": [
+                                  "value"
+                                ],
+                                "additionalProperties": false,
+                                "x-units": "tonnes carbon per hectare"
+                              },
+                              "carbonMassInDebrisYearBeforeClearingTonnesPerHectare": {
+                                "description": "Carbon mass in debris at the end of the year before clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
+                                "x-modules": [
+                                  "Intensities"
+                                ],
+                                "type": "object",
+                                "properties": {
+                                  "value": {
+                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
+                                  },
+                                  "quality": {
+                                    "default": {},
+                                    "$ref": "#/components/schemas/QualityTable"
+                                  }
+                                },
+                                "required": [
+                                  "value"
+                                ],
+                                "additionalProperties": false,
+                                "x-units": "tonnes carbon per hectare"
+                              },
+                              "carbonMassInDebris20YearsAfterClearingTonnesPerHectare": {
+                                "description": "Carbon mass in debris at the end of the 20th year after clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
+                                "x-modules": [
+                                  "Intensities"
+                                ],
+                                "type": "object",
+                                "properties": {
+                                  "value": {
+                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
+                                  },
+                                  "quality": {
+                                    "default": {},
+                                    "$ref": "#/components/schemas/QualityTable"
+                                  }
+                                },
+                                "required": [
+                                  "value"
+                                ],
+                                "additionalProperties": false,
+                                "x-units": "tonnes carbon per hectare"
+                              },
+                              "yearsSinceClearing": {
+                                "description": "Number of years since the land clearing activity occurred. Used to determine the discount factor for carbon stock changes.",
+                                "x-modules": [
+                                  "Intensities"
+                                ],
+                                "$ref": "#/components/schemas/YearSinceClearing"
+                              },
+                              "burningOccurredWithinThreeYearsOfClearing": {
+                                "type": "boolean",
+                                "description": "Did planned burning occur within 3 years of the land clearing activity? This is used to determine the discount factor for emissions from burning.",
+                                "x-modules": [
+                                  "Intensities"
+                                ]
+                              },
                               "type": {
                                 "type": "string",
                                 "const": "landClearingForestToSettlements"
@@ -1386,6 +1710,12 @@
                               "areaBurntHectares",
                               "isInLeachingZone",
                               "region",
+                              "carbonMassInTreesYearBeforeClearingTonnesPerHectare",
+                              "carbonMassInTrees20YearsAfterClearingTonnesPerHectare",
+                              "carbonMassInDebrisYearBeforeClearingTonnesPerHectare",
+                              "carbonMassInDebris20YearsAfterClearingTonnesPerHectare",
+                              "yearsSinceClearing",
+                              "burningOccurredWithinThreeYearsOfClearing",
                               "type",
                               "pastureProductionSystem"
                             ],
@@ -2459,6 +2789,31 @@
           "Warren",
           "Wet Tropics",
           "Yalgoo"
+        ]
+      },
+      "YearSinceClearing": {
+        "type": "string",
+        "enum": [
+          "0",
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19"
         ]
       },
       "CropOnlyProductionSystem": {

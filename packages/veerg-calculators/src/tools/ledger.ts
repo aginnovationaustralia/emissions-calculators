@@ -16,7 +16,7 @@ import { AnyUnit, isVoid, Mass } from './units';
 import { zeroCO2e } from './sentinels';
 
 type Gas = 'CO2' | 'CH4' | 'N2O' | 'CO2e';
-type GasContainer = Container<Mass<Gas>>;
+export type GasContainer = Container<Mass<Gas>>;
 type CO2eContainer = Container<Mass<'CO2e'>>;
 
 /**
