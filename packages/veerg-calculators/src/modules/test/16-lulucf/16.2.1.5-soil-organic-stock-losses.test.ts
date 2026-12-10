@@ -12,7 +12,7 @@ import {
   compareInputsAndOutputs,
   createSheetExtractor,
 } from '../sheet-comparison';
-import { checkIBRA7Region } from './lulucf-domain';
+import { checkIBRA7Region, fromLulucfInput } from './lulucf-domain';
 
 const columnRegion = 'A';
 const columnActivityArea = 'B';
@@ -84,7 +84,7 @@ describe('16.2.1.5 Soil Organic Stock Losses', () => {
 
     compareInputsAndOutputs(
       inputsAndOutputs,
-      calculate_16_2_1_5_SoilOrganicStockLosses,
+      fromLulucfInput(calculate_16_2_1_5_SoilOrganicStockLosses),
       '16.2',
     );
   });

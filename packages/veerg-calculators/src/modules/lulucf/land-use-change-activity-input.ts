@@ -10,14 +10,16 @@ import {
   booleanInputOptional,
   enumInput,
   enumInputOptional,
+  isProportion,
   literalInput,
   numberInput,
+  numberInputOptional,
 } from '@/tools/inputs';
 import {
   hectaresToSquareMetres,
   tonnesPerHectareToKgPerSquareMetres,
 } from '@/tools/unit-conversion';
-import { area, massPerArea } from '@/tools/units';
+import { area, massPerArea, realNumber } from '@/tools/units';
 import { object } from '@/types/schemas';
 
 import { hasIsInLeachingZoneInputSchema } from '@/calculators/types/has-is-in-leaching.input';
@@ -125,16 +127,16 @@ export const LandUseChangeActivityBaseInputSchema = object({
     'Emissions from natural disturbance events like wildfires may be excluded from emissions calculations',
     [INTENSITIES, LAND_USE_16_2],
   ),
-  // fractionToAllocateToIntensities: numberInputOptional(
-  //   realNumber,
-  //   {
-  //     name: 'fraction of lulucf to allocate',
-  //     description:
-  //       'What fraction of the total LULUCF emissions should be allocated to the products of this enterprise?',
-  //     modules: [INTENSITIES],
-  //   },
-  //   isProportion,
-  // ),
+  fractionToAllocateToIntensities: numberInputOptional(
+    realNumber,
+    {
+      name: 'fraction of lulucf to allocate',
+      description:
+        'What fraction of the total LULUCF emissions from this activity area should be allocated to the products of this enterprise?',
+      modules: [INTENSITIES],
+    },
+    isProportion,
+  ),
 });
 
 const LandUseLandClearingBaseInputSchema =

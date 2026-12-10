@@ -52921,6 +52921,14 @@
                       ],
                       "$ref": "#/components/schemas/CarbonCreditStatus"
                     },
+                    "excludeBurningDueToWildfire": {
+                      "description": "Emissions from natural disturbance events like wildfires may be excluded from emissions calculations",
+                      "x-modules": [
+                        "Intensities",
+                        "16.2"
+                      ],
+                      "type": "boolean"
+                    },
                     "isInLeachingZone": {
                       "type": "boolean",
                       "description": "Is the activity in a leaching zone. See chapter 1.8.2 for more details on leaching zones.",
@@ -53251,6 +53259,14 @@
                       ],
                       "$ref": "#/components/schemas/CarbonCreditStatus"
                     },
+                    "excludeBurningDueToWildfire": {
+                      "description": "Emissions from natural disturbance events like wildfires may be excluded from emissions calculations",
+                      "x-modules": [
+                        "Intensities",
+                        "16.2"
+                      ],
+                      "type": "boolean"
+                    },
                     "isInLeachingZone": {
                       "type": "boolean",
                       "description": "Is the activity in a leaching zone. See chapter 1.8.2 for more details on leaching zones.",
@@ -53580,6 +53596,14 @@
                         "Intensities"
                       ],
                       "$ref": "#/components/schemas/CarbonCreditStatus"
+                    },
+                    "excludeBurningDueToWildfire": {
+                      "description": "Emissions from natural disturbance events like wildfires may be excluded from emissions calculations",
+                      "x-modules": [
+                        "Intensities",
+                        "16.2"
+                      ],
+                      "type": "boolean"
                     },
                     "isInLeachingZone": {
                       "type": "boolean",
@@ -53914,6 +53938,14 @@
                       ],
                       "$ref": "#/components/schemas/CarbonCreditStatus"
                     },
+                    "excludeBurningDueToWildfire": {
+                      "description": "Emissions from natural disturbance events like wildfires may be excluded from emissions calculations",
+                      "x-modules": [
+                        "Intensities",
+                        "16.2"
+                      ],
+                      "type": "boolean"
+                    },
                     "type": {
                       "type": "string",
                       "const": "revegetationByPlanting"
@@ -54114,6 +54146,14 @@
                       ],
                       "$ref": "#/components/schemas/CarbonCreditStatus"
                     },
+                    "excludeBurningDueToWildfire": {
+                      "description": "Emissions from natural disturbance events like wildfires may be excluded from emissions calculations",
+                      "x-modules": [
+                        "Intensities",
+                        "16.2"
+                      ],
+                      "type": "boolean"
+                    },
                     "type": {
                       "type": "string",
                       "const": "humanInducedNaturalRegeneration"
@@ -54313,6 +54353,14 @@
                         "Intensities"
                       ],
                       "$ref": "#/components/schemas/CarbonCreditStatus"
+                    },
+                    "excludeBurningDueToWildfire": {
+                      "description": "Emissions from natural disturbance events like wildfires may be excluded from emissions calculations",
+                      "x-modules": [
+                        "Intensities",
+                        "16.2"
+                      ],
+                      "type": "boolean"
                     },
                     "carbonMassOfWoodProducts": {
                       "oneOf": [
@@ -54589,6 +54637,14 @@
                         "Intensities"
                       ],
                       "$ref": "#/components/schemas/CarbonCreditStatus"
+                    },
+                    "excludeBurningDueToWildfire": {
+                      "description": "Emissions from natural disturbance events like wildfires may be excluded from emissions calculations",
+                      "x-modules": [
+                        "Intensities",
+                        "16.2"
+                      ],
+                      "type": "boolean"
                     },
                     "carbonMassOfWoodProducts": {
                       "oneOf": [

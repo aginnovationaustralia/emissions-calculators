@@ -1,3 +1,10 @@
+import { ExecutionContext } from '@/calculators/executionContext';
+import {
+  calculateLandUseActivities,
+  LandUseActivityResult,
+} from '@/modules/lulucf/activity-calculations';
+import { ConstantsForLULUCF } from '@/modules/lulucf/constants';
+import { LULUCFParentInputTransformed } from '@/modules/lulucf/input';
 import {
   IBRA7Region,
   IBRA7Regions,
@@ -25,3 +32,17 @@ export const checkPerennialWoodyCropType = (
   }
   throw new Error(`Invalid perennial woody crop type: ${type}`);
 };
+
+/** Adapts a chapter 16.2 - 16.4 function to take the LULUCF input, by calculating each activity first */
+export const fromLulucfInput =
+  <T>(
+    chapterFn: (
+      activities: LandUseActivityResult[],
+      context: ExecutionContext<ConstantsForLULUCF>,
+    ) => T,
+  ) =>
+  (
+    input: LULUCFParentInputTransformed,
+    context: ExecutionContext<ConstantsForLULUCF>,
+  ) =>
+    chapterFn(calculateLandUseActivities(input, context), context);

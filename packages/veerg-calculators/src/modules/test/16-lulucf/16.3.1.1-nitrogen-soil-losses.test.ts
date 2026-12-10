@@ -7,6 +7,7 @@ import {
 import { LandUseChangeActivityInput } from '@/modules/lulucf/land-use-change-activity-input';
 import { getSheet } from '@/test/common/sheets';
 import XLSX from 'xlsx-populate';
+import { fromLulucfInput } from './lulucf-domain';
 import {
   compareInputsAndOutputs,
   createSheetExtractor,
@@ -58,7 +59,7 @@ describe('16.3.1.1 Nitrogen Mineralisation from Soil Losses', () => {
 
     compareInputsAndOutputs(
       inputsAndOutputs,
-      calculate_16_3_1_1_NitrogenMineralisationSoilLosses,
+      fromLulucfInput(calculate_16_3_1_1_NitrogenMineralisationSoilLosses),
       '16.3',
     );
   });

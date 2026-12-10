@@ -27,13 +27,15 @@ import {
   calculate_16_6_1_1_RemovalsFromPerennialCrops,
   calculate_16_6_1_3_EmissionsFromPerennialCrops,
 } from './16.6-perennial-crops';
+import {
+  calculateLandUseActivities,
+  IntensityFilter,
+  LandUseActivityResult,
+} from './activity-calculations';
 import { ConstantsForLULUCF } from './constants';
 import { LULUCFParentInputTransformed } from './input';
 import { calculateLulucfEmissionsForIntensities } from './intensities';
-import {
-  isLandClearingActivity,
-  LandUseChangeActivityInputTransformed,
-} from './land-use-change-activity-input';
+import { LandUseChangeActivityInputTransformed } from './land-use-change-activity-input';
 import {
   LULUCFEmissionsOutput,
   LULUCFIntensitiesOutput,
@@ -42,29 +44,30 @@ import {
 
 function calculateLulucfEmissions(
   input: LULUCFParentInputTransformed,
+  activities: LandUseActivityResult[],
   context: ExecutionContext<ConstantsForLULUCF>,
 ): IntermediateScope1<LULUCFEmissionsOutput> {
   const woodyCarbonStocksCO2 = calculate_16_2_1_2_ChangesInWoodyCarbonStocks(
-    input,
+    activities,
     context,
   );
   const biomassBurningCH4 = calculate_16_2_1_4_BiomassBurningCH4(
-    input,
+    activities,
     context,
   );
   const biomassBurningN2O = calculate_16_2_1_4_BiomassBurningN2O(
-    input,
+    activities,
     context,
   );
   const soilOrganicStockLossesCO2 = calculate_16_2_1_5_SoilOrganicStockLosses(
-    input,
+    activities,
     context,
   );
 
   const nitrogenMineralisationSoilLossesN2O =
-    calculate_16_3_1_1_NitrogenMineralisationSoilLosses(input, context);
+    calculate_16_3_1_1_NitrogenMineralisationSoilLosses(activities, context);
   const leachingAndRunoffSoilLossesN2O =
-    calculate_16_4_1_1_NitrogenLeachingAndRunoff(input, context);
+    calculate_16_4_1_1_NitrogenLeachingAndRunoff(activities, context);
   const savannaFireWoodyCarbonStocksCO2e =
     calculate_16_5_1_2_SavannaCarbonChange(input, context);
   const savannaFireBiomassBurningCO2e =
@@ -88,20 +91,6 @@ function calculateLulucfEmissions(
   };
 }
 
-/** The input with only the land use activities that match the predicate */
-function filterLandUseActivities(
-  input: LULUCFParentInputTransformed,
-  predicate: (activity: LandUseChangeActivityInputTransformed) => boolean,
-): LULUCFParentInputTransformed {
-  return {
-    ...input,
-    landUse: input.landUse && {
-      ...input.landUse,
-      activities: input.landUse.activities?.filter(predicate),
-    },
-  };
-}
-
 /**
  * Intensities leave out every activity whose reductions or removals have been transferred to
  * another party as a carbon credit. Emissions include all activities, regardless of status.
@@ -111,31 +100,40 @@ const isIncludedInIntensities = (
 ) => activity.carbonCreditStatus?.unit !== 'Transferred';
 
 function calculateLulucfIntensities(
-  fullInput: LULUCFParentInputTransformed,
+  input: LULUCFParentInputTransformed,
+  allActivities: LandUseActivityResult[],
   context: ExecutionContext<ConstantsForLULUCF>,
 ): IntermediateScope1<LULUCFIntensitiesOutput> {
-  // Every intensities calculation below works from this filtered input
-  const input = filterLandUseActivities(fullInput, isIncludedInIntensities);
+  // Every intensities calculation below works from this filtered input, and filtered activities
+  const activities = allActivities.filter(({ activity }) =>
+    isIncludedInIntensities(activity),
+  );
+
+  // Each activity's values are allocated to intensities by its fractionToAllocateToIntensities
+  const allocated: IntensityFilter = { applyAllocation: true };
 
   // Land clearing activities are handled separately for intensities (chapter 16 A 2.6), so the
   // regular 16.2 calculations only see the activities that are not land clearing
-  const landUseWithoutClearing = filterLandUseActivities(
-    input,
-    (activity) => !isLandClearingActivity(activity),
-  );
+  const allocatedWithoutClearing: IntensityFilter = {
+    clearing: false,
+    applyAllocation: true,
+  };
 
   const woodyCarbonStocksNonLandClearingCO2 =
     calculate_16_2_1_2_ChangesInWoodyCarbonStocks(
-      landUseWithoutClearing,
+      activities,
       context,
+      allocatedWithoutClearing,
     );
   const biomassBurningNonLandClearingCH4 = calculate_16_2_1_4_BiomassBurningCH4(
-    landUseWithoutClearing,
+    activities,
     context,
+    allocatedWithoutClearing,
   );
   const biomassBurningNonLandClearingN2O = calculate_16_2_1_4_BiomassBurningN2O(
-    landUseWithoutClearing,
+    activities,
     context,
+    allocatedWithoutClearing,
   );
 
   // Land clearing activities, discounted over the years since clearing (chapter 16 A 2.6)
@@ -147,13 +145,22 @@ function calculateLulucfIntensities(
 
   // The remaining keys are calculated the same way as the emissions keys
   const soilOrganicStockLossesCO2 = calculate_16_2_1_5_SoilOrganicStockLosses(
-    input,
+    activities,
     context,
+    allocated,
   );
   const nitrogenMineralisationSoilLossesN2O =
-    calculate_16_3_1_1_NitrogenMineralisationSoilLosses(input, context);
+    calculate_16_3_1_1_NitrogenMineralisationSoilLosses(
+      activities,
+      context,
+      allocated,
+    );
   const leachingAndRunoffSoilLossesN2O =
-    calculate_16_4_1_1_NitrogenLeachingAndRunoff(input, context);
+    calculate_16_4_1_1_NitrogenLeachingAndRunoff(
+      activities,
+      context,
+      allocated,
+    );
   const savannaFireWoodyCarbonStocksCO2e =
     calculate_16_5_1_2_SavannaCarbonChange(input, context);
   const savannaFireBiomassBurningCO2e =
@@ -191,10 +198,13 @@ export function calculateLULUCF(
   input: LULUCFParentInputTransformed,
   context: ExecutionContext<ConstantsForLULUCF>,
 ): LULUCFResult {
-  const emissions = calculateLulucfEmissions(input, context);
-  const intensities = calculateLulucfIntensities(input, context);
+  // Each land use activity is calculated once, and shared by emissions and intensities
+  const activities = calculateLandUseActivities(input, context);
+
+  const emissions = calculateLulucfEmissions(input, activities, context);
+  const intensities = calculateLulucfIntensities(input, activities, context);
   const harvestedWoodProductsCO2 = calculate_16_2_1_7_HarvestedWoodProducts(
-    input,
+    activities,
     context,
   );
 

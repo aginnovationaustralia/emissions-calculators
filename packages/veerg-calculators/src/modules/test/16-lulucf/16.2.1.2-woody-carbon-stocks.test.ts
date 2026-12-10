@@ -8,6 +8,7 @@ import { LandUseChangeActivityInput } from '@/modules/lulucf/land-use-change-act
 import { getSheet } from '@/test/common/sheets';
 import { nv } from '@/tools/inputs';
 import XLSX from 'xlsx-populate';
+import { fromLulucfInput } from './lulucf-domain';
 import {
   compareInputsAndOutputs,
   createSheetExtractor,
@@ -82,7 +83,7 @@ describe('16.2.1.2 Woody Carbon Stocks', () => {
 
     compareInputsAndOutputs(
       inputsAndOutputs,
-      calculate_16_2_1_2_ChangesInWoodyCarbonStocks,
+      fromLulucfInput(calculate_16_2_1_2_ChangesInWoodyCarbonStocks),
       '16.2',
     );
   });

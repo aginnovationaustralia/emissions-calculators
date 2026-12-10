@@ -63,6 +63,18 @@ export const calculateLulucfEmissionsForIntensities = (
       ? EgN2O.multiply(ag).multiply(Ds)
       : zeroN2O;
 
+    const { fractionToAllocateToIntensities } = activity;
+
+    if (fractionToAllocateToIntensities) {
+      return {
+        woodyStocksCO2: woodyStocksCO2.multiply(
+          fractionToAllocateToIntensities,
+        ),
+        burningCH4: burningCH4.multiply(fractionToAllocateToIntensities),
+        burningN2O: burningN2O.multiply(fractionToAllocateToIntensities),
+      };
+    }
+
     return { woodyStocksCO2, burningCH4, burningN2O };
   });
 

@@ -11,6 +11,7 @@ import { LandClearingForestToGrasslandInput } from '@/modules/lulucf/land-use-ch
 import { getSheet } from '@/test/common/sheets';
 import { nv } from '@/tools/inputs';
 import XLSX from 'xlsx-populate';
+import { fromLulucfInput } from './lulucf-domain';
 import {
   compareInputsAndOutputs,
   createSheetExtractor,
@@ -97,7 +98,7 @@ describe('16.2.1.4 Biomass Burning', () => {
 
     compareInputsAndOutputs(
       inputsAndOutputs,
-      calculate_16_2_1_4_BiomassBurningCH4,
+      fromLulucfInput(calculate_16_2_1_4_BiomassBurningCH4),
       '16.2',
     );
   });
@@ -112,7 +113,7 @@ describe('16.2.1.4 Biomass Burning', () => {
 
     compareInputsAndOutputs(
       inputsAndOutputs,
-      calculate_16_2_1_4_BiomassBurningN2O,
+      fromLulucfInput(calculate_16_2_1_4_BiomassBurningN2O),
       '16.2',
     );
   });
