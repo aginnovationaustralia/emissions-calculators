@@ -8,6 +8,7 @@ import { IntermediateScope1 } from '@/tools/calculators';
 import { TypedContainer } from '@/tools/containers';
 import { serialiseScope, sumCO2e } from '@/tools/ledger';
 import { output } from '@/tools/outputs';
+import { zeroCO2e } from '@/tools/sentinels';
 import { exposeKeysOnOutput } from '@/tools/totals';
 import { Mass } from '@/tools/units';
 import {
@@ -161,10 +162,17 @@ function calculateLulucfIntensities(
       context,
       allocated,
     );
-  const savannaFireWoodyCarbonStocksCO2e =
-    calculate_16_5_1_2_SavannaCarbonChange(input, context);
-  const savannaFireBiomassBurningCO2e =
-    calculate_16_5_1_4_SavannaBiomassBurning(input, context);
+
+  const includeSavanna =
+    input.landUse?.includeSavannaBurningInIntensities?.unit !== false;
+
+  const savannaFireWoodyCarbonStocksCO2e = includeSavanna
+    ? calculate_16_5_1_2_SavannaCarbonChange(input, context)
+    : zeroCO2e;
+  const savannaFireBiomassBurningCO2e = includeSavanna
+    ? calculate_16_5_1_4_SavannaBiomassBurning(input, context)
+    : zeroCO2e;
+
   const perennialWoodyCropsRemovalsCO2 =
     calculate_16_6_1_1_RemovalsFromPerennialCrops(input, context);
   const perennialWoodyCropsEmissionsCO2 =

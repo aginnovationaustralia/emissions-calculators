@@ -1,3 +1,5 @@
+import { booleanInputOptional } from '@/tools/inputs';
+import { INTENSITIES } from '@/tools/modules';
 import { object } from '@/types/schemas';
 import { z } from 'zod';
 import { BurningInputSchema } from './burning-input';
@@ -8,6 +10,11 @@ export const LULUCFInputSchema = object({
   activities: z.array(LandUseChangeActivityInputSchema).optional(),
   burning: z.array(BurningInputSchema).optional(),
   perennialCrops: PerennialCropsInputSchema.optional(),
+  includeSavannaBurningInIntensities: booleanInputOptional(
+    'includeSavannaBurningInIntensities',
+    'Should emissions from savanna burning be included in intensities?',
+    [INTENSITIES],
+  ),
 }).meta({
   id: 'LandUseInput',
 });
