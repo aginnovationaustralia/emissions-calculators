@@ -1,7 +1,7 @@
 import { ExecutionContext } from '@/calculators/executionContext';
 import { isPerennialWoodyCropContainerFull } from '@/constants/enums';
 import { selectConstant } from '@/tools/constants';
-import { Container } from '@/tools/containers';
+import { Container, num } from '@/tools/containers';
 import { captureMethod1Or2Value } from '@/tools/multi';
 import {
   oneYear,
@@ -149,6 +149,7 @@ export const calculate_16_6_1_1_RemovalsFromPerennialCrops = (
   we want to take a year of all removals */
   return sum(annualCropRemovals, zeroMassPerYearCO2)
     .multiply(oneYear)
+    .multiply(num(-1))
     .named('RLU,c (all)');
 };
 
