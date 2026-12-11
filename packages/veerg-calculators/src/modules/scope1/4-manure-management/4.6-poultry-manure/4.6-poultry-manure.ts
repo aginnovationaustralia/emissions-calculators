@@ -48,6 +48,16 @@ const subscriptNotation: Record<PoultryMMSTypeWithPasture, string> = {
 };
 
 /**
+ * A manure N2O emission split by where the manure is: in the manure management systems (MMS)
+ * used in stages 1 and 2 of treatment, or deposited on pasture, range and paddock (PRP, m=14).
+ * The guidelines calculate the two with separate equations.
+ */
+export type MMSAndPastureN2O = {
+  mms: Container<Mass<'N2O'>>;
+  pasture: Container<Mass<'N2O'>>;
+};
+
+/**
  * Convenience wrapper for getting dry matter intake *Ij* for a class *j*
  */
 const getDryMatterIntake = (
@@ -522,14 +532,14 @@ export const calculateNitrogenPerStage2MMSForClass = (
 };
 
 /**
- * Calculate direct nitrous oxide emissions *EN2O,dir* from a poultry class
- * (4.6.1.3 (1) and  4.6.1.10 (1)).
+ * Calculate direct nitrous oxide emissions from a poultry class: *EN2O,dir* from manure
+ * management systems (4.6.1.3 (1)) and *EMN2O,PRP,dir* from pasture (4.6.1.10 (1)).
  */
 export const calculateDirectN2OEmissionsForClass = (
   poultryClass: PoultryClassSharedInputTransformed,
   climateZone: Container<'wet' | 'dry'>,
   constants: HasConstants<'COMMON' | 'POULTRY' | 'LIVESTOCK'>,
-) => {
+): MMSAndPastureN2O => {
   const nitrogenInPrimarySystems = calculateNitrogenPerStage1MMSForClass(
     poultryClass,
     constants,
@@ -546,10 +556,10 @@ export const calculateDirectN2OEmissionsForClass = (
   /**
    * 4.6.1.3 (1): EN2O,dir = SUMj,k,m,T (MNjkmT * EFm * CN2O) * 10^-3
    *
-   * NOTE: EFm=14 = 0, so no emissions from PRP are calculated here. 4.6.1.10 (1) covers
-   * direct emissions from pasture.
+   * NOTE: EFm=14 = 0, so pasture (m=14) contributes nothing to this sum and is left out of it.
+   * 4.6.1.10 (1) covers direct emissions from pasture.
    */
-  const n2oFromPrimarySystems = PoultryMMS1TypesWithPasture.map((mms) => {
+  const n2oFromPrimarySystems = PoultryMMS1Types.map((mms) => {
     const nitrogenInSystem = nitrogenInPrimarySystems[mms];
     const nitrousOxideEmissionsFactor = selectConstant(
       constants.POULTRY,
@@ -599,23 +609,24 @@ export const calculateDirectN2OEmissionsForClass = (
       .named('EMN2O,PRP,dir')
       .reference('4.6.1.10 (1)');
 
-  /**
-   * EN2O,dir + EMN2O,PRP,dir
-   */
-  return sum(n2oFromPrimarySystems, zeroN2O)
-    .plus(sum(n2oFromSecondarySystems, zeroN2O))
-    .plus(additionalN2OFromPasture);
+  return {
+    mms: sum(n2oFromPrimarySystems, zeroN2O)
+      .plus(sum(n2oFromSecondarySystems, zeroN2O))
+      .named(`EN2O,dir (j=${poultryClass.classNumber})`)
+      .reference('4.6.1.3 (1)'),
+    pasture: additionalN2OFromPasture,
+  };
 };
 
 /**
- * Calculate total annual atmospheric deposition emissions from manure management
- * *EN2O,ad* from a poultry class (4.6.1.5 and 4.6.1.12).
+ * Calculate total annual atmospheric deposition emissions *EN2O,ad* from a poultry class's
+ * manure, in manure management systems (4.6.1.5) and on pasture (4.6.1.12).
  */
 export const calculateAtmosphericDepositionN2OEmissionsForClass = (
   poultryClass: PoultryClassSharedInputTransformed,
   grazingSystem: Container<GrazingProductionSystemsWithRainfall>,
   constants: HasConstants<'COMMON' | 'POULTRY' | 'LIVESTOCK' | 'CROP'>,
-) => {
+): MMSAndPastureN2O => {
   const nitrogenInPrimarySystems = calculateNitrogenPerStage1MMSForClass(
     poultryClass,
     constants,
@@ -693,32 +704,35 @@ export const calculateAtmosphericDepositionN2OEmissionsForClass = (
     grazingSystem,
   ).named('EFN2O');
 
-  /**
-   * From 4.6.1.5 (1): EN2O,ad = (MMSATMOS * EFN2O * CN2O) * 10^-3
-   *
-   * From 4.6.1.12 (1): EN2O,ad = Mvol,m=14 * EFN2O * CN2O * 10^-3
-   *
-   * We can factorise this into:
-   *  (MMSATMOS + Mvol,m=14) * EFN2O * CN2O * 10^-3
-   *
-   */
-  return totalVolatisedNitrogenExcludingPasture
-    .plus(volatilisedNitrogenFromPasture)
-    .multiply(EFN2O)
-    .multiply(CN2O)
-    .named(`E20,ad (j=${poultryClass.classNumber})`)
-    .reference('4.6.1.5 (1)');
+  return {
+    /**
+     * 4.6.1.5 (1): EN2O,ad = (MMSATMOS * EFN2O * CN2O) * 10^-3
+     */
+    mms: totalVolatisedNitrogenExcludingPasture
+      .multiply(EFN2O)
+      .multiply(CN2O)
+      .named(`EN2O,ad (j=${poultryClass.classNumber})`)
+      .reference('4.6.1.5 (1)'),
+    /**
+     * 4.6.1.12 (1): EN2O,ad = Mvol,m=14 * EFN2O * CN2O * 10^-3
+     */
+    pasture: volatilisedNitrogenFromPasture
+      .multiply(EFN2O)
+      .multiply(CN2O)
+      .named(`EN2O,ad,PRP (j=${poultryClass.classNumber})`)
+      .reference('4.6.1.12 (1)'),
+  };
 };
 
 /**
  * Calculate emissions from leaching and runoff *EN2O,leach* from manure produced by a
- * poultry class (4.6.1.7 (1) and 4.6.1.14 (1))
+ * poultry class, in solid storage (4.6.1.7 (1)) and on pasture (4.6.1.14 (1))
  */
 export const calculateLeachingAndRunoffN2OEmissionsForClass = (
   poultryClass: PoultryClassSharedInputTransformed,
   isInLeachingZone: Container<boolean>,
   constants: HasConstants<'COMMON' | 'POULTRY' | 'CROP'>,
-) => {
+): MMSAndPastureN2O => {
   const fracWETSoil = isInLeachingZoneToFracWET(isInLeachingZone);
   const fracLeachMS = selectConstant(
     constants.CROP,
@@ -752,17 +766,24 @@ export const calculateLeachingAndRunoffN2OEmissionsForClass = (
     'ELEMENTAL_TO_MOLECULAR_N2O',
   ).named('CN2O');
 
-  /**
-   * 4.6.1.7: EN2O,leach = MNLeachjm=4 * EFleach * CN2O * 10^-3
-   *
-   * 4.6.1.14: EN2O,leach = Mleachjm=14 * EFleach * CN2O * 10^-3
-   *
-   * Factorised as: EN2O,leach (Mleachjm=4 + Mleachjm=14) * EFleach * CN2O * 10^-3
-   */
-  return nitrogenLostInPasture
-    .plus(nitrogenLostInSolidStorage)
-    .multiply(EFleach)
-    .multiply(CN2O);
+  return {
+    /**
+     * 4.6.1.7: EN2O,leach = MNLeachjm=4 * EFleach * CN2O * 10^-3
+     */
+    mms: nitrogenLostInSolidStorage
+      .multiply(EFleach)
+      .multiply(CN2O)
+      .named(`EN2O,leach (j=${poultryClass.classNumber})`)
+      .reference('4.6.1.7 (1)'),
+    /**
+     * 4.6.1.14: EN2O,leach = Mleachjm=14 * EFleach * CN2O * 10^-3
+     */
+    pasture: nitrogenLostInPasture
+      .multiply(EFleach)
+      .multiply(CN2O)
+      .named(`EN2O,leach,PRP (j=${poultryClass.classNumber})`)
+      .reference('4.6.1.14 (1)'),
+  };
 };
 
 /**

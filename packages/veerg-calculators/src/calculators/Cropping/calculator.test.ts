@@ -1,6 +1,7 @@
 import { divideBySafeFromZero } from '@/calculators/common/tools/calculate';
 import { LULUCFInput } from '@/modules';
 import { calculateLULUCF } from '@/modules/lulucf/calculate';
+import { LULUCFOutputSchema } from '@/modules/lulucf/output';
 import { testContext } from '@/test/Grains/context';
 import {
   grainsTestData,
@@ -347,7 +348,11 @@ describe('Cropping Calculator', () => {
         ...individualOutputs
       } = emissions.scope1;
 
-      Object.values(individualOutputs).forEach((value) => {
+      // The LULUCF keys are still on scope 1 for backwards compatibility, but LULUCF is not
+      // part of scope 1, so they are not included in any scope 1 total
+      const lulucfKeys = new Set(Object.keys(LULUCFOutputSchema.shape));
+      Object.entries(individualOutputs).forEach(([key, value]) => {
+        if (lulucfKeys.has(key)) return;
         switch (value.gas) {
           case 'CO2':
             totalFromCO2keys += value.amountTonnesCO2e;
@@ -413,11 +418,27 @@ describe('Cropping Calculator', () => {
       expect(total.tonnesCO2e).toBeCloseTo(sumOfKeys, 7);
     });
 
+    it('calculates the LULUCF total correctly, excluding harvested wood products', () => {
+      const {
+        total,
+        harvestedWoodProductsCO2: _harvestedWoodProducts,
+        ...lulucfIncludedInTotal
+      } = emissions.lulucf;
+      const sumOfKeys = Object.values(lulucfIncludedInTotal).reduce(
+        (acc, curr) => acc + curr.amountTonnesCO2e,
+        0,
+      );
+      expect(total.tonnesCO2e).toBeCloseTo(sumOfKeys, 7);
+      // Make sure this scenario has some LULUCF to total
+      expect(total.tonnesCO2e).not.toBeCloseTo(0);
+    });
+
     it('calculates net total correctly', () => {
       const scopeSum =
         emissions.scope1.total.tonnesCO2e +
         emissions.scope2.total.tonnesCO2e +
-        emissions.scope3.total.tonnesCO2e;
+        emissions.scope3.total.tonnesCO2e +
+        emissions.lulucf.total.tonnesCO2e;
       expect(emissions.net.total.tonnesCO2e).toBeCloseTo(scopeSum, 7);
     });
   });

@@ -191,7 +191,7 @@ const endpoints: Record<CalculatorNames | 'fullcam', Endpoint> = {
     inputSchema: WildCatchFisheriesInputSchema,
     outputSchema: WildCatchFisheriesOutputSchema,
     description:
-      'A dedicated calculator for wild catch fisheries, based on the module map in VEERG 2.12, but then optimised so that inputs and options are relevant to wild catch fisheries activities',
+      'A dedicated calculator for wild catch fisheries, based on the module map in VEERG 2.11, but then optimised so that inputs and options are relevant to wild catch fisheries activities',
   },
 };
 

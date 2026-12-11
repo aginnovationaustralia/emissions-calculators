@@ -186,12 +186,24 @@ const calculateScope1AllModules = (
   // 4.6 poultry manure management
   const {
     manureManagementCH4: manureManagementPoultryCH4,
-    manureDirectN2O: manureDirectPoultryN2O,
-    manureAtmosphericDepositionN2O: manureAtmosphericDepositionPoultryN2O,
-    manureLeachingRunoffN2O: manureLeachingRunoffPoultryN2O,
+    manureMMSDirectN2O: manureMMSDirectPoultryN2O,
+    manurePastureDirectN2O: manurePastureDirectPoultryN2O,
+    manureMMSAtmosphericDepositionN2O: manureMMSAtmosphericDepositionPoultryN2O,
+    manurePastureAtmosphericDepositionN2O:
+      manurePastureAtmosphericDepositionPoultryN2O,
+    manureMMSLeachingRunoffN2O: manureMMSLeachingRunoffPoultryN2O,
+    manurePastureLeachingRunoffN2O: manurePastureLeachingRunoffPoultryN2O,
   } = input.poultry
     ? calculate46PoultryManureManagement(input.poultry, context)
-    : zeroManureManagement;
+    : {
+        manureManagementCH4: zeroCH4,
+        manureMMSDirectN2O: zeroN2O,
+        manurePastureDirectN2O: zeroN2O,
+        manureMMSAtmosphericDepositionN2O: zeroN2O,
+        manurePastureAtmosphericDepositionN2O: zeroN2O,
+        manureMMSLeachingRunoffN2O: zeroN2O,
+        manurePastureLeachingRunoffN2O: zeroN2O,
+      };
 
   // 4.7 other livestock manure management
   const {
@@ -357,9 +369,12 @@ const calculateScope1AllModules = (
     manureAtmosphericDepositionPigsN2O,
     manureLeachingRunoffPigsN2O,
     manureManagementPoultryCH4,
-    manureDirectPoultryN2O,
-    manureAtmosphericDepositionPoultryN2O,
-    manureLeachingRunoffPoultryN2O,
+    manureMMSDirectPoultryN2O,
+    manurePastureDirectPoultryN2O,
+    manureMMSAtmosphericDepositionPoultryN2O,
+    manurePastureAtmosphericDepositionPoultryN2O,
+    manureMMSLeachingRunoffPoultryN2O,
+    manurePastureLeachingRunoffPoultryN2O,
     entericOtherLivestockCH4,
     manureManagementOtherLivestockCH4,
     manureDirectOtherLivestockN2O,

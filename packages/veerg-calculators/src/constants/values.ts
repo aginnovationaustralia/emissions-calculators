@@ -1232,9 +1232,9 @@ export const commonConstants: CommonConstants = {
    * @description Purchased packaging emission factors by mass. Values sourced from AusLCI V48 (March 2026)
    */
   PURCHASED_PACKAGING_FACTORS_BY_MASS: {
-    'Corrugated board': massPerMass('CO2e', 'Packaging', 1.050716),
-    'Plastic film LDPE': massPerMass('CO2e', 'Packaging', 3.4411615),
-    'Plastic sheet HDPE': massPerMass('CO2e', 'Packaging', 3.7225687),
+    'Corrugated board': massPerMass('CO2e', 'Packaging', 1.05),
+    'Plastic film LDPE': massPerMass('CO2e', 'Packaging', 3.44),
+    'Plastic sheet HDPE': massPerMass('CO2e', 'Packaging', 3.72),
   },
 
   /**
@@ -1334,7 +1334,7 @@ export const cropConstants: CropConstants = {
   },
 
   /**
-   * @description Fraction of N in inorganic fertiliser types. Appendix Tables A.2.2.3, A.2.2.4, A.2.2.6. Scope 3 values taken from AusLCI v46 May 2026
+   * @description Fraction of N in inorganic fertiliser types. Appendix Tables A.2.2.3, A.2.2.4, A.2.2.6. Scope 3 values taken from AusLCI v48 May 2026
    * @appendixA A.2.2.3, A.2.2.4, A.2.2.6
    */
   INORGANIC_FERTILISER_FRACTIONS: {
@@ -1366,7 +1366,7 @@ export const cropConstants: CropConstants = {
       N: massPerMass('N', 'Inorganic Fertiliser', 0.32),
       Urea: massPerMass('Urea', 'Inorganic Fertiliser', 0.35),
       Volatilises: fracGasfUreaBased,
-      Scope3EF: massPerMass('CO2e', 'Inorganic Fertiliser', 1.46),
+      Scope3EF: massPerMass('CO2e', 'Inorganic Fertiliser', 1.75),
     },
     'Ammonium Nitrate (AN)': {
       N: massPerMass('N', 'Inorganic Fertiliser', 0.337),
@@ -1378,13 +1378,13 @@ export const cropConstants: CropConstants = {
       N: massPerMass('N', 'Inorganic Fertiliser', 0.27),
       Urea: massPerMass('Urea', 'Inorganic Fertiliser', 0),
       Volatilises: fracGasfAmmoniumNitrateBased,
-      Scope3EF: massPerMass('CO2e', 'Inorganic Fertiliser', 1.25),
+      Scope3EF: massPerMass('CO2e', 'Inorganic Fertiliser', 1.15),
     },
     'Calcium Nitrate': {
       N: massPerMass('N', 'Inorganic Fertiliser', 0.155),
       Urea: massPerMass('Urea', 'Inorganic Fertiliser', 0),
       Volatilises: fracGasfNitrateBased,
-      Scope3EF: massPerMass('CO2e', 'Inorganic Fertiliser', 0.53),
+      Scope3EF: massPerMass('CO2e', 'Inorganic Fertiliser', 0.749),
     },
     'Single Super Phosphate': {
       N: massPerMass('N', 'Inorganic Fertiliser', 0),
@@ -1442,7 +1442,7 @@ export const cropConstants: CropConstants = {
     'Sulfur - Generic': massPerMass('CO2e', 'Inorganic Fertiliser', 2.5),
     'Zinc - Generic': massPerMass('CO2e', 'Inorganic Fertiliser', 4.82),
     // AusLCI emission factors browse
-    'Calcium nitrate': massPerMass('CO2e', 'Inorganic Fertiliser', 0.53),
+    'Calcium nitrate': massPerMass('CO2e', 'Inorganic Fertiliser', 0.749),
   },
 
   /**
@@ -2977,21 +2977,21 @@ export const livestockConstants: LivestockConstants = {
       sheepPrimeLamb: massPerMass('CO2e', 'Liveweight', 6.87),
     },
     TAS: {
-      beefWeaned: massPerMass('CO2e', 'Liveweight', 13.42),
+      beefWeaned: massPerMass('CO2e', 'Liveweight', 13.4),
       beefPrime: massPerMass('CO2e', 'Liveweight', 11.5),
       beefManufacturing: massPerMass('CO2e', 'Liveweight', 8.75),
       sheepMutton: massPerMass('CO2e', 'Liveweight', 7.5),
       sheepPrimeLamb: massPerMass('CO2e', 'Liveweight', 8.66),
     },
     VIC: {
-      beefWeaned: massPerMass('CO2e', 'Liveweight', 12.02),
+      beefWeaned: massPerMass('CO2e', 'Liveweight', 12.0),
       beefPrime: massPerMass('CO2e', 'Liveweight', 11.5),
       beefManufacturing: massPerMass('CO2e', 'Liveweight', 8.17),
       sheepMutton: massPerMass('CO2e', 'Liveweight', 8.08),
       sheepPrimeLamb: massPerMass('CO2e', 'Liveweight', 10.0),
     },
     WA: {
-      beefWeaned: massPerMass('CO2e', 'Liveweight', 12.43),
+      beefWeaned: massPerMass('CO2e', 'Liveweight', 12.4),
       beefPrime: massPerMass('CO2e', 'Liveweight', 20.8),
       beefManufacturing: massPerMass('CO2e', 'Liveweight', 13.1),
       sheepMutton: massPerMass('CO2e', 'Liveweight', 5.45),

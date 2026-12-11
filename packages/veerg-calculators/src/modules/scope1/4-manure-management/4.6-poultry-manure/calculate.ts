@@ -11,6 +11,7 @@ import {
   calculateLeachingAndRunoffN2OEmissionsForClass,
   calculateManureManagementCH4ForClass,
   calculateMassOfNitrogenApplicableToSoilsForClass,
+  MMSAndPastureN2O,
 } from './4.6-poultry-manure';
 import { ConstantsForPoultryManure } from './constants';
 import { PoultryManureInputTransformed } from './poultry-manure.input';
@@ -37,6 +38,47 @@ export function calculateManureManagementCH4ForPoultryFlock(
 }
 
 /**
+ * Sums a manure N2O emission split into MMS and pasture parts across a flock's classes
+ */
+const sumClasses = (
+  perClass: MMSAndPastureN2O[],
+  name: string,
+): MMSAndPastureN2O => ({
+  mms: sum(
+    perClass.map(({ mms }) => mms),
+    zeroN2O,
+  ).named(name),
+  pasture: sum(
+    perClass.map(({ pasture }) => pasture),
+    zeroN2O,
+  ).named(`${name},PRP`),
+});
+
+/** The MMS and pasture parts of a manure N2O emission added back together */
+const combined = ({ mms, pasture }: MMSAndPastureN2O, name: string) =>
+  mms.plus(pasture).named(name);
+
+/**
+ * Calculate direct N2O emissions produced by a whole poultry flock from manure, split into
+ * manure management systems (4.6.1.3/4.6.1.4) and pasture (4.6.1.10).
+ */
+export function calculateDirectN2OEmissionsForPoultryFlockMMSAndPasture(
+  flock: PoultryFlockLivestockInputTransformed,
+  context: ExecutionContext<ConstantsForPoultryManure>,
+) {
+  return sumClasses(
+    Object.values(flock.classes).map((classInput) =>
+      calculateDirectN2OEmissionsForClass(
+        classInput,
+        flock.climateZone,
+        context.constants,
+      ),
+    ),
+    'EN2O,dir',
+  );
+}
+
+/**
  * Calculate direct N2O emissions produced by a whole poultry flock from manure
  * management (4.6.1.3/4.6.1.4 + 4.6.1.10).
  */
@@ -44,16 +86,30 @@ export function calculateDirectN2OEmissionsForPoultryFlock(
   flock: PoultryFlockLivestockInputTransformed,
   context: ExecutionContext<ConstantsForPoultryManure>,
 ) {
-  return sum(
+  return combined(
+    calculateDirectN2OEmissionsForPoultryFlockMMSAndPasture(flock, context),
+    'EN2O,dir',
+  );
+}
+
+/**
+ * Calculate atmospheric deposition N2O emissions produced by a whole poultry flock from
+ * manure, split into manure management systems (4.6.1.5) and pasture (4.6.1.12).
+ */
+export function calculateAtmosphericDepositionN2OEmissionsForPoultryFlockMMSAndPasture(
+  flock: PoultryFlockLivestockInputTransformed,
+  context: ExecutionContext<ConstantsForPoultryManure>,
+) {
+  return sumClasses(
     Object.values(flock.classes).map((classInput) =>
-      calculateDirectN2OEmissionsForClass(
+      calculateAtmosphericDepositionN2OEmissionsForClass(
         classInput,
-        flock.climateZone,
+        flock.grazingSystem,
         context.constants,
-      ).named(`EN2O,dir (j = ${classInput.classNumber})`),
+      ),
     ),
-    zeroN2O,
-  ).named('EN2O,dir');
+    'EN2O,ad',
+  );
 }
 
 /**
@@ -64,16 +120,33 @@ export function calculateAtmosphericDepositionN2OEmissionsForPoultryFlock(
   flock: PoultryFlockLivestockInputTransformed,
   context: ExecutionContext<ConstantsForPoultryManure>,
 ) {
-  return sum(
-    Object.values(flock.classes).map((classInput) =>
-      calculateAtmosphericDepositionN2OEmissionsForClass(
-        classInput,
-        flock.grazingSystem,
-        context.constants,
-      ).named(`EN2O,ad (j = ${classInput.classNumber})`),
+  return combined(
+    calculateAtmosphericDepositionN2OEmissionsForPoultryFlockMMSAndPasture(
+      flock,
+      context,
     ),
-    zeroN2O,
-  ).named('EN2O,ad');
+    'EN2O,ad',
+  );
+}
+
+/**
+ * Calculate leaching and runoff N2O emissions produced by a whole poultry flock from
+ * manure, split into manure management systems (4.6.1.7) and pasture (4.6.1.14).
+ */
+export function calculateLeachingAndRunoffN2OEmissionsForPoultryFlockMMSAndPasture(
+  flock: PoultryFlockLivestockInputTransformed,
+  context: ExecutionContext<ConstantsForPoultryManure>,
+) {
+  return sumClasses(
+    Object.values(flock.classes).map((classInput) =>
+      calculateLeachingAndRunoffN2OEmissionsForClass(
+        classInput,
+        flock.isInLeachingZone,
+        context.constants,
+      ),
+    ),
+    'EN2O,leach',
+  );
 }
 
 /**
@@ -84,16 +157,13 @@ export function calculateLeachingAndRunoffN2OEmissionsForPoultryFlock(
   flock: PoultryFlockLivestockInputTransformed,
   context: ExecutionContext<ConstantsForPoultryManure>,
 ) {
-  return sum(
-    Object.values(flock.classes).map((classInput) =>
-      calculateLeachingAndRunoffN2OEmissionsForClass(
-        classInput,
-        flock.isInLeachingZone,
-        context.constants,
-      ).named(`EN2O,leach (j = ${classInput.classNumber})`),
+  return combined(
+    calculateLeachingAndRunoffN2OEmissionsForPoultryFlockMMSAndPasture(
+      flock,
+      context,
     ),
-    zeroN2O,
-  ).named('EN2O,leach');
+    'EN2O,leach',
+  );
 }
 
 /**
@@ -140,31 +210,40 @@ export function calculateMassOfNitrogenAppliedToSoilsForPoultry(
 }
 
 /**
- * Calculate emissions from poultry manure management (4.6)
+ * Calculate emissions from poultry manure management (4.6).
+ *
+ * Each manure N2O emission is split into manure management systems (MMS) and pasture.
  */
 export function calculate46PoultryManureManagement(
   manureInput: PoultryFlockLivestockInputTransformed,
   context: ExecutionContext<ConstantsForPoultryManure>,
 ) {
+  const direct = calculateDirectN2OEmissionsForPoultryFlockMMSAndPasture(
+    manureInput,
+    context,
+  );
+  const atmosphericDeposition =
+    calculateAtmosphericDepositionN2OEmissionsForPoultryFlockMMSAndPasture(
+      manureInput,
+      context,
+    );
+  const leachingRunoff =
+    calculateLeachingAndRunoffN2OEmissionsForPoultryFlockMMSAndPasture(
+      manureInput,
+      context,
+    );
+
   return {
     manureManagementCH4: calculateManureManagementCH4ForPoultryFlock(
       manureInput,
       context,
     ),
 
-    manureDirectN2O: calculateDirectN2OEmissionsForPoultryFlock(
-      manureInput,
-      context,
-    ),
-    manureAtmosphericDepositionN2O:
-      calculateAtmosphericDepositionN2OEmissionsForPoultryFlock(
-        manureInput,
-        context,
-      ),
-    manureLeachingRunoffN2O:
-      calculateLeachingAndRunoffN2OEmissionsForPoultryFlock(
-        manureInput,
-        context,
-      ),
+    manureMMSDirectN2O: direct.mms,
+    manurePastureDirectN2O: direct.pasture,
+    manureMMSAtmosphericDepositionN2O: atmosphericDeposition.mms,
+    manurePastureAtmosphericDepositionN2O: atmosphericDeposition.pasture,
+    manureMMSLeachingRunoffN2O: leachingRunoff.mms,
+    manurePastureLeachingRunoffN2O: leachingRunoff.pasture,
   };
 }

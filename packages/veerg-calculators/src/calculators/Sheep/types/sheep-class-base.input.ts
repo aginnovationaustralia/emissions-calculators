@@ -1,6 +1,6 @@
-import { isProportion, numberInput } from '@/tools/inputs';
+import { isProportion, numberInput, numberInputOptional } from '@/tools/inputs';
 import { INTENSITIES, MANURE_SHEEP_4_4 } from '@/tools/modules';
-import { massPerHead, massPerMass } from '@/tools/units';
+import { head, massPerHead, massPerMass } from '@/tools/units';
 import { object } from '@/types/schemas';
 
 export const SheepClassBaseInputSchema = object({
@@ -23,5 +23,16 @@ export const SheepClassBaseInputSchema = object({
       modules: [MANURE_SHEEP_4_4, INTENSITIES],
     },
     isProportion,
+  ),
+  headShorn: numberInputOptional(
+    (val) => head(val),
+    {
+      name: 'Head shorn',
+      method: '1',
+      description:
+        'Number of animals in this class that were shorn. If the value is not provided, the total number of all animals for the class will be used',
+      modules: [INTENSITIES],
+    },
+    (s) => s.min(0),
   ),
 });

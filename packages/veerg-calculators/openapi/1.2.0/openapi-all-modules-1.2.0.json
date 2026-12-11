@@ -12817,7 +12817,7 @@
                               "$ref": "#/components/schemas/OutputMethod2"
                             }
                           ],
-                          "description": "CH4 emissions from manure management (direct), in tonnes-CO2e",
+                          "description": "N2O emissions from manure management (direct), in tonnes-CO2e",
                           "type": "object",
                           "discriminator": {
                             "propertyName": "method",
@@ -12912,7 +12912,7 @@
                               "$ref": "#/components/schemas/OutputMethod2"
                             }
                           ],
-                          "description": "CH4 emissions from manure management (direct), in tonnes-CO2e",
+                          "description": "N2O emissions from manure management (direct), in tonnes-CO2e",
                           "type": "object",
                           "discriminator": {
                             "propertyName": "method",
@@ -13007,7 +13007,7 @@
                               "$ref": "#/components/schemas/OutputMethod2"
                             }
                           ],
-                          "description": "CH4 emissions from manure management (direct), in tonnes-CO2e",
+                          "description": "N2O emissions from manure management (direct), in tonnes-CO2e",
                           "type": "object",
                           "discriminator": {
                             "propertyName": "method",
@@ -13102,7 +13102,7 @@
                               "$ref": "#/components/schemas/OutputMethod2"
                             }
                           ],
-                          "description": "CH4 emissions from manure management (direct), in tonnes-CO2e",
+                          "description": "N2O emissions from manure management (direct), in tonnes-CO2e",
                           "type": "object",
                           "discriminator": {
                             "propertyName": "method",
@@ -13169,7 +13169,7 @@
                             }
                           }
                         },
-                        "manureDirectPoultryN2O": {
+                        "manureMMSDirectPoultryN2O": {
                           "oneOf": [
                             {
                               "$ref": "#/components/schemas/OutputMethod1"
@@ -13178,7 +13178,7 @@
                               "$ref": "#/components/schemas/OutputMethod2"
                             }
                           ],
-                          "description": "CH4 emissions from manure management (direct), in tonnes-CO2e",
+                          "description": "N2O emissions from manure in manure management systems (direct), in tonnes-CO2e",
                           "type": "object",
                           "discriminator": {
                             "propertyName": "method",
@@ -13188,7 +13188,7 @@
                             }
                           }
                         },
-                        "manureAtmosphericDepositionPoultryN2O": {
+                        "manurePastureDirectPoultryN2O": {
                           "oneOf": [
                             {
                               "$ref": "#/components/schemas/OutputMethod1"
@@ -13197,7 +13197,7 @@
                               "$ref": "#/components/schemas/OutputMethod2"
                             }
                           ],
-                          "description": "N2O emissions from manure atmospheric deposition, in tonnes-CO2e",
+                          "description": "N2O emissions from manure deposited on pasture, range and paddock (direct), in tonnes-CO2e",
                           "type": "object",
                           "discriminator": {
                             "propertyName": "method",
@@ -13207,7 +13207,7 @@
                             }
                           }
                         },
-                        "manureLeachingRunoffPoultryN2O": {
+                        "manureMMSAtmosphericDepositionPoultryN2O": {
                           "oneOf": [
                             {
                               "$ref": "#/components/schemas/OutputMethod1"
@@ -13216,7 +13216,64 @@
                               "$ref": "#/components/schemas/OutputMethod2"
                             }
                           ],
-                          "description": "N2O emissions from manure leaching and runoff, in tonnes-CO2e",
+                          "description": "N2O emissions from atmospheric deposition of nitrogen volatilised from manure in manure management systems, in tonnes-CO2e",
+                          "type": "object",
+                          "discriminator": {
+                            "propertyName": "method",
+                            "mapping": {
+                              "1": "#/components/schemas/OutputMethod1",
+                              "2": "#/components/schemas/OutputMethod2"
+                            }
+                          }
+                        },
+                        "manurePastureAtmosphericDepositionPoultryN2O": {
+                          "oneOf": [
+                            {
+                              "$ref": "#/components/schemas/OutputMethod1"
+                            },
+                            {
+                              "$ref": "#/components/schemas/OutputMethod2"
+                            }
+                          ],
+                          "description": "N2O emissions from atmospheric deposition of nitrogen volatilised from manure deposited on pasture, range and paddock, in tonnes-CO2e",
+                          "type": "object",
+                          "discriminator": {
+                            "propertyName": "method",
+                            "mapping": {
+                              "1": "#/components/schemas/OutputMethod1",
+                              "2": "#/components/schemas/OutputMethod2"
+                            }
+                          }
+                        },
+                        "manureMMSLeachingRunoffPoultryN2O": {
+                          "oneOf": [
+                            {
+                              "$ref": "#/components/schemas/OutputMethod1"
+                            },
+                            {
+                              "$ref": "#/components/schemas/OutputMethod2"
+                            }
+                          ],
+                          "description": "N2O emissions from leaching and runoff of manure in manure management systems, in tonnes-CO2e",
+                          "type": "object",
+                          "discriminator": {
+                            "propertyName": "method",
+                            "mapping": {
+                              "1": "#/components/schemas/OutputMethod1",
+                              "2": "#/components/schemas/OutputMethod2"
+                            }
+                          }
+                        },
+                        "manurePastureLeachingRunoffPoultryN2O": {
+                          "oneOf": [
+                            {
+                              "$ref": "#/components/schemas/OutputMethod1"
+                            },
+                            {
+                              "$ref": "#/components/schemas/OutputMethod2"
+                            }
+                          ],
+                          "description": "N2O emissions from leaching and runoff of manure deposited on pasture, range and paddock, in tonnes-CO2e",
                           "type": "object",
                           "discriminator": {
                             "propertyName": "method",
@@ -13273,7 +13330,7 @@
                               "$ref": "#/components/schemas/OutputMethod2"
                             }
                           ],
-                          "description": "CH4 emissions from manure management (direct), in tonnes-CO2e",
+                          "description": "N2O emissions from manure management (direct), in tonnes-CO2e",
                           "type": "object",
                           "discriminator": {
                             "propertyName": "method",
@@ -13878,9 +13935,12 @@
                         "manureAtmosphericDepositionPigsN2O",
                         "manureLeachingRunoffPigsN2O",
                         "manureManagementPoultryCH4",
-                        "manureDirectPoultryN2O",
-                        "manureAtmosphericDepositionPoultryN2O",
-                        "manureLeachingRunoffPoultryN2O",
+                        "manureMMSDirectPoultryN2O",
+                        "manurePastureDirectPoultryN2O",
+                        "manureMMSAtmosphericDepositionPoultryN2O",
+                        "manurePastureAtmosphericDepositionPoultryN2O",
+                        "manureMMSLeachingRunoffPoultryN2O",
+                        "manurePastureLeachingRunoffPoultryN2O",
                         "entericOtherLivestockCH4",
                         "manureManagementOtherLivestockCH4",
                         "manureDirectOtherLivestockN2O",
@@ -28231,6 +28291,27 @@
                         "additionalProperties": false,
                         "x-units": "kilograms clean wool per kilogram greasy wool"
                       },
+                      "headShorn": {
+                        "description": "Number of animals in this class that were shorn. If the value is not provided, the total number of all animals for the class will be used (head)",
+                        "x-modules": [
+                          "Intensities"
+                        ],
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "$ref": "#/components/schemas/NonNegativeNumberInput"
+                          },
+                          "quality": {
+                            "default": {},
+                            "$ref": "#/components/schemas/QualityTable"
+                          }
+                        },
+                        "required": [
+                          "value"
+                        ],
+                        "additionalProperties": false,
+                        "x-units": "head"
+                      },
                       "spring": {
                         "type": "object",
                         "properties": {
@@ -29117,6 +29198,27 @@
                         "additionalProperties": false,
                         "x-units": "kilograms clean wool per kilogram greasy wool"
                       },
+                      "headShorn": {
+                        "description": "Number of animals in this class that were shorn. If the value is not provided, the total number of all animals for the class will be used (head)",
+                        "x-modules": [
+                          "Intensities"
+                        ],
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "$ref": "#/components/schemas/NonNegativeNumberInput"
+                          },
+                          "quality": {
+                            "default": {},
+                            "$ref": "#/components/schemas/QualityTable"
+                          }
+                        },
+                        "required": [
+                          "value"
+                        ],
+                        "additionalProperties": false,
+                        "x-units": "head"
+                      },
                       "spring": {
                         "type": "object",
                         "properties": {
@@ -29906,6 +30008,27 @@
                         ],
                         "additionalProperties": false,
                         "x-units": "kilograms clean wool per kilogram greasy wool"
+                      },
+                      "headShorn": {
+                        "description": "Number of animals in this class that were shorn. If the value is not provided, the total number of all animals for the class will be used (head)",
+                        "x-modules": [
+                          "Intensities"
+                        ],
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "$ref": "#/components/schemas/NonNegativeNumberInput"
+                          },
+                          "quality": {
+                            "default": {},
+                            "$ref": "#/components/schemas/QualityTable"
+                          }
+                        },
+                        "required": [
+                          "value"
+                        ],
+                        "additionalProperties": false,
+                        "x-units": "head"
                       },
                       "spring": {
                         "type": "object",
@@ -30816,6 +30939,27 @@
                         "additionalProperties": false,
                         "x-units": "kilograms clean wool per kilogram greasy wool"
                       },
+                      "headShorn": {
+                        "description": "Number of animals in this class that were shorn. If the value is not provided, the total number of all animals for the class will be used (head)",
+                        "x-modules": [
+                          "Intensities"
+                        ],
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "$ref": "#/components/schemas/NonNegativeNumberInput"
+                          },
+                          "quality": {
+                            "default": {},
+                            "$ref": "#/components/schemas/QualityTable"
+                          }
+                        },
+                        "required": [
+                          "value"
+                        ],
+                        "additionalProperties": false,
+                        "x-units": "head"
+                      },
                       "january": {
                         "type": "object",
                         "properties": {
@@ -33366,6 +33510,27 @@
                         "additionalProperties": false,
                         "x-units": "kilograms clean wool per kilogram greasy wool"
                       },
+                      "headShorn": {
+                        "description": "Number of animals in this class that were shorn. If the value is not provided, the total number of all animals for the class will be used (head)",
+                        "x-modules": [
+                          "Intensities"
+                        ],
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "$ref": "#/components/schemas/NonNegativeNumberInput"
+                          },
+                          "quality": {
+                            "default": {},
+                            "$ref": "#/components/schemas/QualityTable"
+                          }
+                        },
+                        "required": [
+                          "value"
+                        ],
+                        "additionalProperties": false,
+                        "x-units": "head"
+                      },
                       "january": {
                         "type": "object",
                         "properties": {
@@ -35627,6 +35792,27 @@
                         ],
                         "additionalProperties": false,
                         "x-units": "kilograms clean wool per kilogram greasy wool"
+                      },
+                      "headShorn": {
+                        "description": "Number of animals in this class that were shorn. If the value is not provided, the total number of all animals for the class will be used (head)",
+                        "x-modules": [
+                          "Intensities"
+                        ],
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "$ref": "#/components/schemas/NonNegativeNumberInput"
+                          },
+                          "quality": {
+                            "default": {},
+                            "$ref": "#/components/schemas/QualityTable"
+                          }
+                        },
+                        "required": [
+                          "value"
+                        ],
+                        "additionalProperties": false,
+                        "x-units": "head"
                       },
                       "january": {
                         "type": "object",
@@ -38200,6 +38386,27 @@
             "additionalProperties": false,
             "x-units": "kilograms clean wool per kilogram greasy wool"
           },
+          "headShorn": {
+            "description": "Number of animals in this class that were shorn. If the value is not provided, the total number of all animals for the class will be used (head)",
+            "x-modules": [
+              "Intensities"
+            ],
+            "type": "object",
+            "properties": {
+              "value": {
+                "$ref": "#/components/schemas/NonNegativeNumberInput"
+              },
+              "quality": {
+                "default": {},
+                "$ref": "#/components/schemas/QualityTable"
+              }
+            },
+            "required": [
+              "value"
+            ],
+            "additionalProperties": false,
+            "x-units": "head"
+          },
           "spring": {
             "$ref": "#/components/schemas/SheepClassPeriodInput"
           },
@@ -38430,6 +38637,27 @@
             ],
             "additionalProperties": false,
             "x-units": "kilograms clean wool per kilogram greasy wool"
+          },
+          "headShorn": {
+            "description": "Number of animals in this class that were shorn. If the value is not provided, the total number of all animals for the class will be used (head)",
+            "x-modules": [
+              "Intensities"
+            ],
+            "type": "object",
+            "properties": {
+              "value": {
+                "$ref": "#/components/schemas/NonNegativeNumberInput"
+              },
+              "quality": {
+                "default": {},
+                "$ref": "#/components/schemas/QualityTable"
+              }
+            },
+            "required": [
+              "value"
+            ],
+            "additionalProperties": false,
+            "x-units": "head"
           },
           "january": {
             "$ref": "#/components/schemas/SheepClassPeriodInput"

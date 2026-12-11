@@ -48,12 +48,21 @@ export const AllModulesScope1OutputSchema = LULUCFOutputSchema.safeExtend({
     OUTPUTDESCRIPTIONS.manureLeachingRunoffN2O,
   ),
   manureManagementPoultryCH4: outputKey(OUTPUTDESCRIPTIONS.manureManagementCH4),
-  manureDirectPoultryN2O: outputKey(OUTPUTDESCRIPTIONS.manureDirectN2O),
-  manureAtmosphericDepositionPoultryN2O: outputKey(
-    OUTPUTDESCRIPTIONS.manureAtmosphericDepositionN2O,
+  manureMMSDirectPoultryN2O: outputKey(OUTPUTDESCRIPTIONS.manureMMSDirectN2O),
+  manurePastureDirectPoultryN2O: outputKey(
+    OUTPUTDESCRIPTIONS.manurePastureDirectN2O,
   ),
-  manureLeachingRunoffPoultryN2O: outputKey(
-    OUTPUTDESCRIPTIONS.manureLeachingRunoffN2O,
+  manureMMSAtmosphericDepositionPoultryN2O: outputKey(
+    OUTPUTDESCRIPTIONS.manureMMSAtmosphericDepositionN2O,
+  ),
+  manurePastureAtmosphericDepositionPoultryN2O: outputKey(
+    OUTPUTDESCRIPTIONS.manurePastureAtmosphericDepositionN2O,
+  ),
+  manureMMSLeachingRunoffPoultryN2O: outputKey(
+    OUTPUTDESCRIPTIONS.manureMMSLeachingRunoffN2O,
+  ),
+  manurePastureLeachingRunoffPoultryN2O: outputKey(
+    OUTPUTDESCRIPTIONS.manurePastureLeachingRunoffN2O,
   ),
   entericOtherLivestockCH4: outputKey(OUTPUTDESCRIPTIONS.entericCH4),
   manureManagementOtherLivestockCH4: outputKey(

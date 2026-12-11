@@ -1,5 +1,5 @@
 import { Scope1TotalsSchema } from '@/calculators/types/scope1.output';
-import { LULUCFOutputSchema } from '@/modules/lulucf/output';
+import { LULUCFInScope1OutputSchema } from '@/modules/lulucf/output';
 import { outputKey } from '@/tools/zod';
 import { OUTPUTDESCRIPTIONS } from '@/types/descriptions.schema';
 import { z } from 'zod';
@@ -36,7 +36,7 @@ export const CroppingScope1OutputSchema = Scope1TotalsSchema.safeExtend({
 export type CroppingScope1Output = z.infer<typeof CroppingScope1OutputSchema>;
 
 export const CroppingScope1OutputSchemaPlusLULUCF =
-  CroppingScope1OutputSchema.extend(LULUCFOutputSchema.shape).meta({
+  CroppingScope1OutputSchema.extend(LULUCFInScope1OutputSchema.shape).meta({
     id: 'CroppingScope1OutputPlusLULUCF',
     description: OUTPUTDESCRIPTIONS.scope1,
   });
