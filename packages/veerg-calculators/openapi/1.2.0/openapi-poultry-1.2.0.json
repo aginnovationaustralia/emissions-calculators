@@ -4943,6 +4943,9 @@
                         "description": "Intermediate emissions calculation output for the Poultry calculator"
                       }
                     },
+                    "lulucf": {
+                      "$ref": "#/components/schemas/LULUCFOutput"
+                    },
                     "net": {
                       "type": "object",
                       "properties": {
@@ -5086,6 +5089,7 @@
                     "scope2",
                     "scope3",
                     "intermediate",
+                    "lulucf",
                     "net",
                     "intensities",
                     "outputs"
@@ -9720,7 +9724,7 @@
               }
             }
           },
-          "manureDirectN2O": {
+          "manureMMSDirectN2O": {
             "oneOf": [
               {
                 "$ref": "#/components/schemas/OutputMethod1"
@@ -9729,7 +9733,7 @@
                 "$ref": "#/components/schemas/OutputMethod2"
               }
             ],
-            "description": "CH4 emissions from manure management (direct), in tonnes-CO2e",
+            "description": "N2O emissions from manure in manure management systems (direct), in tonnes-CO2e",
             "type": "object",
             "discriminator": {
               "propertyName": "method",
@@ -9739,7 +9743,7 @@
               }
             }
           },
-          "manureAtmosphericDepositionN2O": {
+          "manurePastureDirectN2O": {
             "oneOf": [
               {
                 "$ref": "#/components/schemas/OutputMethod1"
@@ -9748,7 +9752,7 @@
                 "$ref": "#/components/schemas/OutputMethod2"
               }
             ],
-            "description": "N2O emissions from manure atmospheric deposition, in tonnes-CO2e",
+            "description": "N2O emissions from manure deposited on pasture, range and paddock (direct), in tonnes-CO2e",
             "type": "object",
             "discriminator": {
               "propertyName": "method",
@@ -9758,7 +9762,7 @@
               }
             }
           },
-          "manureLeachingRunoffN2O": {
+          "manureMMSAtmosphericDepositionN2O": {
             "oneOf": [
               {
                 "$ref": "#/components/schemas/OutputMethod1"
@@ -9767,7 +9771,64 @@
                 "$ref": "#/components/schemas/OutputMethod2"
               }
             ],
-            "description": "N2O emissions from manure leaching and runoff, in tonnes-CO2e",
+            "description": "N2O emissions from atmospheric deposition of nitrogen volatilised from manure in manure management systems, in tonnes-CO2e",
+            "type": "object",
+            "discriminator": {
+              "propertyName": "method",
+              "mapping": {
+                "1": "#/components/schemas/OutputMethod1",
+                "2": "#/components/schemas/OutputMethod2"
+              }
+            }
+          },
+          "manurePastureAtmosphericDepositionN2O": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OutputMethod1"
+              },
+              {
+                "$ref": "#/components/schemas/OutputMethod2"
+              }
+            ],
+            "description": "N2O emissions from atmospheric deposition of nitrogen volatilised from manure deposited on pasture, range and paddock, in tonnes-CO2e",
+            "type": "object",
+            "discriminator": {
+              "propertyName": "method",
+              "mapping": {
+                "1": "#/components/schemas/OutputMethod1",
+                "2": "#/components/schemas/OutputMethod2"
+              }
+            }
+          },
+          "manureMMSLeachingRunoffN2O": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OutputMethod1"
+              },
+              {
+                "$ref": "#/components/schemas/OutputMethod2"
+              }
+            ],
+            "description": "N2O emissions from leaching and runoff of manure in manure management systems, in tonnes-CO2e",
+            "type": "object",
+            "discriminator": {
+              "propertyName": "method",
+              "mapping": {
+                "1": "#/components/schemas/OutputMethod1",
+                "2": "#/components/schemas/OutputMethod2"
+              }
+            }
+          },
+          "manurePastureLeachingRunoffN2O": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OutputMethod1"
+              },
+              {
+                "$ref": "#/components/schemas/OutputMethod2"
+              }
+            ],
+            "description": "N2O emissions from leaching and runoff of manure deposited on pasture, range and paddock, in tonnes-CO2e",
             "type": "object",
             "discriminator": {
               "propertyName": "method",
@@ -9957,7 +10018,8 @@
                 "$ref": "#/components/schemas/OutputMethod2"
               }
             ],
-            "description": "Woody Carbon Stocks CO2 (16.2.1.12)",
+            "description": "Woody Carbon Stocks CO2 (16.2.1.12). Deprecation note: LULUCF is not part of scope 1, and is not included in the scope 1 totals. Use the same key under lulucf instead",
+            "deprecated": true,
             "type": "object",
             "discriminator": {
               "propertyName": "method",
@@ -9976,7 +10038,8 @@
                 "$ref": "#/components/schemas/OutputMethod2"
               }
             ],
-            "description": "Biomass Burning CH4 (16.2.1.4)",
+            "description": "Biomass Burning CH4 (16.2.1.4). Deprecation note: LULUCF is not part of scope 1, and is not included in the scope 1 totals. Use the same key under lulucf instead",
+            "deprecated": true,
             "type": "object",
             "discriminator": {
               "propertyName": "method",
@@ -9995,7 +10058,8 @@
                 "$ref": "#/components/schemas/OutputMethod2"
               }
             ],
-            "description": "Biomass Burning N2O (16.2.1.4)",
+            "description": "Biomass Burning N2O (16.2.1.4). Deprecation note: LULUCF is not part of scope 1, and is not included in the scope 1 totals. Use the same key under lulucf instead",
+            "deprecated": true,
             "type": "object",
             "discriminator": {
               "propertyName": "method",
@@ -10014,7 +10078,8 @@
                 "$ref": "#/components/schemas/OutputMethod2"
               }
             ],
-            "description": "Soil Organic Stock Losses CO2 (16.2.1.5)",
+            "description": "Soil Organic Stock Losses CO2 (16.2.1.5). Deprecation note: LULUCF is not part of scope 1, and is not included in the scope 1 totals. Use the same key under lulucf instead",
+            "deprecated": true,
             "type": "object",
             "discriminator": {
               "propertyName": "method",
@@ -10033,7 +10098,8 @@
                 "$ref": "#/components/schemas/OutputMethod2"
               }
             ],
-            "description": "Harvested Wood Products CO2 (16.2.1.7)",
+            "description": "Harvested Wood Products CO2 (16.2.1.7). Deprecation note: LULUCF is not part of scope 1, and is not included in the scope 1 totals. Use the same key under lulucf instead",
+            "deprecated": true,
             "type": "object",
             "discriminator": {
               "propertyName": "method",
@@ -10052,7 +10118,8 @@
                 "$ref": "#/components/schemas/OutputMethod2"
               }
             ],
-            "description": "Nitrogen Mineralisation Soil Losses N2O (16.3.1.1)",
+            "description": "Nitrogen Mineralisation Soil Losses N2O (16.3.1.1). Deprecation note: LULUCF is not part of scope 1, and is not included in the scope 1 totals. Use the same key under lulucf instead",
+            "deprecated": true,
             "type": "object",
             "discriminator": {
               "propertyName": "method",
@@ -10071,7 +10138,8 @@
                 "$ref": "#/components/schemas/OutputMethod2"
               }
             ],
-            "description": "Leaching and Runoff Soil Losses N2O (16.4.1.1)",
+            "description": "Leaching and Runoff Soil Losses N2O (16.4.1.1). Deprecation note: LULUCF is not part of scope 1, and is not included in the scope 1 totals. Use the same key under lulucf instead",
+            "deprecated": true,
             "type": "object",
             "discriminator": {
               "propertyName": "method",
@@ -10090,7 +10158,8 @@
                 "$ref": "#/components/schemas/OutputMethod2"
               }
             ],
-            "description": "Savanna Fire Woody Carbon Stocks CO2e (16.5.1.2)",
+            "description": "Savanna Fire Woody Carbon Stocks CO2e (16.5.1.2). Deprecation note: LULUCF is not part of scope 1, and is not included in the scope 1 totals. Use the same key under lulucf instead",
+            "deprecated": true,
             "type": "object",
             "discriminator": {
               "propertyName": "method",
@@ -10109,7 +10178,8 @@
                 "$ref": "#/components/schemas/OutputMethod2"
               }
             ],
-            "description": "Savanna Fire Biomass Burning CO2e (16.5.1.4)",
+            "description": "Savanna Fire Biomass Burning CO2e (16.5.1.4). Deprecation note: LULUCF is not part of scope 1, and is not included in the scope 1 totals. Use the same key under lulucf instead",
+            "deprecated": true,
             "type": "object",
             "discriminator": {
               "propertyName": "method",
@@ -10128,7 +10198,8 @@
                 "$ref": "#/components/schemas/OutputMethod2"
               }
             ],
-            "description": "Perennial Woody Crops Removals CO2 (16.6.1.1)",
+            "description": "Perennial Woody Crops Removals CO2 (16.6.1.1). Deprecation note: LULUCF is not part of scope 1, and is not included in the scope 1 totals. Use the same key under lulucf instead",
+            "deprecated": true,
             "type": "object",
             "discriminator": {
               "propertyName": "method",
@@ -10147,7 +10218,8 @@
                 "$ref": "#/components/schemas/OutputMethod2"
               }
             ],
-            "description": "Perennial Woody Crops Emissions CO2 (16.6.1.3)",
+            "description": "Perennial Woody Crops Emissions CO2 (16.6.1.3). Deprecation note: LULUCF is not part of scope 1, and is not included in the scope 1 totals. Use the same key under lulucf instead",
+            "deprecated": true,
             "type": "object",
             "discriminator": {
               "propertyName": "method",
@@ -10165,9 +10237,12 @@
           "totalOtherGases",
           "total",
           "manureManagementCH4",
-          "manureDirectN2O",
-          "manureAtmosphericDepositionN2O",
-          "manureLeachingRunoffN2O",
+          "manureMMSDirectN2O",
+          "manurePastureDirectN2O",
+          "manureMMSAtmosphericDepositionN2O",
+          "manurePastureAtmosphericDepositionN2O",
+          "manureMMSLeachingRunoffN2O",
+          "manurePastureLeachingRunoffN2O",
           "fuelTransportCO2",
           "fuelTransportCH4",
           "fuelTransportN2O",
@@ -10560,7 +10635,7 @@
               }
             }
           },
-          "manureDirectN2O": {
+          "manureMMSDirectN2O": {
             "oneOf": [
               {
                 "$ref": "#/components/schemas/OutputMethod1"
@@ -10569,7 +10644,7 @@
                 "$ref": "#/components/schemas/OutputMethod2"
               }
             ],
-            "description": "CH4 emissions from manure management (direct), in tonnes-CO2e",
+            "description": "N2O emissions from manure in manure management systems (direct), in tonnes-CO2e",
             "type": "object",
             "discriminator": {
               "propertyName": "method",
@@ -10579,7 +10654,7 @@
               }
             }
           },
-          "manureAtmosphericDepositionN2O": {
+          "manurePastureDirectN2O": {
             "oneOf": [
               {
                 "$ref": "#/components/schemas/OutputMethod1"
@@ -10588,7 +10663,7 @@
                 "$ref": "#/components/schemas/OutputMethod2"
               }
             ],
-            "description": "N2O emissions from manure atmospheric deposition, in tonnes-CO2e",
+            "description": "N2O emissions from manure deposited on pasture, range and paddock (direct), in tonnes-CO2e",
             "type": "object",
             "discriminator": {
               "propertyName": "method",
@@ -10598,7 +10673,7 @@
               }
             }
           },
-          "manureLeachingRunoffN2O": {
+          "manureMMSAtmosphericDepositionN2O": {
             "oneOf": [
               {
                 "$ref": "#/components/schemas/OutputMethod1"
@@ -10607,7 +10682,64 @@
                 "$ref": "#/components/schemas/OutputMethod2"
               }
             ],
-            "description": "N2O emissions from manure leaching and runoff, in tonnes-CO2e",
+            "description": "N2O emissions from atmospheric deposition of nitrogen volatilised from manure in manure management systems, in tonnes-CO2e",
+            "type": "object",
+            "discriminator": {
+              "propertyName": "method",
+              "mapping": {
+                "1": "#/components/schemas/OutputMethod1",
+                "2": "#/components/schemas/OutputMethod2"
+              }
+            }
+          },
+          "manurePastureAtmosphericDepositionN2O": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OutputMethod1"
+              },
+              {
+                "$ref": "#/components/schemas/OutputMethod2"
+              }
+            ],
+            "description": "N2O emissions from atmospheric deposition of nitrogen volatilised from manure deposited on pasture, range and paddock, in tonnes-CO2e",
+            "type": "object",
+            "discriminator": {
+              "propertyName": "method",
+              "mapping": {
+                "1": "#/components/schemas/OutputMethod1",
+                "2": "#/components/schemas/OutputMethod2"
+              }
+            }
+          },
+          "manureMMSLeachingRunoffN2O": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OutputMethod1"
+              },
+              {
+                "$ref": "#/components/schemas/OutputMethod2"
+              }
+            ],
+            "description": "N2O emissions from leaching and runoff of manure in manure management systems, in tonnes-CO2e",
+            "type": "object",
+            "discriminator": {
+              "propertyName": "method",
+              "mapping": {
+                "1": "#/components/schemas/OutputMethod1",
+                "2": "#/components/schemas/OutputMethod2"
+              }
+            }
+          },
+          "manurePastureLeachingRunoffN2O": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OutputMethod1"
+              },
+              {
+                "$ref": "#/components/schemas/OutputMethod2"
+              }
+            ],
+            "description": "N2O emissions from leaching and runoff of manure deposited on pasture, range and paddock, in tonnes-CO2e",
             "type": "object",
             "discriminator": {
               "propertyName": "method",
@@ -10796,9 +10928,12 @@
           "totalOtherGases",
           "total",
           "manureManagementCH4",
-          "manureDirectN2O",
-          "manureAtmosphericDepositionN2O",
-          "manureLeachingRunoffN2O",
+          "manureMMSDirectN2O",
+          "manurePastureDirectN2O",
+          "manureMMSAtmosphericDepositionN2O",
+          "manurePastureAtmosphericDepositionN2O",
+          "manureMMSLeachingRunoffN2O",
+          "manurePastureLeachingRunoffN2O",
           "fuelTransportCO2",
           "fuelTransportCH4",
           "fuelTransportN2O",
@@ -10811,6 +10946,249 @@
         ],
         "additionalProperties": false,
         "description": "Scope 1 greenhouse gas emissions are the emissions released to the atmosphere as a direct result of an activity, in tonnes-CO2e (tonnes of carbon dioxide equivalent)"
+      },
+      "LULUCFOutput": {
+        "type": "object",
+        "properties": {
+          "woodyCarbonStocksCO2": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OutputMethod1"
+              },
+              {
+                "$ref": "#/components/schemas/OutputMethod2"
+              }
+            ],
+            "description": "Woody Carbon Stocks CO2 (16.2.1.12)",
+            "type": "object",
+            "discriminator": {
+              "propertyName": "method",
+              "mapping": {
+                "1": "#/components/schemas/OutputMethod1",
+                "2": "#/components/schemas/OutputMethod2"
+              }
+            }
+          },
+          "biomassBurningCH4": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OutputMethod1"
+              },
+              {
+                "$ref": "#/components/schemas/OutputMethod2"
+              }
+            ],
+            "description": "Biomass Burning CH4 (16.2.1.4)",
+            "type": "object",
+            "discriminator": {
+              "propertyName": "method",
+              "mapping": {
+                "1": "#/components/schemas/OutputMethod1",
+                "2": "#/components/schemas/OutputMethod2"
+              }
+            }
+          },
+          "biomassBurningN2O": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OutputMethod1"
+              },
+              {
+                "$ref": "#/components/schemas/OutputMethod2"
+              }
+            ],
+            "description": "Biomass Burning N2O (16.2.1.4)",
+            "type": "object",
+            "discriminator": {
+              "propertyName": "method",
+              "mapping": {
+                "1": "#/components/schemas/OutputMethod1",
+                "2": "#/components/schemas/OutputMethod2"
+              }
+            }
+          },
+          "soilOrganicStockLossesCO2": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OutputMethod1"
+              },
+              {
+                "$ref": "#/components/schemas/OutputMethod2"
+              }
+            ],
+            "description": "Soil Organic Stock Losses CO2 (16.2.1.5)",
+            "type": "object",
+            "discriminator": {
+              "propertyName": "method",
+              "mapping": {
+                "1": "#/components/schemas/OutputMethod1",
+                "2": "#/components/schemas/OutputMethod2"
+              }
+            }
+          },
+          "harvestedWoodProductsCO2": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OutputMethod1"
+              },
+              {
+                "$ref": "#/components/schemas/OutputMethod2"
+              }
+            ],
+            "description": "Harvested Wood Products CO2 (16.2.1.7)",
+            "type": "object",
+            "discriminator": {
+              "propertyName": "method",
+              "mapping": {
+                "1": "#/components/schemas/OutputMethod1",
+                "2": "#/components/schemas/OutputMethod2"
+              }
+            }
+          },
+          "nitrogenMineralisationSoilLossesN2O": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OutputMethod1"
+              },
+              {
+                "$ref": "#/components/schemas/OutputMethod2"
+              }
+            ],
+            "description": "Nitrogen Mineralisation Soil Losses N2O (16.3.1.1)",
+            "type": "object",
+            "discriminator": {
+              "propertyName": "method",
+              "mapping": {
+                "1": "#/components/schemas/OutputMethod1",
+                "2": "#/components/schemas/OutputMethod2"
+              }
+            }
+          },
+          "leachingAndRunoffSoilLossesN2O": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OutputMethod1"
+              },
+              {
+                "$ref": "#/components/schemas/OutputMethod2"
+              }
+            ],
+            "description": "Leaching and Runoff Soil Losses N2O (16.4.1.1)",
+            "type": "object",
+            "discriminator": {
+              "propertyName": "method",
+              "mapping": {
+                "1": "#/components/schemas/OutputMethod1",
+                "2": "#/components/schemas/OutputMethod2"
+              }
+            }
+          },
+          "savannaFireWoodyCarbonStocksCO2e": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OutputMethod1"
+              },
+              {
+                "$ref": "#/components/schemas/OutputMethod2"
+              }
+            ],
+            "description": "Savanna Fire Woody Carbon Stocks CO2e (16.5.1.2)",
+            "type": "object",
+            "discriminator": {
+              "propertyName": "method",
+              "mapping": {
+                "1": "#/components/schemas/OutputMethod1",
+                "2": "#/components/schemas/OutputMethod2"
+              }
+            }
+          },
+          "savannaFireBiomassBurningCO2e": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OutputMethod1"
+              },
+              {
+                "$ref": "#/components/schemas/OutputMethod2"
+              }
+            ],
+            "description": "Savanna Fire Biomass Burning CO2e (16.5.1.4)",
+            "type": "object",
+            "discriminator": {
+              "propertyName": "method",
+              "mapping": {
+                "1": "#/components/schemas/OutputMethod1",
+                "2": "#/components/schemas/OutputMethod2"
+              }
+            }
+          },
+          "perennialWoodyCropsRemovalsCO2": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OutputMethod1"
+              },
+              {
+                "$ref": "#/components/schemas/OutputMethod2"
+              }
+            ],
+            "description": "Perennial Woody Crops Removals CO2 (16.6.1.1)",
+            "type": "object",
+            "discriminator": {
+              "propertyName": "method",
+              "mapping": {
+                "1": "#/components/schemas/OutputMethod1",
+                "2": "#/components/schemas/OutputMethod2"
+              }
+            }
+          },
+          "perennialWoodyCropsEmissionsCO2": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OutputMethod1"
+              },
+              {
+                "$ref": "#/components/schemas/OutputMethod2"
+              }
+            ],
+            "description": "Perennial Woody Crops Emissions CO2 (16.6.1.3)",
+            "type": "object",
+            "discriminator": {
+              "propertyName": "method",
+              "mapping": {
+                "1": "#/components/schemas/OutputMethod1",
+                "2": "#/components/schemas/OutputMethod2"
+              }
+            }
+          },
+          "total": {
+            "type": "object",
+            "properties": {
+              "tonnesCO2e": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "tonnesCO2e"
+            ],
+            "additionalProperties": false,
+            "description": "Total LULUCF emissions, in tonnes-CO2e. Excludes harvested wood products"
+          }
+        },
+        "required": [
+          "woodyCarbonStocksCO2",
+          "biomassBurningCH4",
+          "biomassBurningN2O",
+          "soilOrganicStockLossesCO2",
+          "harvestedWoodProductsCO2",
+          "nitrogenMineralisationSoilLossesN2O",
+          "leachingAndRunoffSoilLossesN2O",
+          "savannaFireWoodyCarbonStocksCO2e",
+          "savannaFireBiomassBurningCO2e",
+          "perennialWoodyCropsRemovalsCO2",
+          "perennialWoodyCropsEmissionsCO2",
+          "total"
+        ],
+        "additionalProperties": false,
+        "description": "Land use, land use change and forestry (LULUCF) emissions for the enterprise. Reported separately from scopes 1, 2 and 3, and included in the net total"
       }
     }
   }
