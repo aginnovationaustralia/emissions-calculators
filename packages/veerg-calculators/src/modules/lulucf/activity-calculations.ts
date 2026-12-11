@@ -4,8 +4,10 @@ import { selectConstant } from '@/tools/constants';
 import { br, Container, num } from '@/tools/containers';
 import { captureMethod1Or2Value } from '@/tools/multi';
 import { zeroCH4, zeroMassCarbon, zeroN, zeroN2O } from '@/tools/sentinels';
+import { sum } from '@/tools/sum';
 import { Mass, massPerMass, Substance, voidUnit } from '@/tools/units';
 import { ConstantsForLULUCF } from './constants';
+import { isInPeriod, ReportingPeriod, reportingPeriodFrom } from './dates';
 import { LULUCFParentInputTransformed } from './input';
 import {
   isCarbonMassOfWoodProductsFromFullCAM,
@@ -67,6 +69,94 @@ const calculateMineralisedNitrogenFromClearingToOpen = (
   return organicCarbonChange.divide(R).named('Ni,j=2-3,y');
 };
 
+/** Settings from the land use input that apply to every activity */
+export type LandUseSettings = {
+  /** Only burns dated in the period are included. The input requires it whenever there are burns. */
+  period?: ReportingPeriod;
+  excludeWildfires: boolean;
+};
+
+export const landUseSettingsFrom = (
+  input: LULUCFParentInputTransformed,
+): LandUseSettings => {
+  const start = input.landUse?.reportingPeriodStartDate;
+
+  return {
+    period: start ? reportingPeriodFrom(start) : undefined,
+    excludeWildfires: input.landUse?.excludeWildfires?.unit === true,
+  };
+};
+
+/**
+ * 16.2.1.4 Biomass burning for an activity: Eg,i,j,y * ag,i,j,y summed over its burns in the
+ * reporting period. Wildfires are left out when the settings exclude them.
+ *
+ * The values for intensities leave out every burn of an activity whose reductions are transferred
+ * as carbon credits, and debris burns on cleared land, which are allocated through the clearing
+ * simulation (A2.6.1). They are multiplied by the activity's fraction to allocate to intensities.
+ */
+const calculateActivityBurning = (
+  activity: LandUseChangeActivityInputTransformed,
+  settings: LandUseSettings,
+) => {
+  const { period, excludeWildfires } = settings;
+
+  const counted = (activity.burns ?? []).filter(
+    (burn) =>
+      period !== undefined &&
+      isInPeriod(burn.date, period) &&
+      !(excludeWildfires && burn.fireType.unit === 'wildfire'),
+  );
+
+  const withMasses = counted.map((burn) => ({
+    burn,
+    CH4: burn.massCH4TonnesPerHectare
+      .multiply(burn.areaBurntHectares)
+      .reference('16.2.1.4 (1)'),
+    N2O: burn.massN2OTonnesPerHectare
+      .multiply(burn.areaBurntHectares)
+      .reference('16.2.1.4 (1)'),
+  }));
+
+  // Transferred activities are left out of intensities, as are debris burns on cleared land
+  const isTransferred = activity.carbonCreditStatus?.unit === 'Transferred';
+  const fraction = activity.fractionToAllocateToIntensities;
+  const forIntensities = isTransferred
+    ? []
+    : withMasses
+        .filter(
+          ({ burn }) =>
+            !(
+              isLandClearingActivity(activity) &&
+              burn.fireType.unit === 'debrisBurn'
+            ),
+        )
+        .map(({ CH4, N2O }) =>
+          fraction
+            ? { CH4: CH4.multiply(fraction), N2O: N2O.multiply(fraction) }
+            : { CH4, N2O },
+        );
+
+  return {
+    biomassBurningCH4: sum(
+      withMasses.map((m) => m.CH4),
+      zeroCH4,
+    ),
+    biomassBurningN2O: sum(
+      withMasses.map((m) => m.N2O),
+      zeroN2O,
+    ),
+    allocatedBiomassBurningCH4: sum(
+      forIntensities.map((m) => m.CH4),
+      zeroCH4,
+    ),
+    allocatedBiomassBurningN2O: sum(
+      forIntensities.map((m) => m.N2O),
+      zeroN2O,
+    ),
+  };
+};
+
 /**
  * The per activity values for chapters 16.2 to 16.4, before they are summed across activities.
  * Values that don't apply to an activity's type are zero.
@@ -75,14 +165,10 @@ const calculateLandUseActivity = (
   activity: LandUseChangeActivityInputTransformed,
   index: number,
   context: ExecutionContext<ConstantsForLULUCF>,
+  settings: LandUseSettings,
 ) => {
   const { constants } = context;
-  const {
-    activityAreaHectares,
-    areaBurntHectares,
-    massCH4FromBiomassBurningTonnesPerHectare,
-    massN2OFromBiomassBurningTonnesPerHectare,
-  } = activity;
+  const { activityAreaHectares } = activity;
 
   // 16.2.1.2 Changes in woody carbon stocks
   // ∆Ci,j,y = (∆Ct,i,j,y + ∆Cd,i,j,y) * ai,j,y
@@ -100,22 +186,14 @@ const calculateLandUseActivity = (
     .reference('16.2.1.2 (2)')
     .attach({ intermediate: true, name: `∆Ci,j,y (i=${index + 1})` });
 
-  const excludeBurningDueToWildfire =
-    activity.excludeBurningDueToWildfire?.unit === true;
-
   // 16.2.1.4 Biomass burning
-  // Eg,i,j,y * ag,i,j,y
-  const biomassBurningCH4 = excludeBurningDueToWildfire
-    ? zeroCH4
-    : massCH4FromBiomassBurningTonnesPerHectare
-        .multiply(areaBurntHectares)
-        .reference('16.2.1.4 (1)');
-
-  const biomassBurningN2O = excludeBurningDueToWildfire
-    ? zeroN2O
-    : massN2OFromBiomassBurningTonnesPerHectare
-        .multiply(areaBurntHectares)
-        .reference('16.2.1.4 (1)');
+  // SUM Eg,i,j,y * ag,i,j,y over the activity's burns
+  const {
+    biomassBurningCH4,
+    biomassBurningN2O,
+    allocatedBiomassBurningCH4,
+    allocatedBiomassBurningN2O,
+  } = calculateActivityBurning(activity, settings);
 
   // 16.2.1.7 Harvested wood products, forestry activities only
   // Cp,i,j=6-7,y * ai,j=6-7,y
@@ -147,6 +225,8 @@ const calculateLandUseActivity = (
       woodyCarbonStocksChange,
       biomassBurningCH4,
       biomassBurningN2O,
+      allocatedBiomassBurningCH4,
+      allocatedBiomassBurningN2O,
       soilOrganicStockLossCarbon: zeroMassCarbon,
       harvestedWoodProductsCarbon,
       nitrogenMineralisationN2O: zeroN2O,
@@ -196,6 +276,8 @@ const calculateLandUseActivity = (
     woodyCarbonStocksChange,
     biomassBurningCH4,
     biomassBurningN2O,
+    allocatedBiomassBurningCH4,
+    allocatedBiomassBurningN2O,
     soilOrganicStockLossCarbon,
     harvestedWoodProductsCarbon,
     nitrogenMineralisationN2O,
@@ -212,10 +294,13 @@ export type LandUseActivityResult = ReturnType<typeof calculateLandUseActivity>;
 export const calculateLandUseActivities = (
   input: LULUCFParentInputTransformed,
   context: ExecutionContext<ConstantsForLULUCF>,
-): LandUseActivityResult[] =>
-  (input.landUse?.activities ?? []).map((activity, index) =>
-    calculateLandUseActivity(activity, index, context),
+): LandUseActivityResult[] => {
+  const settings = landUseSettingsFrom(input);
+
+  return (input.landUse?.activities ?? []).map((activity, index) =>
+    calculateLandUseActivity(activity, index, context, settings),
   );
+};
 
 /** The per activity values that a chapter function can extract and sum */
 type ActivityValueKey = Exclude<keyof LandUseActivityResult, 'activity'>;

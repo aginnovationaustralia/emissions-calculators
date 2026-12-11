@@ -47,21 +47,31 @@ const getCalculatorInput = (
     carbonMassInTreesPreviousYearTonnesPerHectare: nv(0),
     carbonMassInDebrisCurrentYearTonnesPerHectare: nv(0),
     carbonMassInDebrisPreviousYearTonnesPerHectare: nv(0),
-    carbonMassInTreesYearBeforeClearingTonnesPerHectare: nv(0),
-    carbonMassInTrees20YearsAfterClearingTonnesPerHectare: nv(0),
-    carbonMassInDebrisYearBeforeClearingTonnesPerHectare: nv(0),
-    carbonMassInDebris20YearsAfterClearingTonnesPerHectare: nv(0),
-    yearsSinceClearing: '0',
-    burningOccurredWithinThreeYearsOfClearing: false,
-    massCH4FromBiomassBurningTonnesPerHectare: nv(massCH4PerHectare),
-    massN2OFromBiomassBurningTonnesPerHectare: nv(massN2OPerHectare),
-    areaBurntHectares: nv(areaBurnt),
+    clearingDate: '2025-01-01',
+    productIntensity: {
+      simulation: {
+        carbonMassInTreesBeforeClearingTonnesPerHectare: nv(0),
+        carbonMassInTrees20YearsAfterClearingTonnesPerHectare: nv(0),
+        carbonMassInDebrisBeforeClearingTonnesPerHectare: nv(0),
+        carbonMassInDebris20YearsAfterClearingTonnesPerHectare: nv(0),
+      },
+    },
+    burns: [
+      {
+        date: '2025-06-01',
+        fireType: 'plannedBurn',
+        areaBurntHectares: nv(areaBurnt),
+        massCH4TonnesPerHectare: nv(massCH4PerHectare),
+        massN2OTonnesPerHectare: nv(massN2OPerHectare),
+      },
+    ],
     region: 'Arnhem Coast',
     activityAreaHectares: nv(100),
   };
 
   const lulucfInput: LULUCFParentInput = {
     landUse: {
+      reportingPeriodStartDate: '2025-01-01',
       activities: [activity],
     },
   };

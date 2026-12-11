@@ -1570,3 +1570,11 @@ export type YearSinceClearing = (typeof YearsSinceClearing)[number];
 
 export const CarbonCreditStatuses = ['Transferred', 'Local', 'None'] as const;
 export type CarbonCreditStatus = (typeof CarbonCreditStatuses)[number];
+
+/** The kind of fire behind a biomass burning event in a land use activity area (chapter 16.2.1.4) */
+export const FireTypes = ['wildfire', 'plannedBurn', 'debrisBurn'] as const;
+export type FireType = (typeof FireTypes)[number];
+
+/** Whether a burn of the debris left by land clearing has happened yet, or is only planned (chapter 16 A2.6.1) */
+export const DebrisBurnStatuses = ['occurred', 'planned'] as const;
+export type DebrisBurnStatus = (typeof DebrisBurnStatuses)[number];

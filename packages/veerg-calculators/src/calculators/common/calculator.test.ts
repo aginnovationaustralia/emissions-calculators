@@ -134,6 +134,11 @@ const lulucf: LULUCFResult = {
       0,
       'biomassBurningLandClearingN2O',
     ),
+    landClearingAdjustmentCO2e: kg(
+      'CO2e',
+      0,
+      'landClearingAdjustmentCO2e',
+    ),
   },
   harvestedWoodProductsCO2: kg('CO2', -2000, 'harvestedWoodProductsCO2'),
 };

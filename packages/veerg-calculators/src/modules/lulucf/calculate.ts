@@ -13,6 +13,8 @@ import { exposeKeysOnOutput } from '@/tools/totals';
 import { Mass } from '@/tools/units';
 import {
   calculate_16_2_1_2_ChangesInWoodyCarbonStocks,
+  calculate_16_2_1_4_AllocatedBiomassBurningCH4,
+  calculate_16_2_1_4_AllocatedBiomassBurningN2O,
   calculate_16_2_1_4_BiomassBurningCH4,
   calculate_16_2_1_4_BiomassBurningN2O,
   calculate_16_2_1_5_SoilOrganicStockLosses,
@@ -35,8 +37,10 @@ import {
 } from './activity-calculations';
 import { ConstantsForLULUCF } from './constants';
 import { LULUCFParentInputTransformed } from './input';
-import { calculateLulucfEmissionsForIntensities } from './intensities';
-import { LandUseChangeActivityInputTransformed } from './land-use-change-activity-input';
+import {
+  calculateLulucfEmissionsForIntensities,
+  isActivityIncludedInIntensities,
+} from './intensities';
 import {
   LULUCFEmissionsOutput,
   LULUCFIntensitiesOutput,
@@ -92,14 +96,6 @@ function calculateLulucfEmissions(
   };
 }
 
-/**
- * Intensities leave out every activity whose reductions or removals have been transferred to
- * another party as a carbon credit. Emissions include all activities, regardless of status.
- */
-const isIncludedInIntensities = (
-  activity: LandUseChangeActivityInputTransformed,
-) => activity.carbonCreditStatus?.unit !== 'Transferred';
-
 function calculateLulucfIntensities(
   input: LULUCFParentInputTransformed,
   allActivities: LandUseActivityResult[],
@@ -107,7 +103,7 @@ function calculateLulucfIntensities(
 ): IntermediateScope1<LULUCFIntensitiesOutput> {
   // Every intensities calculation below works from this filtered input, and filtered activities
   const activities = allActivities.filter(({ activity }) =>
-    isIncludedInIntensities(activity),
+    isActivityIncludedInIntensities(activity),
   );
 
   // Each activity's values are allocated to intensities by its fractionToAllocateToIntensities
@@ -126,22 +122,19 @@ function calculateLulucfIntensities(
       context,
       allocatedWithoutClearing,
     );
-  const biomassBurningNonLandClearingCH4 = calculate_16_2_1_4_BiomassBurningCH4(
-    activities,
-    context,
-    allocatedWithoutClearing,
-  );
-  const biomassBurningNonLandClearingN2O = calculate_16_2_1_4_BiomassBurningN2O(
-    activities,
-    context,
-    allocatedWithoutClearing,
-  );
+  // Debris burns on cleared land are left out here, as they are allocated through the clearing
+  // simulation below. Other burns on cleared land, such as a later wildfire, are included.
+  const biomassBurningNonLandClearingCH4 =
+    calculate_16_2_1_4_AllocatedBiomassBurningCH4(activities);
+  const biomassBurningNonLandClearingN2O =
+    calculate_16_2_1_4_AllocatedBiomassBurningN2O(activities);
 
   // Land clearing activities, discounted over the years since clearing (chapter 16 A 2.6)
   const {
     woodyCarbonStocksLandClearingCO2,
     biomassBurningLandClearingCH4,
     biomassBurningLandClearingN2O,
+    landClearingAdjustmentCO2e,
   } = calculateLulucfEmissionsForIntensities(input, context);
 
   // The remaining keys are calculated the same way as the emissions keys
@@ -185,6 +178,7 @@ function calculateLulucfIntensities(
     biomassBurningLandClearingCH4,
     biomassBurningNonLandClearingN2O,
     biomassBurningLandClearingN2O,
+    landClearingAdjustmentCO2e,
     soilOrganicStockLossesCO2,
     nitrogenMineralisationSoilLossesN2O,
     leachingAndRunoffSoilLossesN2O,

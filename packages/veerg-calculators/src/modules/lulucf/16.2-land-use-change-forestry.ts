@@ -63,6 +63,26 @@ export const calculate_16_2_1_4_BiomassBurningN2O = (
   ).named('ELUC,g=n2o,j,y');
 };
 
+/**
+ * 16.2.1.4 biomass burning allocated to intensities. Each activity's value has already left out
+ * debris burns on cleared land and applied the activity's fraction, so it is summed as is.
+ */
+export const calculate_16_2_1_4_AllocatedBiomassBurningCH4 = (
+  results: LandUseActivityResult[],
+) =>
+  sum(
+    results.map((r) => r.allocatedBiomassBurningCH4),
+    zeroCH4,
+  ).named('ELUC,g=ch4,j,y allocated');
+
+export const calculate_16_2_1_4_AllocatedBiomassBurningN2O = (
+  results: LandUseActivityResult[],
+) =>
+  sum(
+    results.map((r) => r.allocatedBiomassBurningN2O),
+    zeroN2O,
+  ).named('ELUC,g=n2o,j,y allocated');
+
 export const calculate_16_2_1_5_SoilOrganicStockLosses = (
   results: LandUseActivityResult[],
   context: ExecutionContext<ConstantsForLULUCF>,

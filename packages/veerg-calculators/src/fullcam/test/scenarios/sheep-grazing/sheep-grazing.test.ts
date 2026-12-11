@@ -95,7 +95,6 @@ const areaRemnantVegetationCleared: FullCAMAreaInput = {
     percentMassRecoveredAsProducts: 0,
     useAfterClearing: 'pasture',
     pastureProductionSystem: 'Non-irrigated pasture',
-    yearsSinceClearing: 7,
   },
 };
 
@@ -121,7 +120,6 @@ const areaRemnantVegetationToProducts: FullCAMAreaInput = {
     percentMassRecoveredAsProducts: 90,
     useAfterClearing: 'pasture',
     pastureProductionSystem: 'Irrigated pasture',
-    yearsSinceClearing: 12,
   },
 };
 

@@ -33,6 +33,7 @@ const getCalculatorInput = (
 
   const lulucfInput: LULUCFParentInput = {
     landUse: {
+      reportingPeriodStartDate: '2025-01-01',
       activities: [activity],
     },
   };

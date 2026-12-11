@@ -49,9 +49,6 @@ const getCalculatorInput = (
       Number(cell(columnMassDebrisYMinus1)),
     ),
     activityAreaHectares: nv(Number(cell(columnActivityArea))),
-    areaBurntHectares: nv(0),
-    massCH4FromBiomassBurningTonnesPerHectare: nv(0),
-    massN2OFromBiomassBurningTonnesPerHectare: nv(0),
   };
 
   const lulucfInput: LULUCFParentInput = {

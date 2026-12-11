@@ -93,7 +93,6 @@ const area3: FullCAMAreaInput = {
     clearingDate: '2016-01-01',
     percentThinned: 100,
     percentMassRecoveredAsProducts: 0,
-    yearsSinceClearing: 0,
     useAfterClearing: 'crops',
     cropProductionSystem: 'Irrigated crop',
   },

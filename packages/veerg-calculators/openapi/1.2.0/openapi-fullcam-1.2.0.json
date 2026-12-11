@@ -365,11 +365,6 @@
                                       "minimum": 0,
                                       "maximum": 100
                                     },
-                                    "yearsSinceClearing": {
-                                      "type": "number",
-                                      "minimum": 0,
-                                      "maximum": 19
-                                    },
                                     "useAfterClearing": {
                                       "type": "string",
                                       "const": "crops"
@@ -387,7 +382,6 @@
                                     "clearingDate",
                                     "percentThinned",
                                     "percentMassRecoveredAsProducts",
-                                    "yearsSinceClearing",
                                     "useAfterClearing",
                                     "cropProductionSystem"
                                   ],
@@ -412,11 +406,6 @@
                                       "minimum": 0,
                                       "maximum": 100
                                     },
-                                    "yearsSinceClearing": {
-                                      "type": "number",
-                                      "minimum": 0,
-                                      "maximum": 19
-                                    },
                                     "useAfterClearing": {
                                       "type": "string",
                                       "const": "pasture"
@@ -433,7 +422,6 @@
                                     "clearingDate",
                                     "percentThinned",
                                     "percentMassRecoveredAsProducts",
-                                    "yearsSinceClearing",
                                     "useAfterClearing",
                                     "pastureProductionSystem"
                                   ],
@@ -458,11 +446,6 @@
                                       "minimum": 0,
                                       "maximum": 100
                                     },
-                                    "yearsSinceClearing": {
-                                      "type": "number",
-                                      "minimum": 0,
-                                      "maximum": 19
-                                    },
                                     "useAfterClearing": {
                                       "type": "string",
                                       "const": "settlement"
@@ -472,7 +455,6 @@
                                     "clearingDate",
                                     "percentThinned",
                                     "percentMassRecoveredAsProducts",
-                                    "yearsSinceClearing",
                                     "useAfterClearing"
                                   ],
                                   "additionalProperties": false,
@@ -745,6 +727,12 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "reportingPeriodStartDate": {
+                      "type": "string",
+                      "format": "date",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+                      "description": "Start date of the reporting year the FullCAM results were extracted for (YYYY-MM-DD)"
+                    },
                     "activities": {
                       "type": "array",
                       "items": {
@@ -861,68 +849,12 @@
                                 "additionalProperties": false,
                                 "x-units": "tonnes carbon per hectare"
                               },
-                              "massCH4FromBiomassBurningTonnesPerHectare": {
-                                "description": "Mass CH4 from biomass burning. Derived from FullCAM output. (tonnes CH4 per hectare)",
-                                "x-modules": [
-                                  "16.2"
-                                ],
-                                "type": "object",
-                                "properties": {
-                                  "value": {
-                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                  },
-                                  "quality": {
-                                    "default": {},
-                                    "$ref": "#/components/schemas/QualityTable"
-                                  }
-                                },
-                                "required": [
-                                  "value"
-                                ],
-                                "additionalProperties": false,
-                                "x-units": "tonnes CH4 per hectare"
-                              },
-                              "massN2OFromBiomassBurningTonnesPerHectare": {
-                                "description": "Mass N2O from biomass burning. Derived from FullCAM output. (tonnes N2O per hectare)",
-                                "x-modules": [
-                                  "16.2"
-                                ],
-                                "type": "object",
-                                "properties": {
-                                  "value": {
-                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                  },
-                                  "quality": {
-                                    "default": {},
-                                    "$ref": "#/components/schemas/QualityTable"
-                                  }
-                                },
-                                "required": [
-                                  "value"
-                                ],
-                                "additionalProperties": false,
-                                "x-units": "tonnes N2O per hectare"
-                              },
-                              "areaBurntHectares": {
-                                "description": "Area burnt. Derived from FullCAM output. (hectares)",
-                                "x-modules": [
-                                  "16.2"
-                                ],
-                                "type": "object",
-                                "properties": {
-                                  "value": {
-                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                  },
-                                  "quality": {
-                                    "default": {},
-                                    "$ref": "#/components/schemas/QualityTable"
-                                  }
-                                },
-                                "required": [
-                                  "value"
-                                ],
-                                "additionalProperties": false,
-                                "x-units": "hectares"
+                              "burns": {
+                                "description": "Biomass burning events in this activity area (chapter 16.2.1.4). Only burns dated in the reporting period are included.",
+                                "type": "array",
+                                "items": {
+                                  "$ref": "#/components/schemas/LandUseBurnInput"
+                                }
                               },
                               "carbonCreditStatus": {
                                 "description": "The carbon credit status of the reductions or removals from this LULUCF activity area. All emissions are included in the net total. Reductions that are transferred as a carbon credit to another party are not included in product emission intensities",
@@ -931,13 +863,26 @@
                                 ],
                                 "$ref": "#/components/schemas/CarbonCreditStatus"
                               },
-                              "excludeBurningDueToWildfire": {
-                                "description": "Emissions from natural disturbance events like wildfires may be excluded from emissions calculations",
+                              "fractionToAllocateToIntensities": {
+                                "description": "What fraction of the total LULUCF emissions from this activity area should be allocated to the products of this enterprise? (number)",
                                 "x-modules": [
-                                  "Intensities",
-                                  "16.2"
+                                  "Intensities"
                                 ],
-                                "type": "boolean"
+                                "type": "object",
+                                "properties": {
+                                  "value": {
+                                    "$ref": "#/components/schemas/ProportionNumberInput"
+                                  },
+                                  "quality": {
+                                    "default": {},
+                                    "$ref": "#/components/schemas/QualityTable"
+                                  }
+                                },
+                                "required": [
+                                  "value"
+                                ],
+                                "additionalProperties": false,
+                                "x-units": "number"
                               },
                               "isInLeachingZone": {
                                 "type": "boolean",
@@ -955,103 +900,14 @@
                                 ],
                                 "$ref": "#/components/schemas/IBRA7Region"
                               },
-                              "carbonMassInTreesYearBeforeClearingTonnesPerHectare": {
-                                "description": "Carbon mass in trees at the end of the year before clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
-                                "x-modules": [
-                                  "Intensities"
-                                ],
-                                "type": "object",
-                                "properties": {
-                                  "value": {
-                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                  },
-                                  "quality": {
-                                    "default": {},
-                                    "$ref": "#/components/schemas/QualityTable"
-                                  }
-                                },
-                                "required": [
-                                  "value"
-                                ],
-                                "additionalProperties": false,
-                                "x-units": "tonnes carbon per hectare"
+                              "clearingDate": {
+                                "type": "string",
+                                "format": "date",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+                                "description": "Date of the clearing (YYYY-MM-DD). With the reporting period, it gives the years since clearing, which set the share of the clearing emissions allocated to products this year."
                               },
-                              "carbonMassInTrees20YearsAfterClearingTonnesPerHectare": {
-                                "description": "Carbon mass in trees at the end of the 20th year after clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
-                                "x-modules": [
-                                  "Intensities"
-                                ],
-                                "type": "object",
-                                "properties": {
-                                  "value": {
-                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                  },
-                                  "quality": {
-                                    "default": {},
-                                    "$ref": "#/components/schemas/QualityTable"
-                                  }
-                                },
-                                "required": [
-                                  "value"
-                                ],
-                                "additionalProperties": false,
-                                "x-units": "tonnes carbon per hectare"
-                              },
-                              "carbonMassInDebrisYearBeforeClearingTonnesPerHectare": {
-                                "description": "Carbon mass in debris at the end of the year before clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
-                                "x-modules": [
-                                  "Intensities"
-                                ],
-                                "type": "object",
-                                "properties": {
-                                  "value": {
-                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                  },
-                                  "quality": {
-                                    "default": {},
-                                    "$ref": "#/components/schemas/QualityTable"
-                                  }
-                                },
-                                "required": [
-                                  "value"
-                                ],
-                                "additionalProperties": false,
-                                "x-units": "tonnes carbon per hectare"
-                              },
-                              "carbonMassInDebris20YearsAfterClearingTonnesPerHectare": {
-                                "description": "Carbon mass in debris at the end of the 20th year after clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
-                                "x-modules": [
-                                  "Intensities"
-                                ],
-                                "type": "object",
-                                "properties": {
-                                  "value": {
-                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                  },
-                                  "quality": {
-                                    "default": {},
-                                    "$ref": "#/components/schemas/QualityTable"
-                                  }
-                                },
-                                "required": [
-                                  "value"
-                                ],
-                                "additionalProperties": false,
-                                "x-units": "tonnes carbon per hectare"
-                              },
-                              "yearsSinceClearing": {
-                                "description": "Number of years since the land clearing activity occurred. Used to determine the discount factor for carbon stock changes.",
-                                "x-modules": [
-                                  "Intensities"
-                                ],
-                                "$ref": "#/components/schemas/YearSinceClearing"
-                              },
-                              "burningOccurredWithinThreeYearsOfClearing": {
-                                "type": "boolean",
-                                "description": "Did planned burning occur within 3 years of the land clearing activity? This is used to determine the discount factor for emissions from burning.",
-                                "x-modules": [
-                                  "Intensities"
-                                ]
+                              "productIntensity": {
+                                "$ref": "#/components/schemas/ClearingProductIntensityInput"
                               },
                               "type": {
                                 "type": "string",
@@ -1071,17 +927,10 @@
                               "carbonMassInTreesPreviousYearTonnesPerHectare",
                               "carbonMassInDebrisCurrentYearTonnesPerHectare",
                               "carbonMassInDebrisPreviousYearTonnesPerHectare",
-                              "massCH4FromBiomassBurningTonnesPerHectare",
-                              "massN2OFromBiomassBurningTonnesPerHectare",
-                              "areaBurntHectares",
                               "isInLeachingZone",
                               "region",
-                              "carbonMassInTreesYearBeforeClearingTonnesPerHectare",
-                              "carbonMassInTrees20YearsAfterClearingTonnesPerHectare",
-                              "carbonMassInDebrisYearBeforeClearingTonnesPerHectare",
-                              "carbonMassInDebris20YearsAfterClearingTonnesPerHectare",
-                              "yearsSinceClearing",
-                              "burningOccurredWithinThreeYearsOfClearing",
+                              "clearingDate",
+                              "productIntensity",
                               "type",
                               "cropProductionSystem"
                             ],
@@ -1199,68 +1048,12 @@
                                 "additionalProperties": false,
                                 "x-units": "tonnes carbon per hectare"
                               },
-                              "massCH4FromBiomassBurningTonnesPerHectare": {
-                                "description": "Mass CH4 from biomass burning. Derived from FullCAM output. (tonnes CH4 per hectare)",
-                                "x-modules": [
-                                  "16.2"
-                                ],
-                                "type": "object",
-                                "properties": {
-                                  "value": {
-                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                  },
-                                  "quality": {
-                                    "default": {},
-                                    "$ref": "#/components/schemas/QualityTable"
-                                  }
-                                },
-                                "required": [
-                                  "value"
-                                ],
-                                "additionalProperties": false,
-                                "x-units": "tonnes CH4 per hectare"
-                              },
-                              "massN2OFromBiomassBurningTonnesPerHectare": {
-                                "description": "Mass N2O from biomass burning. Derived from FullCAM output. (tonnes N2O per hectare)",
-                                "x-modules": [
-                                  "16.2"
-                                ],
-                                "type": "object",
-                                "properties": {
-                                  "value": {
-                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                  },
-                                  "quality": {
-                                    "default": {},
-                                    "$ref": "#/components/schemas/QualityTable"
-                                  }
-                                },
-                                "required": [
-                                  "value"
-                                ],
-                                "additionalProperties": false,
-                                "x-units": "tonnes N2O per hectare"
-                              },
-                              "areaBurntHectares": {
-                                "description": "Area burnt. Derived from FullCAM output. (hectares)",
-                                "x-modules": [
-                                  "16.2"
-                                ],
-                                "type": "object",
-                                "properties": {
-                                  "value": {
-                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                  },
-                                  "quality": {
-                                    "default": {},
-                                    "$ref": "#/components/schemas/QualityTable"
-                                  }
-                                },
-                                "required": [
-                                  "value"
-                                ],
-                                "additionalProperties": false,
-                                "x-units": "hectares"
+                              "burns": {
+                                "description": "Biomass burning events in this activity area (chapter 16.2.1.4). Only burns dated in the reporting period are included.",
+                                "type": "array",
+                                "items": {
+                                  "$ref": "#/components/schemas/LandUseBurnInput"
+                                }
                               },
                               "carbonCreditStatus": {
                                 "description": "The carbon credit status of the reductions or removals from this LULUCF activity area. All emissions are included in the net total. Reductions that are transferred as a carbon credit to another party are not included in product emission intensities",
@@ -1269,13 +1062,26 @@
                                 ],
                                 "$ref": "#/components/schemas/CarbonCreditStatus"
                               },
-                              "excludeBurningDueToWildfire": {
-                                "description": "Emissions from natural disturbance events like wildfires may be excluded from emissions calculations",
+                              "fractionToAllocateToIntensities": {
+                                "description": "What fraction of the total LULUCF emissions from this activity area should be allocated to the products of this enterprise? (number)",
                                 "x-modules": [
-                                  "Intensities",
-                                  "16.2"
+                                  "Intensities"
                                 ],
-                                "type": "boolean"
+                                "type": "object",
+                                "properties": {
+                                  "value": {
+                                    "$ref": "#/components/schemas/ProportionNumberInput"
+                                  },
+                                  "quality": {
+                                    "default": {},
+                                    "$ref": "#/components/schemas/QualityTable"
+                                  }
+                                },
+                                "required": [
+                                  "value"
+                                ],
+                                "additionalProperties": false,
+                                "x-units": "number"
                               },
                               "isInLeachingZone": {
                                 "type": "boolean",
@@ -1293,103 +1099,14 @@
                                 ],
                                 "$ref": "#/components/schemas/IBRA7Region"
                               },
-                              "carbonMassInTreesYearBeforeClearingTonnesPerHectare": {
-                                "description": "Carbon mass in trees at the end of the year before clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
-                                "x-modules": [
-                                  "Intensities"
-                                ],
-                                "type": "object",
-                                "properties": {
-                                  "value": {
-                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                  },
-                                  "quality": {
-                                    "default": {},
-                                    "$ref": "#/components/schemas/QualityTable"
-                                  }
-                                },
-                                "required": [
-                                  "value"
-                                ],
-                                "additionalProperties": false,
-                                "x-units": "tonnes carbon per hectare"
+                              "clearingDate": {
+                                "type": "string",
+                                "format": "date",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+                                "description": "Date of the clearing (YYYY-MM-DD). With the reporting period, it gives the years since clearing, which set the share of the clearing emissions allocated to products this year."
                               },
-                              "carbonMassInTrees20YearsAfterClearingTonnesPerHectare": {
-                                "description": "Carbon mass in trees at the end of the 20th year after clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
-                                "x-modules": [
-                                  "Intensities"
-                                ],
-                                "type": "object",
-                                "properties": {
-                                  "value": {
-                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                  },
-                                  "quality": {
-                                    "default": {},
-                                    "$ref": "#/components/schemas/QualityTable"
-                                  }
-                                },
-                                "required": [
-                                  "value"
-                                ],
-                                "additionalProperties": false,
-                                "x-units": "tonnes carbon per hectare"
-                              },
-                              "carbonMassInDebrisYearBeforeClearingTonnesPerHectare": {
-                                "description": "Carbon mass in debris at the end of the year before clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
-                                "x-modules": [
-                                  "Intensities"
-                                ],
-                                "type": "object",
-                                "properties": {
-                                  "value": {
-                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                  },
-                                  "quality": {
-                                    "default": {},
-                                    "$ref": "#/components/schemas/QualityTable"
-                                  }
-                                },
-                                "required": [
-                                  "value"
-                                ],
-                                "additionalProperties": false,
-                                "x-units": "tonnes carbon per hectare"
-                              },
-                              "carbonMassInDebris20YearsAfterClearingTonnesPerHectare": {
-                                "description": "Carbon mass in debris at the end of the 20th year after clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
-                                "x-modules": [
-                                  "Intensities"
-                                ],
-                                "type": "object",
-                                "properties": {
-                                  "value": {
-                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                  },
-                                  "quality": {
-                                    "default": {},
-                                    "$ref": "#/components/schemas/QualityTable"
-                                  }
-                                },
-                                "required": [
-                                  "value"
-                                ],
-                                "additionalProperties": false,
-                                "x-units": "tonnes carbon per hectare"
-                              },
-                              "yearsSinceClearing": {
-                                "description": "Number of years since the land clearing activity occurred. Used to determine the discount factor for carbon stock changes.",
-                                "x-modules": [
-                                  "Intensities"
-                                ],
-                                "$ref": "#/components/schemas/YearSinceClearing"
-                              },
-                              "burningOccurredWithinThreeYearsOfClearing": {
-                                "type": "boolean",
-                                "description": "Did planned burning occur within 3 years of the land clearing activity? This is used to determine the discount factor for emissions from burning.",
-                                "x-modules": [
-                                  "Intensities"
-                                ]
+                              "productIntensity": {
+                                "$ref": "#/components/schemas/ClearingProductIntensityInput"
                               },
                               "type": {
                                 "type": "string",
@@ -1409,17 +1126,10 @@
                               "carbonMassInTreesPreviousYearTonnesPerHectare",
                               "carbonMassInDebrisCurrentYearTonnesPerHectare",
                               "carbonMassInDebrisPreviousYearTonnesPerHectare",
-                              "massCH4FromBiomassBurningTonnesPerHectare",
-                              "massN2OFromBiomassBurningTonnesPerHectare",
-                              "areaBurntHectares",
                               "isInLeachingZone",
                               "region",
-                              "carbonMassInTreesYearBeforeClearingTonnesPerHectare",
-                              "carbonMassInTrees20YearsAfterClearingTonnesPerHectare",
-                              "carbonMassInDebrisYearBeforeClearingTonnesPerHectare",
-                              "carbonMassInDebris20YearsAfterClearingTonnesPerHectare",
-                              "yearsSinceClearing",
-                              "burningOccurredWithinThreeYearsOfClearing",
+                              "clearingDate",
+                              "productIntensity",
                               "type",
                               "pastureProductionSystem"
                             ],
@@ -1537,68 +1247,12 @@
                                 "additionalProperties": false,
                                 "x-units": "tonnes carbon per hectare"
                               },
-                              "massCH4FromBiomassBurningTonnesPerHectare": {
-                                "description": "Mass CH4 from biomass burning. Derived from FullCAM output. (tonnes CH4 per hectare)",
-                                "x-modules": [
-                                  "16.2"
-                                ],
-                                "type": "object",
-                                "properties": {
-                                  "value": {
-                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                  },
-                                  "quality": {
-                                    "default": {},
-                                    "$ref": "#/components/schemas/QualityTable"
-                                  }
-                                },
-                                "required": [
-                                  "value"
-                                ],
-                                "additionalProperties": false,
-                                "x-units": "tonnes CH4 per hectare"
-                              },
-                              "massN2OFromBiomassBurningTonnesPerHectare": {
-                                "description": "Mass N2O from biomass burning. Derived from FullCAM output. (tonnes N2O per hectare)",
-                                "x-modules": [
-                                  "16.2"
-                                ],
-                                "type": "object",
-                                "properties": {
-                                  "value": {
-                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                  },
-                                  "quality": {
-                                    "default": {},
-                                    "$ref": "#/components/schemas/QualityTable"
-                                  }
-                                },
-                                "required": [
-                                  "value"
-                                ],
-                                "additionalProperties": false,
-                                "x-units": "tonnes N2O per hectare"
-                              },
-                              "areaBurntHectares": {
-                                "description": "Area burnt. Derived from FullCAM output. (hectares)",
-                                "x-modules": [
-                                  "16.2"
-                                ],
-                                "type": "object",
-                                "properties": {
-                                  "value": {
-                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                  },
-                                  "quality": {
-                                    "default": {},
-                                    "$ref": "#/components/schemas/QualityTable"
-                                  }
-                                },
-                                "required": [
-                                  "value"
-                                ],
-                                "additionalProperties": false,
-                                "x-units": "hectares"
+                              "burns": {
+                                "description": "Biomass burning events in this activity area (chapter 16.2.1.4). Only burns dated in the reporting period are included.",
+                                "type": "array",
+                                "items": {
+                                  "$ref": "#/components/schemas/LandUseBurnInput"
+                                }
                               },
                               "carbonCreditStatus": {
                                 "description": "The carbon credit status of the reductions or removals from this LULUCF activity area. All emissions are included in the net total. Reductions that are transferred as a carbon credit to another party are not included in product emission intensities",
@@ -1607,13 +1261,26 @@
                                 ],
                                 "$ref": "#/components/schemas/CarbonCreditStatus"
                               },
-                              "excludeBurningDueToWildfire": {
-                                "description": "Emissions from natural disturbance events like wildfires may be excluded from emissions calculations",
+                              "fractionToAllocateToIntensities": {
+                                "description": "What fraction of the total LULUCF emissions from this activity area should be allocated to the products of this enterprise? (number)",
                                 "x-modules": [
-                                  "Intensities",
-                                  "16.2"
+                                  "Intensities"
                                 ],
-                                "type": "boolean"
+                                "type": "object",
+                                "properties": {
+                                  "value": {
+                                    "$ref": "#/components/schemas/ProportionNumberInput"
+                                  },
+                                  "quality": {
+                                    "default": {},
+                                    "$ref": "#/components/schemas/QualityTable"
+                                  }
+                                },
+                                "required": [
+                                  "value"
+                                ],
+                                "additionalProperties": false,
+                                "x-units": "number"
                               },
                               "isInLeachingZone": {
                                 "type": "boolean",
@@ -1631,103 +1298,14 @@
                                 ],
                                 "$ref": "#/components/schemas/IBRA7Region"
                               },
-                              "carbonMassInTreesYearBeforeClearingTonnesPerHectare": {
-                                "description": "Carbon mass in trees at the end of the year before clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
-                                "x-modules": [
-                                  "Intensities"
-                                ],
-                                "type": "object",
-                                "properties": {
-                                  "value": {
-                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                  },
-                                  "quality": {
-                                    "default": {},
-                                    "$ref": "#/components/schemas/QualityTable"
-                                  }
-                                },
-                                "required": [
-                                  "value"
-                                ],
-                                "additionalProperties": false,
-                                "x-units": "tonnes carbon per hectare"
+                              "clearingDate": {
+                                "type": "string",
+                                "format": "date",
+                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+                                "description": "Date of the clearing (YYYY-MM-DD). With the reporting period, it gives the years since clearing, which set the share of the clearing emissions allocated to products this year."
                               },
-                              "carbonMassInTrees20YearsAfterClearingTonnesPerHectare": {
-                                "description": "Carbon mass in trees at the end of the 20th year after clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
-                                "x-modules": [
-                                  "Intensities"
-                                ],
-                                "type": "object",
-                                "properties": {
-                                  "value": {
-                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                  },
-                                  "quality": {
-                                    "default": {},
-                                    "$ref": "#/components/schemas/QualityTable"
-                                  }
-                                },
-                                "required": [
-                                  "value"
-                                ],
-                                "additionalProperties": false,
-                                "x-units": "tonnes carbon per hectare"
-                              },
-                              "carbonMassInDebrisYearBeforeClearingTonnesPerHectare": {
-                                "description": "Carbon mass in debris at the end of the year before clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
-                                "x-modules": [
-                                  "Intensities"
-                                ],
-                                "type": "object",
-                                "properties": {
-                                  "value": {
-                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                  },
-                                  "quality": {
-                                    "default": {},
-                                    "$ref": "#/components/schemas/QualityTable"
-                                  }
-                                },
-                                "required": [
-                                  "value"
-                                ],
-                                "additionalProperties": false,
-                                "x-units": "tonnes carbon per hectare"
-                              },
-                              "carbonMassInDebris20YearsAfterClearingTonnesPerHectare": {
-                                "description": "Carbon mass in debris at the end of the 20th year after clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
-                                "x-modules": [
-                                  "Intensities"
-                                ],
-                                "type": "object",
-                                "properties": {
-                                  "value": {
-                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                  },
-                                  "quality": {
-                                    "default": {},
-                                    "$ref": "#/components/schemas/QualityTable"
-                                  }
-                                },
-                                "required": [
-                                  "value"
-                                ],
-                                "additionalProperties": false,
-                                "x-units": "tonnes carbon per hectare"
-                              },
-                              "yearsSinceClearing": {
-                                "description": "Number of years since the land clearing activity occurred. Used to determine the discount factor for carbon stock changes.",
-                                "x-modules": [
-                                  "Intensities"
-                                ],
-                                "$ref": "#/components/schemas/YearSinceClearing"
-                              },
-                              "burningOccurredWithinThreeYearsOfClearing": {
-                                "type": "boolean",
-                                "description": "Did planned burning occur within 3 years of the land clearing activity? This is used to determine the discount factor for emissions from burning.",
-                                "x-modules": [
-                                  "Intensities"
-                                ]
+                              "productIntensity": {
+                                "$ref": "#/components/schemas/ClearingProductIntensityInput"
                               },
                               "type": {
                                 "type": "string",
@@ -1750,17 +1328,10 @@
                               "carbonMassInTreesPreviousYearTonnesPerHectare",
                               "carbonMassInDebrisCurrentYearTonnesPerHectare",
                               "carbonMassInDebrisPreviousYearTonnesPerHectare",
-                              "massCH4FromBiomassBurningTonnesPerHectare",
-                              "massN2OFromBiomassBurningTonnesPerHectare",
-                              "areaBurntHectares",
                               "isInLeachingZone",
                               "region",
-                              "carbonMassInTreesYearBeforeClearingTonnesPerHectare",
-                              "carbonMassInTrees20YearsAfterClearingTonnesPerHectare",
-                              "carbonMassInDebrisYearBeforeClearingTonnesPerHectare",
-                              "carbonMassInDebris20YearsAfterClearingTonnesPerHectare",
-                              "yearsSinceClearing",
-                              "burningOccurredWithinThreeYearsOfClearing",
+                              "clearingDate",
+                              "productIntensity",
                               "type",
                               "pastureProductionSystem"
                             ],
@@ -1878,68 +1449,12 @@
                                 "additionalProperties": false,
                                 "x-units": "tonnes carbon per hectare"
                               },
-                              "massCH4FromBiomassBurningTonnesPerHectare": {
-                                "description": "Mass CH4 from biomass burning. Derived from FullCAM output. (tonnes CH4 per hectare)",
-                                "x-modules": [
-                                  "16.2"
-                                ],
-                                "type": "object",
-                                "properties": {
-                                  "value": {
-                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                  },
-                                  "quality": {
-                                    "default": {},
-                                    "$ref": "#/components/schemas/QualityTable"
-                                  }
-                                },
-                                "required": [
-                                  "value"
-                                ],
-                                "additionalProperties": false,
-                                "x-units": "tonnes CH4 per hectare"
-                              },
-                              "massN2OFromBiomassBurningTonnesPerHectare": {
-                                "description": "Mass N2O from biomass burning. Derived from FullCAM output. (tonnes N2O per hectare)",
-                                "x-modules": [
-                                  "16.2"
-                                ],
-                                "type": "object",
-                                "properties": {
-                                  "value": {
-                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                  },
-                                  "quality": {
-                                    "default": {},
-                                    "$ref": "#/components/schemas/QualityTable"
-                                  }
-                                },
-                                "required": [
-                                  "value"
-                                ],
-                                "additionalProperties": false,
-                                "x-units": "tonnes N2O per hectare"
-                              },
-                              "areaBurntHectares": {
-                                "description": "Area burnt. Derived from FullCAM output. (hectares)",
-                                "x-modules": [
-                                  "16.2"
-                                ],
-                                "type": "object",
-                                "properties": {
-                                  "value": {
-                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                  },
-                                  "quality": {
-                                    "default": {},
-                                    "$ref": "#/components/schemas/QualityTable"
-                                  }
-                                },
-                                "required": [
-                                  "value"
-                                ],
-                                "additionalProperties": false,
-                                "x-units": "hectares"
+                              "burns": {
+                                "description": "Biomass burning events in this activity area (chapter 16.2.1.4). Only burns dated in the reporting period are included.",
+                                "type": "array",
+                                "items": {
+                                  "$ref": "#/components/schemas/LandUseBurnInput"
+                                }
                               },
                               "carbonCreditStatus": {
                                 "description": "The carbon credit status of the reductions or removals from this LULUCF activity area. All emissions are included in the net total. Reductions that are transferred as a carbon credit to another party are not included in product emission intensities",
@@ -1948,13 +1463,26 @@
                                 ],
                                 "$ref": "#/components/schemas/CarbonCreditStatus"
                               },
-                              "excludeBurningDueToWildfire": {
-                                "description": "Emissions from natural disturbance events like wildfires may be excluded from emissions calculations",
+                              "fractionToAllocateToIntensities": {
+                                "description": "What fraction of the total LULUCF emissions from this activity area should be allocated to the products of this enterprise? (number)",
                                 "x-modules": [
-                                  "Intensities",
-                                  "16.2"
+                                  "Intensities"
                                 ],
-                                "type": "boolean"
+                                "type": "object",
+                                "properties": {
+                                  "value": {
+                                    "$ref": "#/components/schemas/ProportionNumberInput"
+                                  },
+                                  "quality": {
+                                    "default": {},
+                                    "$ref": "#/components/schemas/QualityTable"
+                                  }
+                                },
+                                "required": [
+                                  "value"
+                                ],
+                                "additionalProperties": false,
+                                "x-units": "number"
                               },
                               "type": {
                                 "type": "string",
@@ -1967,9 +1495,6 @@
                               "carbonMassInTreesPreviousYearTonnesPerHectare",
                               "carbonMassInDebrisCurrentYearTonnesPerHectare",
                               "carbonMassInDebrisPreviousYearTonnesPerHectare",
-                              "massCH4FromBiomassBurningTonnesPerHectare",
-                              "massN2OFromBiomassBurningTonnesPerHectare",
-                              "areaBurntHectares",
                               "type"
                             ],
                             "additionalProperties": false
@@ -2086,68 +1611,12 @@
                                 "additionalProperties": false,
                                 "x-units": "tonnes carbon per hectare"
                               },
-                              "massCH4FromBiomassBurningTonnesPerHectare": {
-                                "description": "Mass CH4 from biomass burning. Derived from FullCAM output. (tonnes CH4 per hectare)",
-                                "x-modules": [
-                                  "16.2"
-                                ],
-                                "type": "object",
-                                "properties": {
-                                  "value": {
-                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                  },
-                                  "quality": {
-                                    "default": {},
-                                    "$ref": "#/components/schemas/QualityTable"
-                                  }
-                                },
-                                "required": [
-                                  "value"
-                                ],
-                                "additionalProperties": false,
-                                "x-units": "tonnes CH4 per hectare"
-                              },
-                              "massN2OFromBiomassBurningTonnesPerHectare": {
-                                "description": "Mass N2O from biomass burning. Derived from FullCAM output. (tonnes N2O per hectare)",
-                                "x-modules": [
-                                  "16.2"
-                                ],
-                                "type": "object",
-                                "properties": {
-                                  "value": {
-                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                  },
-                                  "quality": {
-                                    "default": {},
-                                    "$ref": "#/components/schemas/QualityTable"
-                                  }
-                                },
-                                "required": [
-                                  "value"
-                                ],
-                                "additionalProperties": false,
-                                "x-units": "tonnes N2O per hectare"
-                              },
-                              "areaBurntHectares": {
-                                "description": "Area burnt. Derived from FullCAM output. (hectares)",
-                                "x-modules": [
-                                  "16.2"
-                                ],
-                                "type": "object",
-                                "properties": {
-                                  "value": {
-                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                  },
-                                  "quality": {
-                                    "default": {},
-                                    "$ref": "#/components/schemas/QualityTable"
-                                  }
-                                },
-                                "required": [
-                                  "value"
-                                ],
-                                "additionalProperties": false,
-                                "x-units": "hectares"
+                              "burns": {
+                                "description": "Biomass burning events in this activity area (chapter 16.2.1.4). Only burns dated in the reporting period are included.",
+                                "type": "array",
+                                "items": {
+                                  "$ref": "#/components/schemas/LandUseBurnInput"
+                                }
                               },
                               "carbonCreditStatus": {
                                 "description": "The carbon credit status of the reductions or removals from this LULUCF activity area. All emissions are included in the net total. Reductions that are transferred as a carbon credit to another party are not included in product emission intensities",
@@ -2156,13 +1625,26 @@
                                 ],
                                 "$ref": "#/components/schemas/CarbonCreditStatus"
                               },
-                              "excludeBurningDueToWildfire": {
-                                "description": "Emissions from natural disturbance events like wildfires may be excluded from emissions calculations",
+                              "fractionToAllocateToIntensities": {
+                                "description": "What fraction of the total LULUCF emissions from this activity area should be allocated to the products of this enterprise? (number)",
                                 "x-modules": [
-                                  "Intensities",
-                                  "16.2"
+                                  "Intensities"
                                 ],
-                                "type": "boolean"
+                                "type": "object",
+                                "properties": {
+                                  "value": {
+                                    "$ref": "#/components/schemas/ProportionNumberInput"
+                                  },
+                                  "quality": {
+                                    "default": {},
+                                    "$ref": "#/components/schemas/QualityTable"
+                                  }
+                                },
+                                "required": [
+                                  "value"
+                                ],
+                                "additionalProperties": false,
+                                "x-units": "number"
                               },
                               "type": {
                                 "type": "string",
@@ -2175,9 +1657,6 @@
                               "carbonMassInTreesPreviousYearTonnesPerHectare",
                               "carbonMassInDebrisCurrentYearTonnesPerHectare",
                               "carbonMassInDebrisPreviousYearTonnesPerHectare",
-                              "massCH4FromBiomassBurningTonnesPerHectare",
-                              "massN2OFromBiomassBurningTonnesPerHectare",
-                              "areaBurntHectares",
                               "type"
                             ],
                             "additionalProperties": false
@@ -2294,68 +1773,12 @@
                                 "additionalProperties": false,
                                 "x-units": "tonnes carbon per hectare"
                               },
-                              "massCH4FromBiomassBurningTonnesPerHectare": {
-                                "description": "Mass CH4 from biomass burning. Derived from FullCAM output. (tonnes CH4 per hectare)",
-                                "x-modules": [
-                                  "16.2"
-                                ],
-                                "type": "object",
-                                "properties": {
-                                  "value": {
-                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                  },
-                                  "quality": {
-                                    "default": {},
-                                    "$ref": "#/components/schemas/QualityTable"
-                                  }
-                                },
-                                "required": [
-                                  "value"
-                                ],
-                                "additionalProperties": false,
-                                "x-units": "tonnes CH4 per hectare"
-                              },
-                              "massN2OFromBiomassBurningTonnesPerHectare": {
-                                "description": "Mass N2O from biomass burning. Derived from FullCAM output. (tonnes N2O per hectare)",
-                                "x-modules": [
-                                  "16.2"
-                                ],
-                                "type": "object",
-                                "properties": {
-                                  "value": {
-                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                  },
-                                  "quality": {
-                                    "default": {},
-                                    "$ref": "#/components/schemas/QualityTable"
-                                  }
-                                },
-                                "required": [
-                                  "value"
-                                ],
-                                "additionalProperties": false,
-                                "x-units": "tonnes N2O per hectare"
-                              },
-                              "areaBurntHectares": {
-                                "description": "Area burnt. Derived from FullCAM output. (hectares)",
-                                "x-modules": [
-                                  "16.2"
-                                ],
-                                "type": "object",
-                                "properties": {
-                                  "value": {
-                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                  },
-                                  "quality": {
-                                    "default": {},
-                                    "$ref": "#/components/schemas/QualityTable"
-                                  }
-                                },
-                                "required": [
-                                  "value"
-                                ],
-                                "additionalProperties": false,
-                                "x-units": "hectares"
+                              "burns": {
+                                "description": "Biomass burning events in this activity area (chapter 16.2.1.4). Only burns dated in the reporting period are included.",
+                                "type": "array",
+                                "items": {
+                                  "$ref": "#/components/schemas/LandUseBurnInput"
+                                }
                               },
                               "carbonCreditStatus": {
                                 "description": "The carbon credit status of the reductions or removals from this LULUCF activity area. All emissions are included in the net total. Reductions that are transferred as a carbon credit to another party are not included in product emission intensities",
@@ -2364,13 +1787,26 @@
                                 ],
                                 "$ref": "#/components/schemas/CarbonCreditStatus"
                               },
-                              "excludeBurningDueToWildfire": {
-                                "description": "Emissions from natural disturbance events like wildfires may be excluded from emissions calculations",
+                              "fractionToAllocateToIntensities": {
+                                "description": "What fraction of the total LULUCF emissions from this activity area should be allocated to the products of this enterprise? (number)",
                                 "x-modules": [
-                                  "Intensities",
-                                  "16.2"
+                                  "Intensities"
                                 ],
-                                "type": "boolean"
+                                "type": "object",
+                                "properties": {
+                                  "value": {
+                                    "$ref": "#/components/schemas/ProportionNumberInput"
+                                  },
+                                  "quality": {
+                                    "default": {},
+                                    "$ref": "#/components/schemas/QualityTable"
+                                  }
+                                },
+                                "required": [
+                                  "value"
+                                ],
+                                "additionalProperties": false,
+                                "x-units": "number"
                               },
                               "carbonMassOfWoodProducts": {
                                 "oneOf": [
@@ -2458,9 +1894,6 @@
                               "carbonMassInTreesPreviousYearTonnesPerHectare",
                               "carbonMassInDebrisCurrentYearTonnesPerHectare",
                               "carbonMassInDebrisPreviousYearTonnesPerHectare",
-                              "massCH4FromBiomassBurningTonnesPerHectare",
-                              "massN2OFromBiomassBurningTonnesPerHectare",
-                              "areaBurntHectares",
                               "carbonMassOfWoodProducts",
                               "type"
                             ],
@@ -2578,68 +2011,12 @@
                                 "additionalProperties": false,
                                 "x-units": "tonnes carbon per hectare"
                               },
-                              "massCH4FromBiomassBurningTonnesPerHectare": {
-                                "description": "Mass CH4 from biomass burning. Derived from FullCAM output. (tonnes CH4 per hectare)",
-                                "x-modules": [
-                                  "16.2"
-                                ],
-                                "type": "object",
-                                "properties": {
-                                  "value": {
-                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                  },
-                                  "quality": {
-                                    "default": {},
-                                    "$ref": "#/components/schemas/QualityTable"
-                                  }
-                                },
-                                "required": [
-                                  "value"
-                                ],
-                                "additionalProperties": false,
-                                "x-units": "tonnes CH4 per hectare"
-                              },
-                              "massN2OFromBiomassBurningTonnesPerHectare": {
-                                "description": "Mass N2O from biomass burning. Derived from FullCAM output. (tonnes N2O per hectare)",
-                                "x-modules": [
-                                  "16.2"
-                                ],
-                                "type": "object",
-                                "properties": {
-                                  "value": {
-                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                  },
-                                  "quality": {
-                                    "default": {},
-                                    "$ref": "#/components/schemas/QualityTable"
-                                  }
-                                },
-                                "required": [
-                                  "value"
-                                ],
-                                "additionalProperties": false,
-                                "x-units": "tonnes N2O per hectare"
-                              },
-                              "areaBurntHectares": {
-                                "description": "Area burnt. Derived from FullCAM output. (hectares)",
-                                "x-modules": [
-                                  "16.2"
-                                ],
-                                "type": "object",
-                                "properties": {
-                                  "value": {
-                                    "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                  },
-                                  "quality": {
-                                    "default": {},
-                                    "$ref": "#/components/schemas/QualityTable"
-                                  }
-                                },
-                                "required": [
-                                  "value"
-                                ],
-                                "additionalProperties": false,
-                                "x-units": "hectares"
+                              "burns": {
+                                "description": "Biomass burning events in this activity area (chapter 16.2.1.4). Only burns dated in the reporting period are included.",
+                                "type": "array",
+                                "items": {
+                                  "$ref": "#/components/schemas/LandUseBurnInput"
+                                }
                               },
                               "carbonCreditStatus": {
                                 "description": "The carbon credit status of the reductions or removals from this LULUCF activity area. All emissions are included in the net total. Reductions that are transferred as a carbon credit to another party are not included in product emission intensities",
@@ -2648,13 +2025,26 @@
                                 ],
                                 "$ref": "#/components/schemas/CarbonCreditStatus"
                               },
-                              "excludeBurningDueToWildfire": {
-                                "description": "Emissions from natural disturbance events like wildfires may be excluded from emissions calculations",
+                              "fractionToAllocateToIntensities": {
+                                "description": "What fraction of the total LULUCF emissions from this activity area should be allocated to the products of this enterprise? (number)",
                                 "x-modules": [
-                                  "Intensities",
-                                  "16.2"
+                                  "Intensities"
                                 ],
-                                "type": "boolean"
+                                "type": "object",
+                                "properties": {
+                                  "value": {
+                                    "$ref": "#/components/schemas/ProportionNumberInput"
+                                  },
+                                  "quality": {
+                                    "default": {},
+                                    "$ref": "#/components/schemas/QualityTable"
+                                  }
+                                },
+                                "required": [
+                                  "value"
+                                ],
+                                "additionalProperties": false,
+                                "x-units": "number"
                               },
                               "carbonMassOfWoodProducts": {
                                 "oneOf": [
@@ -2742,9 +2132,6 @@
                               "carbonMassInTreesPreviousYearTonnesPerHectare",
                               "carbonMassInDebrisCurrentYearTonnesPerHectare",
                               "carbonMassInDebrisPreviousYearTonnesPerHectare",
-                              "massCH4FromBiomassBurningTonnesPerHectare",
-                              "massN2OFromBiomassBurningTonnesPerHectare",
-                              "areaBurntHectares",
                               "carbonMassOfWoodProducts",
                               "type"
                             ],
@@ -2806,6 +2193,104 @@
         "type": "number",
         "minimum": 0
       },
+      "LandUseBurnInput": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+            "description": "Date of the burn (YYYY-MM-DD). Only burns dated in the reporting period are included, so a running list of burns can be kept from year to year."
+          },
+          "fireType": {
+            "description": "The kind of fire. Wildfires can be excluded from the estimates. A debris burn after land clearing is allocated to products through the clearing simulation (chapter 16 A2.6.1), so it is left out of the burning allocated to products here.",
+            "x-modules": [
+              "16.2",
+              "Intensities"
+            ],
+            "$ref": "#/components/schemas/FireType"
+          },
+          "areaBurntHectares": {
+            "description": "Area burnt. Derived from FullCAM output. (hectares)",
+            "x-modules": [
+              "16.2"
+            ],
+            "type": "object",
+            "properties": {
+              "value": {
+                "$ref": "#/components/schemas/NonNegativeNumberInput"
+              },
+              "quality": {
+                "default": {},
+                "$ref": "#/components/schemas/QualityTable"
+              }
+            },
+            "required": [
+              "value"
+            ],
+            "additionalProperties": false,
+            "x-units": "hectares"
+          },
+          "massCH4TonnesPerHectare": {
+            "description": "Mass of CH4 from biomass burning, per hectare burnt. Derived from FullCAM output. (tonnes CH4 per hectare)",
+            "x-modules": [
+              "16.2"
+            ],
+            "type": "object",
+            "properties": {
+              "value": {
+                "$ref": "#/components/schemas/NonNegativeNumberInput"
+              },
+              "quality": {
+                "default": {},
+                "$ref": "#/components/schemas/QualityTable"
+              }
+            },
+            "required": [
+              "value"
+            ],
+            "additionalProperties": false,
+            "x-units": "tonnes CH4 per hectare"
+          },
+          "massN2OTonnesPerHectare": {
+            "description": "Mass of N2O from biomass burning, per hectare burnt. Derived from FullCAM output. (tonnes N2O per hectare)",
+            "x-modules": [
+              "16.2"
+            ],
+            "type": "object",
+            "properties": {
+              "value": {
+                "$ref": "#/components/schemas/NonNegativeNumberInput"
+              },
+              "quality": {
+                "default": {},
+                "$ref": "#/components/schemas/QualityTable"
+              }
+            },
+            "required": [
+              "value"
+            ],
+            "additionalProperties": false,
+            "x-units": "tonnes N2O per hectare"
+          }
+        },
+        "required": [
+          "date",
+          "fireType",
+          "areaBurntHectares",
+          "massCH4TonnesPerHectare",
+          "massN2OTonnesPerHectare"
+        ],
+        "additionalProperties": false
+      },
+      "FireType": {
+        "type": "string",
+        "enum": [
+          "wildfire",
+          "plannedBurn",
+          "debrisBurn"
+        ]
+      },
       "CarbonCreditStatus": {
         "type": "string",
         "enum": [
@@ -2813,6 +2298,11 @@
           "Local",
           "None"
         ]
+      },
+      "ProportionNumberInput": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
       },
       "IBRA7Region": {
         "type": "string",
@@ -2904,30 +2394,283 @@
           "Yalgoo"
         ]
       },
-      "YearSinceClearing": {
+      "ClearingProductIntensityInput": {
+        "type": "object",
+        "properties": {
+          "simulation": {
+            "$ref": "#/components/schemas/ClearingSimulationInput"
+          },
+          "previousAssessment": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "lastReportedPeriodStartDate": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+                    "description": "Start date of the last reporting period that used the previous assessment (YYYY-MM-DD). Every year of the clearing up to the end of that period is recalculated, and the difference is added to this reporting period."
+                  },
+                  "simulation": {
+                    "$ref": "#/components/schemas/ClearingSimulationInput"
+                  }
+                },
+                "required": [
+                  "lastReportedPeriodStartDate",
+                  "simulation"
+                ],
+                "additionalProperties": false,
+                "title": "Previous simulation"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "lastReportedPeriodStartDate": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+                    "description": "Start date of the last reporting period that used the previous assessment (YYYY-MM-DD). Every year of the clearing up to the end of that period is recalculated, and the difference is added to this reporting period."
+                  },
+                  "totalCO2eTonnes": {
+                    "description": "The clearing's total emissions over the 20 years as previously assessed, in tonnes CO2e: the CO2 from the change in woody carbon stocks plus the CH4 and N2O from debris burning, Ci,j=1-3 + Eg,i,j=1-3 (tonnes CO2e)",
+                    "x-modules": [
+                      "Intensities"
+                    ],
+                    "type": "object",
+                    "properties": {
+                      "value": {
+                        "$ref": "#/components/schemas/NumberInput"
+                      },
+                      "quality": {
+                        "default": {},
+                        "$ref": "#/components/schemas/QualityTable"
+                      }
+                    },
+                    "required": [
+                      "value"
+                    ],
+                    "additionalProperties": false,
+                    "x-units": "tonnes CO2e"
+                  }
+                },
+                "required": [
+                  "lastReportedPeriodStartDate",
+                  "totalCO2eTonnes"
+                ],
+                "additionalProperties": false,
+                "title": "Previous total"
+              }
+            ],
+            "description": "Supply when the burn plans for the clearing changed since it was last reported: a burn that was not planned happened, or a planned burn did not. See chapter 16 A2.6.1 and Box 16.4."
+          }
+        },
+        "required": [
+          "simulation"
+        ],
+        "additionalProperties": false,
+        "description": "Inputs for allocating the emissions from this clearing to products over the 20 years after it (chapter 16 A2.6.1)"
+      },
+      "ClearingSimulationInput": {
+        "type": "object",
+        "properties": {
+          "carbonMassInTreesBeforeClearingTonnesPerHectare": {
+            "description": "Carbon mass in trees at the end of the year before clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
+            "x-modules": [
+              "Intensities"
+            ],
+            "type": "object",
+            "properties": {
+              "value": {
+                "$ref": "#/components/schemas/NonNegativeNumberInput"
+              },
+              "quality": {
+                "default": {},
+                "$ref": "#/components/schemas/QualityTable"
+              }
+            },
+            "required": [
+              "value"
+            ],
+            "additionalProperties": false,
+            "x-units": "tonnes carbon per hectare"
+          },
+          "carbonMassInTrees20YearsAfterClearingTonnesPerHectare": {
+            "description": "Carbon mass in trees at the end of the 20th year after clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
+            "x-modules": [
+              "Intensities"
+            ],
+            "type": "object",
+            "properties": {
+              "value": {
+                "$ref": "#/components/schemas/NonNegativeNumberInput"
+              },
+              "quality": {
+                "default": {},
+                "$ref": "#/components/schemas/QualityTable"
+              }
+            },
+            "required": [
+              "value"
+            ],
+            "additionalProperties": false,
+            "x-units": "tonnes carbon per hectare"
+          },
+          "carbonMassInDebrisBeforeClearingTonnesPerHectare": {
+            "description": "Carbon mass in debris at the end of the year before clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
+            "x-modules": [
+              "Intensities"
+            ],
+            "type": "object",
+            "properties": {
+              "value": {
+                "$ref": "#/components/schemas/NonNegativeNumberInput"
+              },
+              "quality": {
+                "default": {},
+                "$ref": "#/components/schemas/QualityTable"
+              }
+            },
+            "required": [
+              "value"
+            ],
+            "additionalProperties": false,
+            "x-units": "tonnes carbon per hectare"
+          },
+          "carbonMassInDebris20YearsAfterClearingTonnesPerHectare": {
+            "description": "Carbon mass in debris at the end of the 20th year after clearing. Derived from FullCAM output. (tonnes carbon per hectare)",
+            "x-modules": [
+              "Intensities"
+            ],
+            "type": "object",
+            "properties": {
+              "value": {
+                "$ref": "#/components/schemas/NonNegativeNumberInput"
+              },
+              "quality": {
+                "default": {},
+                "$ref": "#/components/schemas/QualityTable"
+              }
+            },
+            "required": [
+              "value"
+            ],
+            "additionalProperties": false,
+            "x-units": "tonnes carbon per hectare"
+          },
+          "debrisBurns": {
+            "description": "Burns of the cleared debris included in the simulation: every burn that happened, or is planned, within 3 years of the clearing",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DebrisBurnInput"
+            }
+          }
+        },
+        "required": [
+          "carbonMassInTreesBeforeClearingTonnesPerHectare",
+          "carbonMassInTrees20YearsAfterClearingTonnesPerHectare",
+          "carbonMassInDebrisBeforeClearingTonnesPerHectare",
+          "carbonMassInDebris20YearsAfterClearingTonnesPerHectare"
+        ],
+        "additionalProperties": false
+      },
+      "DebrisBurnInput": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$",
+            "description": "Date of the burn, actual or planned (YYYY-MM-DD). Must be no more than 3 years (36 months) after the clearing."
+          },
+          "status": {
+            "description": "Whether the burn has happened, or is planned. A planned burn dated before the reporting period must be updated: mark it occurred, or rerun FullCAM without it and supply the earlier simulation as the previous assessment.",
+            "x-modules": [
+              "Intensities"
+            ],
+            "$ref": "#/components/schemas/DebrisBurnStatus"
+          },
+          "areaBurntHectares": {
+            "description": "Area burnt in the debris burn (hectares)",
+            "x-modules": [
+              "Intensities"
+            ],
+            "type": "object",
+            "properties": {
+              "value": {
+                "$ref": "#/components/schemas/NonNegativeNumberInput"
+              },
+              "quality": {
+                "default": {},
+                "$ref": "#/components/schemas/QualityTable"
+              }
+            },
+            "required": [
+              "value"
+            ],
+            "additionalProperties": false,
+            "x-units": "hectares"
+          },
+          "massCH4TonnesPerHectare": {
+            "description": "Mass of CH4 emitted by the debris burn, per hectare burnt. Derived from the FullCAM simulation of the clearing. (tonnes CH4 per hectare)",
+            "x-modules": [
+              "Intensities"
+            ],
+            "type": "object",
+            "properties": {
+              "value": {
+                "$ref": "#/components/schemas/NonNegativeNumberInput"
+              },
+              "quality": {
+                "default": {},
+                "$ref": "#/components/schemas/QualityTable"
+              }
+            },
+            "required": [
+              "value"
+            ],
+            "additionalProperties": false,
+            "x-units": "tonnes CH4 per hectare"
+          },
+          "massN2OTonnesPerHectare": {
+            "description": "Mass of N2O emitted by the debris burn, per hectare burnt. Derived from the FullCAM simulation of the clearing. (tonnes N2O per hectare)",
+            "x-modules": [
+              "Intensities"
+            ],
+            "type": "object",
+            "properties": {
+              "value": {
+                "$ref": "#/components/schemas/NonNegativeNumberInput"
+              },
+              "quality": {
+                "default": {},
+                "$ref": "#/components/schemas/QualityTable"
+              }
+            },
+            "required": [
+              "value"
+            ],
+            "additionalProperties": false,
+            "x-units": "tonnes N2O per hectare"
+          }
+        },
+        "required": [
+          "date",
+          "status",
+          "areaBurntHectares",
+          "massCH4TonnesPerHectare",
+          "massN2OTonnesPerHectare"
+        ],
+        "additionalProperties": false
+      },
+      "DebrisBurnStatus": {
         "type": "string",
         "enum": [
-          "0",
-          "1",
-          "2",
-          "3",
-          "4",
-          "5",
-          "6",
-          "7",
-          "8",
-          "9",
-          "10",
-          "11",
-          "12",
-          "13",
-          "14",
-          "15",
-          "16",
-          "17",
-          "18",
-          "19"
+          "occurred",
+          "planned"
         ]
+      },
+      "NumberInput": {
+        "type": "number"
       },
       "CropOnlyProductionSystem": {
         "type": "string",

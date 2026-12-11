@@ -2,9 +2,9 @@ import { IBRA7Regions } from '@/constants';
 import {
   CropOnlyProductionSystems,
   PastureOnlyProductionSystems,
-  YearSinceClearing,
 } from '@/constants/enums';
 import { LandUseChangeActivityInputSchema } from '@/modules/lulucf/land-use-change-activity-input';
+import { isoDateInput } from '@/modules/lulucf/dates';
 import { object } from '@/types/schemas';
 import { z } from 'zod';
 
@@ -84,11 +84,6 @@ const ClearingEventBaseSchema = object({
   clearingDate: z.iso.date().transform((v) => new Date(v)),
   percentThinned: z.number().min(0).max(100),
   percentMassRecoveredAsProducts: z.number().min(0).max(100),
-  yearsSinceClearing: z
-    .number()
-    .min(0)
-    .max(19)
-    .transform((v) => v.toString() as YearSinceClearing),
 });
 
 const ClearingEventCropSchema = ClearingEventBaseSchema.safeExtend({
@@ -209,6 +204,9 @@ export const FullCAMInputsSchema = object({
 export type FullCAMInputs = z.input<typeof FullCAMInputsSchema>;
 
 export const FullCAMResultsSchema = object({
+  reportingPeriodStartDate: isoDateInput(
+    'Start date of the reporting year the FullCAM results were extracted for (YYYY-MM-DD)',
+  ).optional(),
   activities: z.array(LandUseChangeActivityInputSchema),
 }).meta({
   description:

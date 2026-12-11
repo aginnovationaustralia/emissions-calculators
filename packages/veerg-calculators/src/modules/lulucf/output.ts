@@ -56,6 +56,9 @@ export const LULUCFIntensitiesOutputSchema = object({
   biomassBurningLandClearingN2O: outputKey(
     'Biomass Burning N2O from activities related to land clearing (A 2.6)',
   ),
+  landClearingAdjustmentCO2e: outputKey(
+    'Adjustment for the years of land clearing already reported, when the burn plans changed since the clearing was last reported: the difference between the current and previous assessments, discounted for each of those years, in CO2e (A 2.6.1, Box 16.4)',
+  ),
 
   soilOrganicStockLossesCO2: outputKey(
     'Soil Organic Stock Losses CO2 (16.2.1.5)',

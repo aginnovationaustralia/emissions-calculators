@@ -42,21 +42,22 @@ const getCalculatorInput = (
     carbonMassInTreesPreviousYearTonnesPerHectare: nv(0),
     carbonMassInDebrisCurrentYearTonnesPerHectare: nv(0),
     carbonMassInDebrisPreviousYearTonnesPerHectare: nv(0),
-    carbonMassInTreesYearBeforeClearingTonnesPerHectare: nv(0),
-    carbonMassInTrees20YearsAfterClearingTonnesPerHectare: nv(0),
-    carbonMassInDebrisYearBeforeClearingTonnesPerHectare: nv(0),
-    carbonMassInDebris20YearsAfterClearingTonnesPerHectare: nv(0),
-    yearsSinceClearing: '0',
-    burningOccurredWithinThreeYearsOfClearing: false,
-    massCH4FromBiomassBurningTonnesPerHectare: nv(0),
-    massN2OFromBiomassBurningTonnesPerHectare: nv(0),
+    clearingDate: '2025-01-01',
+    productIntensity: {
+      simulation: {
+        carbonMassInTreesBeforeClearingTonnesPerHectare: nv(0),
+        carbonMassInTrees20YearsAfterClearingTonnesPerHectare: nv(0),
+        carbonMassInDebrisBeforeClearingTonnesPerHectare: nv(0),
+        carbonMassInDebris20YearsAfterClearingTonnesPerHectare: nv(0),
+      },
+    },
     region,
-    areaBurntHectares: nv(0),
     activityAreaHectares: nv(activityAreaHectares),
   };
 
   const lulucfInput: LULUCFParentInput = {
     landUse: {
+      reportingPeriodStartDate: '2025-01-01',
       activities: [activity],
     },
   };

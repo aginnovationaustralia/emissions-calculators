@@ -21,6 +21,7 @@ import {
 } from './types/input';
 
 const lulucfLandUseInput: LULUCFInput = {
+  reportingPeriodStartDate: '2025-01-01',
   activities: [
     {
       type: 'landClearingForestToCropland',
@@ -30,16 +31,16 @@ const lulucfLandUseInput: LULUCFInput = {
       carbonMassInTreesPreviousYearTonnesPerHectare: nv(50),
       carbonMassInDebrisCurrentYearTonnesPerHectare: nv(5),
       carbonMassInDebrisPreviousYearTonnesPerHectare: nv(20),
-      carbonMassInTreesYearBeforeClearingTonnesPerHectare: nv(50),
-      carbonMassInTrees20YearsAfterClearingTonnesPerHectare: nv(10),
-      carbonMassInDebrisYearBeforeClearingTonnesPerHectare: nv(20),
-      carbonMassInDebris20YearsAfterClearingTonnesPerHectare: nv(5),
-      yearsSinceClearing: '0',
-      burningOccurredWithinThreeYearsOfClearing: false,
-      massCH4FromBiomassBurningTonnesPerHectare: nv(0),
-      massN2OFromBiomassBurningTonnesPerHectare: nv(0),
+      clearingDate: '2025-01-01',
+      productIntensity: {
+        simulation: {
+          carbonMassInTreesBeforeClearingTonnesPerHectare: nv(50),
+          carbonMassInTrees20YearsAfterClearingTonnesPerHectare: nv(10),
+          carbonMassInDebrisBeforeClearingTonnesPerHectare: nv(20),
+          carbonMassInDebris20YearsAfterClearingTonnesPerHectare: nv(5),
+        },
+      },
       region: 'Arnhem Coast',
-      areaBurntHectares: nv(0),
       activityAreaHectares: nv(100),
     },
   ],
@@ -259,6 +260,7 @@ describe('Cropping Calculator', () => {
           region: 'NSW',
         },
         landUse: {
+          reportingPeriodStartDate: '2025-01-01',
           activities: [
             {
               type: 'revegetationByPlanting',
@@ -268,9 +270,15 @@ describe('Cropping Calculator', () => {
               carbonMassInDebrisCurrentYearTonnesPerHectare: nv(20),
               carbonMassInDebrisPreviousYearTonnesPerHectare: nv(5),
               activityAreaHectares: nv(10),
-              areaBurntHectares: nv(1),
-              massCH4FromBiomassBurningTonnesPerHectare: nv(1),
-              massN2OFromBiomassBurningTonnesPerHectare: nv(2),
+              burns: [
+                {
+                  date: '2025-06-01',
+                  fireType: 'plannedBurn',
+                  areaBurntHectares: nv(1),
+                  massCH4TonnesPerHectare: nv(1),
+                  massN2OTonnesPerHectare: nv(2),
+                },
+              ],
             },
           ],
         },
@@ -347,16 +355,22 @@ describe('Cropping Calculator', () => {
   });
 
   describe('LULUCF activities with transferred carbon credits', () => {
-    const revegetation = {
+    const revegetation: NonNullable<LULUCFInput['activities']>[number] = {
       type: 'revegetationByPlanting',
       carbonMassInTreesCurrentYearTonnesPerHectare: nv(50),
       carbonMassInTreesPreviousYearTonnesPerHectare: nv(10),
       carbonMassInDebrisCurrentYearTonnesPerHectare: nv(20),
       carbonMassInDebrisPreviousYearTonnesPerHectare: nv(5),
       activityAreaHectares: nv(10),
-      areaBurntHectares: nv(1),
-      massCH4FromBiomassBurningTonnesPerHectare: nv(1),
-      massN2OFromBiomassBurningTonnesPerHectare: nv(2),
+      burns: [
+        {
+          date: '2025-06-01',
+          fireType: 'plannedBurn',
+          areaBurntHectares: nv(1),
+          massCH4TonnesPerHectare: nv(1),
+          massN2OTonnesPerHectare: nv(2),
+        },
+      ],
     } as const;
     const [clearing] = lulucfLandUseInput.activities ?? [];
 
@@ -364,7 +378,7 @@ describe('Cropping Calculator', () => {
       calculateLULUCF(
         CroppingInputSchema.parse({
           ...lulucfCroppingTestInput,
-          landUse: { activities },
+          landUse: { ...lulucfLandUseInput, activities },
         }),
         testContext('Cropping'),
       );
