@@ -19,7 +19,7 @@ import {
   calculate82StationaryFuel,
 } from '@/modules/scope1/8-fuel-use';
 import {
-  calculateForAllClassPeriods,
+  calculateForClassPeriods,
   getDurationDays,
   SheepPeriodProps,
 } from '@/modules/scope1/shared/sheep/helpers';
@@ -45,7 +45,7 @@ import {
   zeroMassLiveweight,
 } from '@/tools/sentinels';
 import { sum } from '@/tools/sum';
-import { Mass, NumberUnit } from '@/tools/units';
+import { Mass } from '@/tools/units';
 import { createCalculator } from '../common/calculator';
 import { divideBySafeFromZero, entriesFromObject } from '../common/tools';
 import { ExecutionContext } from '../executionContext';
@@ -82,8 +82,82 @@ function calculateGreasyWoolProducedInPeriod(
   );
 }
 
+type SheepClassInput = NonNullable<
+  SheepFlockInputTransformed['classes'][SheepClass]
+>;
+
 /**
- * Protein in the greasy wool produced by sheep in class *k* in period *j*.
+ * Greasy wool produced by sheep in class *k* over the year.
+ *
+ * Where the class has `headShorn`, the user has told us how many animals were shorn, and
+ * the annual greasy wool production per head is applied directly to them. Otherwise every
+ * animal in each period is assumed to have been shorn.
+ */
+function getGreasyWoolProducedForClass(
+  flock: SheepFlockInputTransformed,
+  context: ExecutionContext<ConstantsForSheepCalculator>,
+  isFebruaryInLeapYear: SheepInputTransformed['isFebruaryInLeapYear'],
+  className: SheepClass,
+  classInput: SheepClassInput,
+): NumberContainer<Mass<'Greasy Wool'>> {
+  const name = `greasyWoolProduced=${className}`;
+  if (classInput.headShorn) {
+    return classInput.headShorn
+      .multiply(classInput.greasyWoolProductionKilograms)
+      .named(name);
+  }
+  return calculateForClassPeriods(
+    { flock, context },
+    className,
+    classInput,
+    calculateGreasyWoolProducedInPeriod,
+    { name, isFebruaryInLeapYear, fallback: zeroMassGreasyWool },
+  );
+}
+
+/** Greasy wool produced by each class in the flock, alongside that class's input */
+function getGreasyWoolProducedByClass(
+  flock: SheepFlockInputTransformed,
+  context: ExecutionContext<ConstantsForSheepCalculator>,
+  isFebruaryInLeapYear: SheepInputTransformed['isFebruaryInLeapYear'],
+) {
+  const { period: _period, ...classes } = flock.classes;
+
+  return entriesFromObject(classes)
+    .map(([className, classInput]) =>
+      classInput
+        ? {
+            className,
+            classInput,
+            greasyWool: getGreasyWoolProducedForClass(
+              flock,
+              context,
+              isFebruaryInLeapYear,
+              className,
+              classInput,
+            ),
+          }
+        : undefined,
+    )
+    .filter(isDefined);
+}
+
+function getGreasyWoolProducedForFlock(
+  flock: SheepFlockInputTransformed,
+  context: ExecutionContext<ConstantsForSheepCalculator>,
+  isFebruaryInLeapYear: SheepInputTransformed['isFebruaryInLeapYear'],
+) {
+  return sum(
+    getGreasyWoolProducedByClass(flock, context, isFebruaryInLeapYear).map(
+      ({ greasyWool }) => greasyWool,
+    ),
+    zeroMassGreasyWool,
+    { name: 'greasyWoolProduced' },
+  );
+}
+
+/**
+ * Protein in the greasy wool produced by the flock.
  *
  * From [Wiedemann et al. (2015)](https://link.springer.com/content/pdf/10.1007/s11367-015-0849-z.pdf):
  * > The protein content of greasy wool was estimated from the protein content of clean
@@ -93,102 +167,6 @@ function calculateGreasyWoolProducedInPeriod(
  * So the protein content of greasy wool for class *k* is `Yk * 0.84`, where `Yk` is the
  * clean wool yield of the greasy wool.
  */
-function calculateGreasyWoolProteinInPeriod(
-  periodProps: SheepPeriodProps,
-): NumberContainer<Mass<'CrudeProtein'>> {
-  const { flock, className, context } = periodProps;
-  const classInput = flock.classes[className];
-  if (!classInput) {
-    return zeroMassCrudeProtein;
-  }
-  const proteinInCleanWool = selectConstant(
-    context.constants.SHEEP,
-    'WOOL_PROTEIN',
-  );
-
-  return calculateGreasyWoolProducedInPeriod(periodProps)
-    .multiply(classInput.fractionOfYieldCleanWool)
-    .multiply(proteinInCleanWool);
-}
-
-type SheepClassInput = NonNullable<
-  SheepFlockInputTransformed['classes'][SheepClass]
->;
-
-/**
- * Sums a greasy wool based amount across all classes in a flock.
- *
- * Where a class has `headShorn`, the user has told us how many animals were shorn.
- * Greasy wool production is an annual amount per head, so it is applied directly to the
- * head shorn, and passed to `forShornClass`.
- *
- * Otherwise every animal in each period is assumed to have been shorn, and `forPeriod`
- * is used for each period of the class.
- */
-function sumGreasyWoolForFlock<N extends NumberUnit>(
-  flock: SheepFlockInputTransformed,
-  context: ExecutionContext<ConstantsForSheepCalculator>,
-  isFebruaryInLeapYear: SheepInputTransformed['isFebruaryInLeapYear'],
-  options: {
-    resultName: string;
-    fallback: Container<N>;
-    forShornClass: (
-      classInput: SheepClassInput,
-      greasyWoolShorn: NumberContainer<Mass<'Greasy Wool'>>,
-    ) => NumberContainer<N>;
-    forPeriod: (periodProps: SheepPeriodProps) => NumberContainer<N>;
-  },
-) {
-  const { resultName, fallback, forShornClass, forPeriod } = options;
-  const { period: _period, ...classes } = flock.classes;
-
-  const shornClassResults = entriesFromObject(classes)
-    .map(([className, classInput]) => {
-      if (!classInput?.headShorn) {
-        return undefined;
-      }
-      const greasyWoolShorn = classInput.headShorn.multiply(
-        classInput.greasyWoolProductionKilograms,
-      );
-      return forShornClass(classInput, greasyWoolShorn).named(
-        `${resultName}=${className}`,
-      );
-    })
-    .filter(isDefined);
-
-  // Classes with head shorn are zeroed here as they're already counted above
-  const periodBasedResult = calculateForAllClassPeriods(
-    { flock, context },
-    (periodProps) =>
-      flock.classes[periodProps.className]?.headShorn
-        ? fallback
-        : forPeriod(periodProps),
-    {
-      classResultName: (className) => `${resultName}=${className}`,
-      flockResultName: `${resultName}FromPeriods`,
-      isFebruaryInLeapYear,
-      fallback,
-    },
-  );
-
-  return sum([...shornClassResults, periodBasedResult], fallback, {
-    name: resultName,
-  });
-}
-
-function getGreasyWoolProducedForFlock(
-  flock: SheepFlockInputTransformed,
-  context: ExecutionContext<ConstantsForSheepCalculator>,
-  isFebruaryInLeapYear: SheepInputTransformed['isFebruaryInLeapYear'],
-) {
-  return sumGreasyWoolForFlock(flock, context, isFebruaryInLeapYear, {
-    resultName: 'greasyWoolProduced',
-    fallback: zeroMassGreasyWool,
-    forShornClass: (_classInput, greasyWoolShorn) => greasyWoolShorn,
-    forPeriod: calculateGreasyWoolProducedInPeriod,
-  });
-}
-
 function getGreasyWoolProteinForFlock(
   flock: SheepFlockInputTransformed,
   context: ExecutionContext<ConstantsForSheepCalculator>,
@@ -199,15 +177,17 @@ function getGreasyWoolProteinForFlock(
     'WOOL_PROTEIN',
   );
 
-  return sumGreasyWoolForFlock(flock, context, isFebruaryInLeapYear, {
-    resultName: 'greasyWoolProtein',
-    fallback: zeroMassCrudeProtein,
-    forShornClass: (classInput, greasyWoolShorn) =>
-      greasyWoolShorn
-        .multiply(classInput.fractionOfYieldCleanWool)
-        .multiply(proteinInCleanWool),
-    forPeriod: calculateGreasyWoolProteinInPeriod,
-  });
+  return sum(
+    getGreasyWoolProducedByClass(flock, context, isFebruaryInLeapYear).map(
+      ({ className, classInput, greasyWool }) =>
+        greasyWool
+          .multiply(classInput.fractionOfYieldCleanWool)
+          .multiply(proteinInCleanWool)
+          .named(`greasyWoolProtein=${className}`),
+    ),
+    zeroMassCrudeProtein,
+    { name: 'greasyWoolProtein' },
+  );
 }
 
 /**
@@ -220,7 +200,7 @@ function getGreasyWoolProteinForFlock(
  * From [Wiedemann et al. (2015)](https://link.springer.com/content/pdf/10.1007/s11367-015-0849-z.pdf):
  * > The protein content of live weight was assumed to be 18 % based on Sanson et al.
  *
- * Wool protein is derived from greasy wool, see `calculateGreasyWoolProteinInPeriod`.
+ * Wool protein is derived from greasy wool, see `getGreasyWoolProteinForFlock`.
  */
 function getMeatWoolAllocation(
   liveweightProduced: Container<Mass<'Liveweight'>>,

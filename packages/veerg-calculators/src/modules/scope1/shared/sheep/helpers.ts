@@ -48,59 +48,73 @@ export type SheepPeriodProps = SheepFlockProps & {
   seasonName: Season;
 };
 
-export function calculateForAllClassPeriods<N extends NumberUnit>(
+type SheepClassInputTransformed = NonNullable<
+  SheepFlockProps['flock']['classes'][SheepClass]
+>;
+
+type ClassPeriodsOptions<N extends NumberUnit> = {
+  isFebruaryInLeapYear: InputContainer<boolean>;
+  /** The result when there is nothing to sum, e.g. zeroCH4 */
+  fallback: Container<N>;
+};
+
+/**
+ * Sums `calculatePeriod` across every period (season or month) of a single sheep class
+ */
+export function calculateForClassPeriods<N extends NumberUnit>(
   flockProps: SheepFlockProps,
+  className: SheepClass,
+  classInput: SheepClassInputTransformed,
   calculatePeriod: (periodProps: SheepPeriodProps) => NumberContainer<N>,
-  options: {
-    classResultName: (className: SheepClass) => string;
-    flockResultName: string;
-    isFebruaryInLeapYear: InputContainer<boolean>;
-    /** The result when there are no classes to sum, e.g. zeroCH4 */
-    fallback: Container<N>;
-  },
+  options: ClassPeriodsOptions<N> & { name: string },
 ): SummedContainer<N> {
-  const { flock } = flockProps;
-  const { period: _period, ...classes } = flock.classes;
-  const classInputs = entriesFromObject(classes);
-
-  const classResults = classInputs
-    .map(([className, classInput]) => {
-      if (!classInput) {
-        return undefined;
-      }
-
-      if (isSheepClassSeasonal(classInput)) {
-        const seasonalResults = Seasons.map((seasonName) => {
-          return calculatePeriod({
-            ...flockProps,
-            className,
-            periodInput: classInput[seasonName],
-            periodName: seasonName,
-            periodDuration: daysInSeason,
-            seasonName,
-          });
-        });
-
-        return sum(seasonalResults, options.fallback, {
-          name: options.classResultName(className),
-        });
-      }
-
-      const monthlyResults = Months.map((monthName) => {
-        return calculatePeriod({
+  const periodResults = isSheepClassSeasonal(classInput)
+    ? Seasons.map((seasonName) =>
+        calculatePeriod({
+          ...flockProps,
+          className,
+          periodInput: classInput[seasonName],
+          periodName: seasonName,
+          periodDuration: daysInSeason,
+          seasonName,
+        }),
+      )
+    : Months.map((monthName) =>
+        calculatePeriod({
           ...flockProps,
           className,
           periodInput: classInput[monthName],
           periodName: monthName,
           periodDuration: daysInMonth(monthName, options.isFebruaryInLeapYear),
           seasonName: monthSeasonMap[monthName],
-        });
-      });
+        }),
+      );
 
-      return sum(monthlyResults, options.fallback, {
-        name: options.classResultName(className),
-      });
-    })
+  return sum(periodResults, options.fallback, { name: options.name });
+}
+
+export function calculateForAllClassPeriods<N extends NumberUnit>(
+  flockProps: SheepFlockProps,
+  calculatePeriod: (periodProps: SheepPeriodProps) => NumberContainer<N>,
+  options: ClassPeriodsOptions<N> & {
+    classResultName: (className: SheepClass) => string;
+    flockResultName: string;
+  },
+): SummedContainer<N> {
+  const { period: _period, ...classes } = flockProps.flock.classes;
+
+  const classResults = entriesFromObject(classes)
+    .map(([className, classInput]) =>
+      classInput
+        ? calculateForClassPeriods(
+            flockProps,
+            className,
+            classInput,
+            calculatePeriod,
+            { ...options, name: options.classResultName(className) },
+          )
+        : undefined,
+    )
     .filter(isDefined);
 
   return sum(classResults, options.fallback, { name: options.flockResultName });
