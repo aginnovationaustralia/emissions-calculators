@@ -83,21 +83,21 @@ const lulucfShared = {
     500,
     'savannaFireBiomassBurningCO2e',
   ),
-  perennialWoodyCropsRemovalsCO2: kg(
-    'CO2',
-    0,
-    'perennialWoodyCropsRemovalsCO2',
-  ),
-  perennialWoodyCropsEmissionsCO2: kg(
-    'CO2',
-    0,
-    'perennialWoodyCropsEmissionsCO2',
-  ),
 };
 
 const lulucf: LULUCFResult = {
   emissions: {
     ...lulucfShared,
+    perennialWoodyCropsRemovalsCO2: kg(
+      'CO2',
+      0,
+      'perennialWoodyCropsRemovalsCO2',
+    ),
+    perennialWoodyCropsEmissionsCO2: kg(
+      'CO2',
+      0,
+      'perennialWoodyCropsEmissionsCO2',
+    ),
     woodyCarbonStocksCO2: kg('CO2', -4000, 'woodyCarbonStocksCO2'),
     biomassBurningCH4: kg('CH4', 100, 'biomassBurningCH4'),
     biomassBurningN2O: kg('N2O', 0, 'biomassBurningN2O'),
@@ -138,6 +138,21 @@ const lulucf: LULUCFResult = {
       'CO2e',
       0,
       'landClearingAdjustmentCO2e',
+    ),
+    perennialWoodyCropsRotationCO2: kg(
+      'CO2',
+      0,
+      'perennialWoodyCropsRotationCO2',
+    ),
+    perennialWoodyCropsRotationBurningCH4: kg(
+      'CH4',
+      0,
+      'perennialWoodyCropsRotationBurningCH4',
+    ),
+    perennialWoodyCropsRotationBurningN2O: kg(
+      'N2O',
+      0,
+      'perennialWoodyCropsRotationBurningN2O',
     ),
   },
   harvestedWoodProductsCO2: kg('CO2', -2000, 'harvestedWoodProductsCO2'),

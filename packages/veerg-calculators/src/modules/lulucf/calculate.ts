@@ -29,6 +29,7 @@ import {
 import {
   calculate_16_6_1_1_RemovalsFromPerennialCrops,
   calculate_16_6_1_3_EmissionsFromPerennialCrops,
+  calculatePerennialCropsForIntensities,
 } from './16.6-perennial-crops';
 import {
   calculateLandUseActivities,
@@ -166,10 +167,13 @@ function calculateLulucfIntensities(
     ? calculate_16_5_1_4_SavannaBiomassBurning(input, context)
     : zeroCO2e;
 
-  const perennialWoodyCropsRemovalsCO2 =
-    calculate_16_6_1_1_RemovalsFromPerennialCrops(input, context);
-  const perennialWoodyCropsEmissionsCO2 =
-    calculate_16_6_1_3_EmissionsFromPerennialCrops(input, context);
+  // Perennial woody crops are averaged over their rotation for intensities (CRF 10.3), instead of
+  // the reporting year's removals and clearing emissions (16.6.1.1 and 16.6.1.3)
+  const {
+    perennialWoodyCropsRotationCO2,
+    perennialWoodyCropsRotationBurningCH4,
+    perennialWoodyCropsRotationBurningN2O,
+  } = calculatePerennialCropsForIntensities(input, context);
 
   return {
     woodyCarbonStocksNonLandClearingCO2,
@@ -184,8 +188,9 @@ function calculateLulucfIntensities(
     leachingAndRunoffSoilLossesN2O,
     savannaFireWoodyCarbonStocksCO2e,
     savannaFireBiomassBurningCO2e,
-    perennialWoodyCropsRemovalsCO2,
-    perennialWoodyCropsEmissionsCO2,
+    perennialWoodyCropsRotationCO2,
+    perennialWoodyCropsRotationBurningCH4,
+    perennialWoodyCropsRotationBurningN2O,
   };
 }
 

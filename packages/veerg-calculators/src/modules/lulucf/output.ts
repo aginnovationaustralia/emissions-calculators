@@ -75,11 +75,14 @@ export const LULUCFIntensitiesOutputSchema = object({
   savannaFireBiomassBurningCO2e: outputKey(
     'Savanna Fire Biomass Burning CO2e (16.5.1.4)',
   ),
-  perennialWoodyCropsRemovalsCO2: outputKey(
-    'Perennial Woody Crops Removals CO2 (16.6.1.1)',
+  perennialWoodyCropsRotationCO2: outputKey(
+    'Perennial Woody Crops CO2 from the change in woody carbon stocks over a full rotation, averaged over the rotation (CRF 10.3). The removals while the crop grows balance the emissions when it is cleared, so a full rotation nets to zero',
   ),
-  perennialWoodyCropsEmissionsCO2: outputKey(
-    'Perennial Woody Crops Emissions CO2 (16.6.1.3)',
+  perennialWoodyCropsRotationBurningCH4: outputKey(
+    'Perennial Woody Crops CH4 from burning the cleared material at the end of the rotation, averaged over the rotation (CRF 10.3)',
+  ),
+  perennialWoodyCropsRotationBurningN2O: outputKey(
+    'Perennial Woody Crops N2O from burning the cleared material at the end of the rotation, averaged over the rotation (CRF 10.3)',
   ),
   total: outputTonnesCO2e(
     'Total LULUCF emissions that can be allocated to products for intensities, in tonnes-CO2e',

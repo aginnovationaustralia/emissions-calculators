@@ -39,6 +39,7 @@ const createPerennialCropInputMethod1 = (
       return {
         cropType,
         plantings: [],
+        rotationLengthYears: nv(20),
         clearings,
         calculationMethod: '2 (BAM)',
         biomassAtMaturityTonnesPerHectare: nv(method2BiomassAtMaturity),
@@ -48,6 +49,7 @@ const createPerennialCropInputMethod1 = (
     return {
       cropType,
       plantings: [],
+      rotationLengthYears: nv(20),
       clearings,
       calculationMethod: '1',
     };
@@ -56,6 +58,7 @@ const createPerennialCropInputMethod1 = (
   return {
     cropType,
     plantings: [],
+    rotationLengthYears: nv(20),
     clearings,
     calculationMethod: '1',
   };
@@ -69,6 +72,7 @@ const createPerennialCropInputMethod2 = (
   return {
     cropType,
     plantings: [],
+    rotationLengthYears: nv(20),
     clearings,
     calculationMethod: '2 (stem density)',
     actualStemDensityPerHectare: nv(method2ActualStemDensity),

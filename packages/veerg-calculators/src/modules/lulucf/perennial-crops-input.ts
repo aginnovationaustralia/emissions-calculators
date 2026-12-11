@@ -8,10 +8,10 @@ import {
   perHectareToPerSqMetre,
   tonnesPerHectareToKgPerSquareMetres,
 } from '@/tools/unit-conversion';
-import { countPerArea, massPerArea } from '@/tools/units';
+import { countPerArea, massPerArea, years } from '@/tools/units';
 import { object } from '@/types/schemas';
 
-import { PERENNIAL_16_6 } from '@/tools/modules';
+import { INTENSITIES, PERENNIAL_16_6 } from '@/tools/modules';
 import { z } from 'zod';
 import {
   PerennialCropClearingMethod1InputSchema,
@@ -42,6 +42,44 @@ const PerennialCropBaseSchema = object({
     },
   ),
   plantings: z.array(PerennialCropPlantingInputSchema),
+  rotationLengthYears: numberInput(
+    (value) => years(value),
+    {
+      name: 'Rotation length',
+      description:
+        'Years from planting to clearing and replanting in the rotation of this crop. Intensities average the woody carbon stocks over the full rotation (CRF 10.3, perennial woody crops)',
+      modules: [INTENSITIES],
+    },
+    (s) => s.min(1),
+  ),
+  endOfRotationBurn: object({
+    massCH4TonnesPerHectare: numberInput(
+      (val) => massPerArea('CH4', tonnesPerHectareToKgPerSquareMetres(val)),
+      {
+        name: 'CH4 from burning cleared material',
+        description:
+          'Mass of CH4 emitted by burning the cleared material at the end of the rotation, per hectare cleared',
+        modules: [INTENSITIES],
+      },
+      (s) => s.min(0),
+    ),
+    massN2OTonnesPerHectare: numberInput(
+      (val) => massPerArea('N2O', tonnesPerHectareToKgPerSquareMetres(val)),
+      {
+        name: 'N2O from burning cleared material',
+        description:
+          'Mass of N2O emitted by burning the cleared material at the end of the rotation, per hectare cleared',
+        modules: [INTENSITIES],
+      },
+      (s) => s.min(0),
+    ),
+  })
+    .optional()
+    .meta({
+      id: 'PerennialCropEndOfRotationBurnInput',
+      description:
+        'Supply when the cleared material is burnt at the end of each rotation. Its emissions are averaged over the rotation for intensities (CRF 10.3)',
+    }),
 });
 
 /** xor (not a combined enum) so cropType is Container<Full> | Container<Partial> for type guards. */
