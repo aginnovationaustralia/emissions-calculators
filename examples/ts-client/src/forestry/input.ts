@@ -353,6 +353,7 @@ const perennialCropMethod1: PerennialCropMethod1Input = {
   calculationMethod: '1',
   cropType: 'Macadamias',
   plantings: [perennialCropPlanting],
+  rotationLengthYears: { value: 25 },
   clearings: [perennialCropClearingMethod1],
 };
 
@@ -362,6 +363,7 @@ const perennialCropMethod2: PerennialCropFullMethod2StemDensityInput = {
   actualStemDensityPerHectare: { value: 300 },
   biomassAtMaturityTonnesPerHectare: { value: 60 },
   plantings: [perennialCropPlanting],
+  rotationLengthYears: { value: 25 },
   clearings: [perennialCropClearingMethod2],
 };
 

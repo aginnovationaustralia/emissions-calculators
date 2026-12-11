@@ -5540,6 +5540,30 @@
                     "additionalProperties": false
                   }
                 },
+                "rotationLengthYears": {
+                  "description": "Years from planting to clearing and replanting in the rotation of this crop. Intensities average the woody carbon stocks over the full rotation (CRF 10.3, perennial woody crops) (years)",
+                  "x-modules": [
+                    "Intensities"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "$ref": "#/components/schemas/MinOneNumberInput"
+                    },
+                    "quality": {
+                      "default": {},
+                      "$ref": "#/components/schemas/QualityTable"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false,
+                  "x-units": "years"
+                },
+                "endOfRotationBurn": {
+                  "$ref": "#/components/schemas/PerennialCropEndOfRotationBurnInput"
+                },
                 "cropType": {
                   "oneOf": [
                     {
@@ -5600,6 +5624,7 @@
               },
               "required": [
                 "plantings",
+                "rotationLengthYears",
                 "cropType",
                 "clearings",
                 "calculationMethod"
@@ -5707,6 +5732,30 @@
                     "additionalProperties": false
                   }
                 },
+                "rotationLengthYears": {
+                  "description": "Years from planting to clearing and replanting in the rotation of this crop. Intensities average the woody carbon stocks over the full rotation (CRF 10.3, perennial woody crops) (years)",
+                  "x-modules": [
+                    "Intensities"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "$ref": "#/components/schemas/MinOneNumberInput"
+                    },
+                    "quality": {
+                      "default": {},
+                      "$ref": "#/components/schemas/QualityTable"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false,
+                  "x-units": "years"
+                },
+                "endOfRotationBurn": {
+                  "$ref": "#/components/schemas/PerennialCropEndOfRotationBurnInput"
+                },
                 "cropType": {
                   "description": "Type of perennial woody crop planted",
                   "x-modules": [
@@ -5777,6 +5826,7 @@
               "required": [
                 "actualStemDensityPerHectare",
                 "plantings",
+                "rotationLengthYears",
                 "cropType",
                 "calculationMethod",
                 "clearings"
@@ -5884,6 +5934,30 @@
                     "additionalProperties": false
                   }
                 },
+                "rotationLengthYears": {
+                  "description": "Years from planting to clearing and replanting in the rotation of this crop. Intensities average the woody carbon stocks over the full rotation (CRF 10.3, perennial woody crops) (years)",
+                  "x-modules": [
+                    "Intensities"
+                  ],
+                  "type": "object",
+                  "properties": {
+                    "value": {
+                      "$ref": "#/components/schemas/MinOneNumberInput"
+                    },
+                    "quality": {
+                      "default": {},
+                      "$ref": "#/components/schemas/QualityTable"
+                    }
+                  },
+                  "required": [
+                    "value"
+                  ],
+                  "additionalProperties": false,
+                  "x-units": "years"
+                },
+                "endOfRotationBurn": {
+                  "$ref": "#/components/schemas/PerennialCropEndOfRotationBurnInput"
+                },
                 "cropType": {
                   "description": "Type of perennial woody crop planted",
                   "x-modules": [
@@ -5932,6 +6006,7 @@
               "required": [
                 "biomassAtMaturityTonnesPerHectare",
                 "plantings",
+                "rotationLengthYears",
                 "cropType",
                 "clearings",
                 "calculationMethod"
@@ -5942,6 +6017,63 @@
           ],
           "type": "object"
         }
+      },
+      "MinOneNumberInput": {
+        "type": "number",
+        "minimum": 1
+      },
+      "PerennialCropEndOfRotationBurnInput": {
+        "description": "Supply when the cleared material is burnt at the end of each rotation. Its emissions are averaged over the rotation for intensities (CRF 10.3)",
+        "type": "object",
+        "properties": {
+          "massCH4TonnesPerHectare": {
+            "description": "Mass of CH4 emitted by burning the cleared material at the end of the rotation, per hectare cleared (tonnes CH4 per hectare)",
+            "x-modules": [
+              "Intensities"
+            ],
+            "type": "object",
+            "properties": {
+              "value": {
+                "$ref": "#/components/schemas/NonNegativeNumberInput"
+              },
+              "quality": {
+                "default": {},
+                "$ref": "#/components/schemas/QualityTable"
+              }
+            },
+            "required": [
+              "value"
+            ],
+            "additionalProperties": false,
+            "x-units": "tonnes CH4 per hectare"
+          },
+          "massN2OTonnesPerHectare": {
+            "description": "Mass of N2O emitted by burning the cleared material at the end of the rotation, per hectare cleared (tonnes N2O per hectare)",
+            "x-modules": [
+              "Intensities"
+            ],
+            "type": "object",
+            "properties": {
+              "value": {
+                "$ref": "#/components/schemas/NonNegativeNumberInput"
+              },
+              "quality": {
+                "default": {},
+                "$ref": "#/components/schemas/QualityTable"
+              }
+            },
+            "required": [
+              "value"
+            ],
+            "additionalProperties": false,
+            "x-units": "tonnes N2O per hectare"
+          }
+        },
+        "required": [
+          "massCH4TonnesPerHectare",
+          "massN2OTonnesPerHectare"
+        ],
+        "additionalProperties": false
       },
       "PerennialWoodyCropFull": {
         "type": "string",
@@ -16783,7 +16915,7 @@
                   }
                 }
               },
-              "perennialWoodyCropsRemovalsCO2": {
+              "perennialWoodyCropsRotationCO2": {
                 "oneOf": [
                   {
                     "$ref": "#/components/schemas/OutputMethod1"
@@ -16792,7 +16924,7 @@
                     "$ref": "#/components/schemas/OutputMethod2"
                   }
                 ],
-                "description": "Perennial Woody Crops Removals CO2 (16.6.1.1)",
+                "description": "Perennial Woody Crops CO2 from the change in woody carbon stocks over a full rotation, averaged over the rotation (CRF 10.3). The removals while the crop grows balance the emissions when it is cleared, so a full rotation nets to zero",
                 "type": "object",
                 "discriminator": {
                   "propertyName": "method",
@@ -16802,7 +16934,7 @@
                   }
                 }
               },
-              "perennialWoodyCropsEmissionsCO2": {
+              "perennialWoodyCropsRotationBurningCH4": {
                 "oneOf": [
                   {
                     "$ref": "#/components/schemas/OutputMethod1"
@@ -16811,7 +16943,26 @@
                     "$ref": "#/components/schemas/OutputMethod2"
                   }
                 ],
-                "description": "Perennial Woody Crops Emissions CO2 (16.6.1.3)",
+                "description": "Perennial Woody Crops CH4 from burning the cleared material at the end of the rotation, averaged over the rotation (CRF 10.3)",
+                "type": "object",
+                "discriminator": {
+                  "propertyName": "method",
+                  "mapping": {
+                    "1": "#/components/schemas/OutputMethod1",
+                    "2": "#/components/schemas/OutputMethod2"
+                  }
+                }
+              },
+              "perennialWoodyCropsRotationBurningN2O": {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/OutputMethod1"
+                  },
+                  {
+                    "$ref": "#/components/schemas/OutputMethod2"
+                  }
+                ],
+                "description": "Perennial Woody Crops N2O from burning the cleared material at the end of the rotation, averaged over the rotation (CRF 10.3)",
                 "type": "object",
                 "discriminator": {
                   "propertyName": "method",
@@ -16848,8 +16999,9 @@
               "leachingAndRunoffSoilLossesN2O",
               "savannaFireWoodyCarbonStocksCO2e",
               "savannaFireBiomassBurningCO2e",
-              "perennialWoodyCropsRemovalsCO2",
-              "perennialWoodyCropsEmissionsCO2",
+              "perennialWoodyCropsRotationCO2",
+              "perennialWoodyCropsRotationBurningCH4",
+              "perennialWoodyCropsRotationBurningN2O",
               "total"
             ],
             "additionalProperties": false,
