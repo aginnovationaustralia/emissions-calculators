@@ -127,9 +127,6 @@ const calculateScope1PoultryFlock = (
     manurePastureAtmosphericDepositionN2O,
     manureMMSLeachingRunoffN2O,
     manurePastureLeachingRunoffN2O,
-    manureDirectN2O,
-    manureAtmosphericDepositionN2O,
-    manureLeachingRunoffN2O,
   } = calculate46PoultryManureManagement(flock, context);
 
   // 8.1
@@ -151,10 +148,6 @@ const calculateScope1PoultryFlock = (
     manurePastureAtmosphericDepositionN2O,
     manureMMSLeachingRunoffN2O,
     manurePastureLeachingRunoffN2O,
-    // Deprecated: each is the sum of its MMS and pasture keys above, and is not in the totals
-    manureDirectN2O,
-    manureAtmosphericDepositionN2O,
-    manureLeachingRunoffN2O,
     fuelTransportCO2,
     fuelTransportCH4,
     fuelTransportN2O,

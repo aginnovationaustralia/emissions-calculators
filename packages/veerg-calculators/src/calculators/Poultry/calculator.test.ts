@@ -59,23 +59,15 @@ describe('getSingleIntensities', () => {
 });
 
 describe('manure N2O split into manure management systems and pasture', () => {
-  // Each combined (deprecated) key, and the MMS and pasture keys that replace it
+  // The MMS and pasture keys for each manure N2O emission
   const splitKeys = [
-    ['manureDirectN2O', 'manureMMSDirectN2O', 'manurePastureDirectN2O'],
+    ['manureMMSDirectN2O', 'manurePastureDirectN2O'],
     [
-      'manureAtmosphericDepositionN2O',
       'manureMMSAtmosphericDepositionN2O',
       'manurePastureAtmosphericDepositionN2O',
     ],
-    [
-      'manureLeachingRunoffN2O',
-      'manureMMSLeachingRunoffN2O',
-      'manurePastureLeachingRunoffN2O',
-    ],
+    ['manureMMSLeachingRunoffN2O', 'manurePastureLeachingRunoffN2O'],
   ] as const;
-  const deprecatedKeys = new Set<string>(
-    splitKeys.map(([combined]) => combined),
-  );
   const totalKeys = new Set([
     'total',
     'totalCO2',
@@ -129,10 +121,10 @@ describe('manure N2O split into manure management systems and pasture', () => {
     return result.emissions;
   };
 
-  /** The sum of every emission key on scope 1 that counts towards the totals */
-  const sumOfCountedKeys = (scope1: object, gas?: string) =>
+  /** The sum of every emission key on scope 1 */
+  const sumOfEmissionKeys = (scope1: object, gas?: string) =>
     Object.entries(scope1)
-      .filter(([key]) => !totalKeys.has(key) && !deprecatedKeys.has(key))
+      .filter(([key]) => !totalKeys.has(key))
       .map(([, value]) => value as { gas: string; amountTonnesCO2e: number })
       .filter((value) => gas === undefined || value.gas === gas)
       .reduce((total, value) => total + value.amountTonnesCO2e, 0);
@@ -140,30 +132,22 @@ describe('manure N2O split into manure management systems and pasture', () => {
   it('reports MMS and pasture emissions separately', () => {
     const { scope1 } = calculate();
 
-    for (const [, mmsKey, pastureKey] of splitKeys) {
+    for (const [mmsKey, pastureKey] of splitKeys) {
       expect(scope1[mmsKey].amountGasKg).toBeGreaterThan(0);
       expect(scope1[pastureKey].amountGasKg).toBeGreaterThan(0);
     }
   });
 
-  it('keeps each combined key, as the sum of its MMS and pasture keys', () => {
-    const { scope1 } = calculate();
-
-    for (const [combinedKey, mmsKey, pastureKey] of splitKeys) {
-      expect(scope1[combinedKey].amountGasKg).toBeCloseTo(
-        scope1[mmsKey].amountGasKg + scope1[pastureKey].amountGasKg,
-        10,
-      );
-    }
-  });
-
-  it('leaves the combined keys out of the scope 1 totals', () => {
+  it('counts every emission key once in the scope 1 totals', () => {
     const { scope1, intermediate } = calculate();
 
     for (const result of [scope1, ...intermediate.map((i) => i.scope1)]) {
-      expect(result.total.tonnesCO2e).toBeCloseTo(sumOfCountedKeys(result), 10);
+      expect(result.total.tonnesCO2e).toBeCloseTo(
+        sumOfEmissionKeys(result),
+        10,
+      );
       expect(result.totalN2O.tonnesCO2e).toBeCloseTo(
-        sumOfCountedKeys(result, 'N2O'),
+        sumOfEmissionKeys(result, 'N2O'),
         10,
       );
     }

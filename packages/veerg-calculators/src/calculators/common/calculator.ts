@@ -44,20 +44,6 @@ type Scope1WithoutLULUCF<KS1 extends string> = Record<
 const lulucfKeys = new Set<string>(Object.keys(LULUCFOutputSchema.shape));
 
 /**
- * The keys a scope output schema marks as deprecated. These have been replaced by other keys
- * that carry the same emissions (e.g. a combined manure N2O key split into its MMS and pasture
- * parts). They're still reported for backwards compatibility, but left out of every total so
- * those emissions aren't counted twice.
- */
-export function deprecatedKeys(shape: Record<string, z.ZodType>) {
-  return new Set<string>(
-    entriesFromObject(shape)
-      .filter(([, schema]) => schema.meta()?.deprecated)
-      .map(([key]) => key),
-  );
-}
-
-/**
  * Narrows a `[key, schema]` entry off a scope1 output shape to exclude LULUCF keys, so
  * `entriesFromObject(...).filter(isNotLulucfKey)` gives back an array TS can rebuild into
  * exactly the `Scope1WithoutLULUCF<KS1>` shape - no cast needed, same as the `isN2O`/`isCH4`
@@ -255,10 +241,6 @@ export const createCalculator =
       Record<Exclude<KS1, keyof LULUCFOutput>, z.ZodType>
     >(entriesFromObject(outputSchema.scope1.shape).filter(isNotLulucfKey));
 
-    const scope1KeysExcludedFromTotals = deprecatedKeys(
-      outputSchema.scope1.shape,
-    );
-
     const merged = mergeScopeOutputs(activityResults, {
       scope1: { shape: scope1ShapeWithoutLulucf },
       scope2: outputSchema.scope2,
@@ -269,10 +251,7 @@ export const createCalculator =
     // intensity calculations. Only the final serialise step turns them into plain numbers.
     // LULUCF is not part of scope 1, so the enterprise ledger (and its scope 1 totals) is built
     // without it, and LULUCF is added to the net total separately.
-    const enterprise = buildCalculatorLedger(
-      merged,
-      scope1KeysExcludedFromTotals,
-    );
+    const enterprise = buildCalculatorLedger(merged);
     const lulucfTotal = sumCO2e(
       entriesFromObject(lulucf)
         .filter(([key]) => !lulucfKeysExcludedFromTotal.has(key))
@@ -283,7 +262,7 @@ export const createCalculator =
 
     const activityLedgers = activityResults.map((activity) => ({
       meta: activity.meta,
-      ledger: buildCalculatorLedger(activity, scope1KeysExcludedFromTotals),
+      ledger: buildCalculatorLedger(activity),
       outputs: activity.outputs,
     }));
 

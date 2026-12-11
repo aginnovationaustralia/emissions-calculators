@@ -212,9 +212,7 @@ export function calculateMassOfNitrogenAppliedToSoilsForPoultry(
 /**
  * Calculate emissions from poultry manure management (4.6).
  *
- * Each manure N2O emission is reported both split into manure management systems (MMS) and
- * pasture, and as the combined total of the two. The combined keys are kept for backwards
- * compatibility, so summing every key double counts the manure N2O.
+ * Each manure N2O emission is split into manure management systems (MMS) and pasture.
  */
 export function calculate46PoultryManureManagement(
   manureInput: PoultryFlockLivestockInputTransformed,
@@ -247,9 +245,5 @@ export function calculate46PoultryManureManagement(
     manurePastureAtmosphericDepositionN2O: atmosphericDeposition.pasture,
     manureMMSLeachingRunoffN2O: leachingRunoff.mms,
     manurePastureLeachingRunoffN2O: leachingRunoff.pasture,
-
-    manureDirectN2O: combined(direct, 'EN2O,dir'),
-    manureAtmosphericDepositionN2O: combined(atmosphericDeposition, 'EN2O,ad'),
-    manureLeachingRunoffN2O: combined(leachingRunoff, 'EN2O,leach'),
   };
 }

@@ -286,20 +286,14 @@ describe('calculateAllModules crop residues (6.1, 6.3, 6.4)', () => {
 });
 
 describe('calculateAllModules poultry manure N2O', () => {
-  // Each combined (deprecated) key, and the MMS and pasture keys that replace it
+  // The MMS and pasture keys for each poultry manure N2O emission
   const splitKeys = [
+    ['manureMMSDirectPoultryN2O', 'manurePastureDirectPoultryN2O'],
     [
-      'manureDirectPoultryN2O',
-      'manureMMSDirectPoultryN2O',
-      'manurePastureDirectPoultryN2O',
-    ],
-    [
-      'manureAtmosphericDepositionPoultryN2O',
       'manureMMSAtmosphericDepositionPoultryN2O',
       'manurePastureAtmosphericDepositionPoultryN2O',
     ],
     [
-      'manureLeachingRunoffPoultryN2O',
       'manureMMSLeachingRunoffPoultryN2O',
       'manurePastureLeachingRunoffPoultryN2O',
     ],
@@ -347,20 +341,9 @@ describe('calculateAllModules poultry manure N2O', () => {
   it('reports MMS and pasture separately', () => {
     const { scope1 } = calculate();
 
-    for (const [, mms, pasture] of splitKeys) {
+    for (const [mms, pasture] of splitKeys) {
       expect(scope1[mms].amountGasKg).toBeGreaterThan(0);
       expect(scope1[pasture].amountGasKg).toBeGreaterThan(0);
-    }
-  });
-
-  it('keeps each combined key as the sum of its MMS and pasture keys', () => {
-    const { scope1 } = calculate();
-
-    for (const [combined, mms, pasture] of splitKeys) {
-      expect(scope1[combined].amountGasKg).toBeCloseTo(
-        scope1[mms].amountGasKg + scope1[pasture].amountGasKg,
-        6,
-      );
     }
   });
 
@@ -369,7 +352,7 @@ describe('calculateAllModules poultry manure N2O', () => {
 
     // Poultry manure is the only source of N2O here, so it's the whole N2O total
     const splitTonnes = splitKeys
-      .flatMap(([, mms, pasture]) => [mms, pasture])
+      .flat()
       .reduce((total, key) => total + scope1[key].amountTonnesCO2e, 0);
     expect(scope1.totalN2O.tonnesCO2e).toBeCloseTo(splitTonnes, 6);
     expect(scope1.total.tonnesCO2e).toBeCloseTo(

@@ -1,4 +1,3 @@
-import { combinedManureN2OKey } from '@/calculators/Poultry/types/scope1.output';
 import { Scope1TotalsSchema } from '@/calculators/types/scope1.output';
 import { LULUCFOutputSchema } from '@/modules/lulucf/output';
 import { outputKey } from '@/tools/zod';
@@ -64,21 +63,6 @@ export const AllModulesScope1OutputSchema = LULUCFOutputSchema.safeExtend({
   ),
   manurePastureLeachingRunoffPoultryN2O: outputKey(
     OUTPUTDESCRIPTIONS.manurePastureLeachingRunoffN2O,
-  ),
-  manureDirectPoultryN2O: combinedManureN2OKey(
-    OUTPUTDESCRIPTIONS.manureDirectN2O,
-    'manureMMSDirectPoultryN2O',
-    'manurePastureDirectPoultryN2O',
-  ),
-  manureAtmosphericDepositionPoultryN2O: combinedManureN2OKey(
-    OUTPUTDESCRIPTIONS.manureAtmosphericDepositionN2O,
-    'manureMMSAtmosphericDepositionPoultryN2O',
-    'manurePastureAtmosphericDepositionPoultryN2O',
-  ),
-  manureLeachingRunoffPoultryN2O: combinedManureN2OKey(
-    OUTPUTDESCRIPTIONS.manureLeachingRunoffN2O,
-    'manureMMSLeachingRunoffPoultryN2O',
-    'manurePastureLeachingRunoffPoultryN2O',
   ),
   entericOtherLivestockCH4: outputKey(OUTPUTDESCRIPTIONS.entericCH4),
   manureManagementOtherLivestockCH4: outputKey(
