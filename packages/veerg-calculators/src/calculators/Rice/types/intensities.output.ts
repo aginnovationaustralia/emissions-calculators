@@ -9,6 +9,9 @@ export const RiceIntensitiesOutputSchema = z.object({
   riceIncludingLULUCF: outputValue(
     'Rice emissions intensity including LULUCF, in kg-CO2e/kg rice',
   ),
+  riceExcludingRevegRegen: outputValue(
+    'Rice emissions intensity including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg rice',
+  ),
 });
 
 export type RiceIntensitiesOutput = z.infer<typeof RiceIntensitiesOutputSchema>;

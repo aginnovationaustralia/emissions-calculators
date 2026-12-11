@@ -8,6 +8,7 @@ import {
   grainWheat,
   wheatCropKey,
 } from '@/test/Grains/grains.data';
+import { extractMassAsNumber } from '@/tools/extract';
 import { sumOfValuesInKgCO2e } from '@/tools/gwp';
 import { nv } from '@/tools/inputs';
 import { tonnesToKg } from '@/tools/unit-conversion';
@@ -354,37 +355,101 @@ describe('Cropping Calculator', () => {
     });
   });
 
-  describe('LULUCF activities with transferred carbon credits', () => {
-    const revegetation: NonNullable<LULUCFInput['activities']>[number] = {
-      type: 'revegetationByPlanting',
-      carbonMassInTreesCurrentYearTonnesPerHectare: nv(50),
-      carbonMassInTreesPreviousYearTonnesPerHectare: nv(10),
-      carbonMassInDebrisCurrentYearTonnesPerHectare: nv(20),
-      carbonMassInDebrisPreviousYearTonnesPerHectare: nv(5),
-      activityAreaHectares: nv(10),
-      burns: [
-        {
-          date: '2025-06-01',
-          fireType: 'plannedBurn',
-          areaBurntHectares: nv(1),
-          massCH4TonnesPerHectare: nv(1),
-          massN2OTonnesPerHectare: nv(2),
-        },
-      ],
-    } as const;
-    const [clearing] = lulucfLandUseInput.activities ?? [];
+  const revegetation: NonNullable<LULUCFInput['activities']>[number] = {
+    type: 'revegetationByPlanting',
+    carbonMassInTreesCurrentYearTonnesPerHectare: nv(50),
+    carbonMassInTreesPreviousYearTonnesPerHectare: nv(10),
+    carbonMassInDebrisCurrentYearTonnesPerHectare: nv(20),
+    carbonMassInDebrisPreviousYearTonnesPerHectare: nv(5),
+    activityAreaHectares: nv(10),
+    burns: [
+      {
+        date: '2025-06-01',
+        fireType: 'plannedBurn',
+        areaBurntHectares: nv(1),
+        massCH4TonnesPerHectare: nv(1),
+        massN2OTonnesPerHectare: nv(2),
+      },
+    ],
+  } as const;
+  const [clearing] = lulucfLandUseInput.activities ?? [];
 
-    const lulucfFor = (activities: LULUCFInput['activities']) =>
-      calculateLULUCF(
-        CroppingInputSchema.parse({
-          ...lulucfCroppingTestInput,
-          landUse: { ...lulucfLandUseInput, activities },
-        }),
+  const croppingInputFor = (activities: LULUCFInput['activities']) =>
+    CroppingInputSchema.parse({
+      ...lulucfCroppingTestInput,
+      landUse: { ...lulucfLandUseInput, activities },
+    });
+  const lulucfFor = (activities: LULUCFInput['activities']) =>
+    calculateLULUCF(croppingInputFor(activities), testContext('Cropping'));
+  const totalKg = (values: Parameters<typeof sumOfValuesInKgCO2e>[0]) =>
+    sumOfValuesInKgCO2e(values).toNumber();
+
+  describe('LULUCF intensities excluding plantings and regeneration (CRF 10.3)', () => {
+    const regeneration: NonNullable<LULUCFInput['activities']>[number] = {
+      ...revegetation,
+      type: 'humanInducedNaturalRegeneration',
+    };
+
+    it('is the intensities total of the other activities', () => {
+      const clearingOnly = lulucfFor([clearing]);
+      const withPlantings = lulucfFor([clearing, revegetation, regeneration]);
+
+      // The plantings and regeneration change the intensities total...
+      expect(totalKg(withPlantings.intensities)).not.toBeCloseTo(
+        totalKg(clearingOnly.intensities),
+      );
+      // ...but not the total excluding them, which matches the clearing alone
+      expect(
+        extractMassAsNumber(withPlantings.intensitiesTotalExcludingRevegRegen),
+      ).toBeCloseTo(totalKg(clearingOnly.intensities));
+      expect(
+        extractMassAsNumber(clearingOnly.intensitiesTotalExcludingRevegRegen),
+      ).toBeCloseTo(totalKg(clearingOnly.intensities));
+    });
+
+    it('is reported under lulucf.intensities, and used for the crop intensity', () => {
+      const result = calculateCropping(
+        croppingInputFor([clearing, revegetation, regeneration]),
         testContext('Cropping'),
       );
-    const totalKg = (values: Parameters<typeof sumOfValuesInKgCO2e>[0]) =>
-      sumOfValuesInKgCO2e(values).toNumber();
+      const { intensities, lulucf } = result;
+      const harvestedKg = intensities.totalCropKilograms.value;
+      const toKg = (tonnes: number) => tonnesToKg(tonnes).toNumber();
+      const netExcludingLulucfKg =
+        toKg(result.net.total.tonnesCO2e) -
+        toKg(lulucf.emissions.total.tonnesCO2e);
 
+      expect(
+        lulucf.intensities.totalExcludingRevegRegen.tonnesCO2e,
+      ).toBeCloseTo(
+        extractMassAsNumber(
+          lulucfFor([clearing]).intensitiesTotalExcludingRevegRegen,
+        ) / 1000,
+      );
+      expect(intensities.cropIntensityExcludingRevegRegen.value).toBeCloseTo(
+        (netExcludingLulucfKg +
+          toKg(lulucf.intensities.totalExcludingRevegRegen.tonnesCO2e)) /
+          harvestedKg,
+      );
+      // The plantings remove carbon, so leaving them out gives a higher intensity
+      expect(
+        intensities.cropIntensityExcludingRevegRegen.value,
+      ).toBeGreaterThan(intensities.cropIntensityIncludingLULUCF.value);
+    });
+
+    it('leaves out transferred plantings in both totals', () => {
+      const result = lulucfFor([
+        clearing,
+        { ...revegetation, carbonCreditStatus: 'Transferred' },
+      ]);
+
+      expect(
+        extractMassAsNumber(result.intensitiesTotalExcludingRevegRegen),
+      ).toBeCloseTo(totalKg(result.intensities));
+    });
+  });
+
+  describe('LULUCF activities with transferred carbon credits', () => {
     it('includes transferred activities in emissions but not intensities', () => {
       const clearingOnly = lulucfFor([clearing]);
       const withTransferred = lulucfFor([
@@ -522,7 +587,11 @@ describe('Cropping Calculator', () => {
     });
 
     it('calculates the LULUCF intensities total correctly, excluding harvested wood products', () => {
-      const { total, ...lulucfIncludedInTotal } = emissions.lulucf.intensities;
+      const {
+        total,
+        totalExcludingRevegRegen: _excludingRevegRegen,
+        ...lulucfIncludedInTotal
+      } = emissions.lulucf.intensities;
       const sumOfKeys = Object.values(lulucfIncludedInTotal).reduce(
         (acc, curr) => acc + curr.amountTonnesCO2e,
         0,

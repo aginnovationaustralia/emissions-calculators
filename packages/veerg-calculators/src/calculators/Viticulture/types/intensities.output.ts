@@ -11,6 +11,9 @@ export const ViticultureIntensitiesOutputSchema = z.object({
   grapesIncludingLULUCF: outputValue(
     'Grapes emissions intensity including LULUCF, in kg-CO2e/kg grapes.',
   ),
+  grapesExcludingRevegRegen: outputValue(
+    'Grapes emissions intensity including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg grapes.',
+  ),
 });
 
 export type ViticultureIntensitiesOutput = z.infer<

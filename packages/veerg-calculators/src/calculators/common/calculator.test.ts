@@ -7,7 +7,10 @@ import { calculateElectricityScope2 } from '@/modules/scope2/14-electricity';
 import { calculateElectricityScope3 } from '@/modules/scope3/15.11-electricity';
 import { Container, root } from '@/tools/containers';
 import { nv } from '@/tools/inputs';
-import { generateIntensity } from '@/tools/intensity';
+import {
+  generateIntensity,
+  netEmissionsForIntensities,
+} from '@/tools/intensity';
 import { zeroMassDryMatter } from '@/tools/sentinels';
 import { sum } from '@/tools/sum';
 import { mass, Mass } from '@/tools/units';
@@ -58,6 +61,7 @@ const kg = <G extends Gas>(gas: G, amount: number, name: string) =>
     savannaFireBiomassBurningCO2e         0.5
     everything else                       0
   LULUCF intensities total: 1.4
+  LULUCF intensities total excluding plantings and regeneration: 2.0 (as if they removed 0.6)
 
   harvestedWoodProductsCO2  -2.0  (reported, but left out of every total)
 */
@@ -134,11 +138,7 @@ const lulucf: LULUCFResult = {
       0,
       'biomassBurningLandClearingN2O',
     ),
-    landClearingAdjustmentCO2e: kg(
-      'CO2e',
-      0,
-      'landClearingAdjustmentCO2e',
-    ),
+    landClearingAdjustmentCO2e: kg('CO2e', 0, 'landClearingAdjustmentCO2e'),
     perennialWoodyCropsRotationCO2: kg(
       'CO2',
       0,
@@ -155,6 +155,11 @@ const lulucf: LULUCFResult = {
       'perennialWoodyCropsRotationBurningN2O',
     ),
   },
+  intensitiesTotalExcludingRevegRegen: kg(
+    'CO2e',
+    2000,
+    'intensitiesTotalExcludingRevegRegen',
+  ),
   harvestedWoodProductsCO2: kg('CO2', -2000, 'harvestedWoodProductsCO2'),
 };
 
@@ -167,6 +172,7 @@ const lulucfEmissionsKeys = Object.keys(LULUCFEmissionsOutputSchema.shape);
 const lulucfIntensitiesKeys = Object.keys(LULUCFIntensitiesOutputSchema.shape);
 const LULUCF_TOTAL_TONNES = 0.3;
 const LULUCF_INTENSITIES_TOTAL_TONNES = 1.4;
+const LULUCF_INTENSITIES_EXCLUDING_REVEG_REGEN_TONNES = 2.0;
 
 // Two activities, each with 3 t of scope 1 CO2 and half of the enterprise's electricity:
 // scope 1 = 6 t, scope 2 = 2 t, scope 3 = 1 t
@@ -190,6 +196,7 @@ const TestOutputSchema = z.object({
   intensities: z.object({
     intensityIncludingLULUCF: IntensitySchema,
     intensityExcludingLULUCF: IntensitySchema,
+    intensityExcludingRevegRegen: IntensitySchema,
   }),
   intermediate: z.array(
     z.object({ intensities: z.object({ intensity: IntensitySchema }) }),
@@ -204,19 +211,29 @@ const getSingleIntensities = (netEmissions: Container<Mass<'CO2e'>>) => ({
 const getTotalIntensities = (
   netTotalEmissions: Container<Mass<'CO2e'>>,
   netLulucf: Container<Mass<'CO2e'>>,
+  netLulucfExcludingRevegRegen: Container<Mass<'CO2e'>>,
   activities: unknown[],
 ) => {
   const totalProduced = sum(
     activities.map(() => produced()),
     zeroMassDryMatter,
   );
+  const net = netEmissionsForIntensities(
+    netTotalEmissions,
+    netLulucf,
+    netLulucfExcludingRevegRegen,
+  );
   return {
     intensityIncludingLULUCF: generateIntensity(
-      netTotalEmissions,
+      net.includingLULUCF,
       totalProduced,
     ),
     intensityExcludingLULUCF: generateIntensity(
-      netTotalEmissions.minus(netLulucf),
+      net.excludingLULUCF,
+      totalProduced,
+    ),
+    intensityExcludingRevegRegen: generateIntensity(
+      net.excludingRevegRegen,
       totalProduced,
     ),
   };
@@ -334,6 +351,14 @@ describe('createCalculator LULUCF reporting', () => {
         LULUCF_INTENSITIES_TOTAL_TONNES,
       );
     });
+
+    it('reports the intensities total excluding plantings and regeneration', () => {
+      const { lulucf } = calculate();
+
+      expect(
+        lulucf.intensities.totalExcludingRevegRegen.tonnesCO2e,
+      ).toBeCloseTo(LULUCF_INTENSITIES_EXCLUDING_REVEG_REGEN_TONNES);
+    });
   });
 
   describe('net', () => {
@@ -367,6 +392,16 @@ describe('createCalculator LULUCF reporting', () => {
       // 9 t of scope 1, 2 and 3 / 2000 kg produced
       expect(intensities.intensityExcludingLULUCF.value).toBeCloseTo(
         ((6 + 2 + 1) * 1000) / totalProducedKg,
+      );
+    });
+
+    it('excluding plantings and regeneration uses scopes 1, 2 and 3 and the LULUCF intensities total without them', () => {
+      const { intensities } = calculate();
+
+      // 11 t / 2000 kg produced
+      expect(intensities.intensityExcludingRevegRegen.value).toBeCloseTo(
+        ((6 + 2 + 1 + LULUCF_INTENSITIES_EXCLUDING_REVEG_REGEN_TONNES) * 1000) /
+          totalProducedKg,
       );
     });
 

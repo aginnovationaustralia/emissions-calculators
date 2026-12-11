@@ -37,7 +37,10 @@ import { IntermediateScope1, IntermediateScope23 } from '@/tools/calculators';
 import { selectConstant } from '@/tools/constants';
 import { Container, num, NumberContainer } from '@/tools/containers';
 import { exposeMassValue, extractMassAsNumber } from '@/tools/extract';
-import { generateIntensity } from '@/tools/intensity';
+import {
+  generateIntensity,
+  netEmissionsForIntensities,
+} from '@/tools/intensity';
 import {
   daysInYear,
   zeroMassCrudeProtein,
@@ -268,6 +271,7 @@ export function getSingleIntensities(
 export function getTotalIntensities(
   netTotalEmissions: Container<Mass<'CO2e'>>,
   netLulucf: Container<Mass<'CO2e'>>,
+  netLulucfExcludingRevegRegen: Container<Mass<'CO2e'>>,
   flocks: SheepFlockInputTransformed[],
   context: ExecutionContext<ConstantsForSheepCalculator>,
   input: Pick<SheepInputTransformed, 'isFebruaryInLeapYear'>,
@@ -297,25 +301,37 @@ export function getTotalIntensities(
   );
   const meat = num(meatAllocation);
   const wool = num(woolAllocation);
-  const netEmissionsExcludingLulucf = netTotalEmissions.minus(netLulucf);
+  const net = netEmissionsForIntensities(
+    netTotalEmissions,
+    netLulucf,
+    netLulucfExcludingRevegRegen,
+  );
 
   return {
     liveweightProducedKilograms: exposeMassValue(liveweightProduced),
     liveweightIntensityExcludingLULUCF: generateIntensity(
-      netEmissionsExcludingLulucf.multiply(meat),
+      net.excludingLULUCF.multiply(meat),
       liveweightProduced,
     ),
     liveweightIntensityIncludingLULUCF: generateIntensity(
-      netTotalEmissions.multiply(meat),
+      net.includingLULUCF.multiply(meat),
+      liveweightProduced,
+    ),
+    liveweightIntensityExcludingRevegRegen: generateIntensity(
+      net.excludingRevegRegen.multiply(meat),
       liveweightProduced,
     ),
     woolProducedKilograms: exposeMassValue(greasyWoolProduced),
     woolIntensityExcludingLULUCF: generateIntensity(
-      netEmissionsExcludingLulucf.multiply(wool),
+      net.excludingLULUCF.multiply(wool),
       greasyWoolProduced,
     ),
     woolIntensityIncludingLULUCF: generateIntensity(
-      netTotalEmissions.multiply(wool),
+      net.includingLULUCF.multiply(wool),
+      greasyWoolProduced,
+    ),
+    woolIntensityExcludingRevegRegen: generateIntensity(
+      net.excludingRevegRegen.multiply(wool),
       greasyWoolProduced,
     ),
   };

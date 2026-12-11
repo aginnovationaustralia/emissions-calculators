@@ -9,6 +9,9 @@ export const OtherLivestockIntensitiesOutputSchema = z.object({
   liveweightIntensityIncludingLULUCF: outputValue(
     'Other livestock liveweight emissions intensity including LULUCF, in kg-CO2e/kg liveweight',
   ),
+  liveweightIntensityExcludingRevegRegen: outputValue(
+    'Other livestock liveweight emissions intensity including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg liveweight',
+  ),
 });
 
 export type OtherLivestockIntensitiesOutput = z.infer<

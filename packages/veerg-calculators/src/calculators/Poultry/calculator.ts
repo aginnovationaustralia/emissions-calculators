@@ -13,7 +13,10 @@ import { calculateOtherPurchasedGoodsAndServicesEmissions } from '@/modules/scop
 import { IntermediateScope1, IntermediateScope23 } from '@/tools/calculators';
 import { Container, num, relabelMass } from '@/tools/containers';
 import { exposeMassValue } from '@/tools/extract';
-import { generateIntensity } from '@/tools/intensity';
+import {
+  generateIntensity,
+  netEmissionsForIntensities,
+} from '@/tools/intensity';
 import { zeroMassEggs, zeroMassLiveweight } from '@/tools/sentinels';
 import { sum } from '@/tools/sum';
 import { Mass } from '@/tools/units';
@@ -75,6 +78,7 @@ export function getSingleIntensities(
 export function getTotalIntensities(
   netTotalEmissions: Container<Mass<'CO2e'>>,
   netLulucf: Container<Mass<'CO2e'>>,
+  netLulucfExcludingRevegRegen: Container<Mass<'CO2e'>>,
   flocks: PoultryFlockInputTransformed[],
 ): PoultryIntensitiesOutput {
   const eggsProduced = sum(
@@ -90,25 +94,37 @@ export function getTotalIntensities(
     liveweightProduced,
     eggsProduced,
   );
-  const netEmissionsExcludingLulucf = netTotalEmissions.minus(netLulucf);
+  const net = netEmissionsForIntensities(
+    netTotalEmissions,
+    netLulucf,
+    netLulucfExcludingRevegRegen,
+  );
 
   return {
     liveweightProducedKilograms: exposeMassValue(liveweightProduced),
     liveweightIntensityExcludingLULUCF: generateIntensity(
-      netEmissionsExcludingLulucf.multiply(meatAllocation),
+      net.excludingLULUCF.multiply(meatAllocation),
       liveweightProduced,
     ),
     liveweightIntensityIncludingLULUCF: generateIntensity(
-      netTotalEmissions.multiply(meatAllocation),
+      net.includingLULUCF.multiply(meatAllocation),
+      liveweightProduced,
+    ),
+    liveweightIntensityExcludingRevegRegen: generateIntensity(
+      net.excludingRevegRegen.multiply(meatAllocation),
       liveweightProduced,
     ),
     eggsProducedKilograms: exposeMassValue(eggsProduced),
     eggsIntensityExcludingLULUCF: generateIntensity(
-      netEmissionsExcludingLulucf.multiply(eggAllocation),
+      net.excludingLULUCF.multiply(eggAllocation),
       eggsProduced,
     ),
     eggsIntensityIncludingLULUCF: generateIntensity(
-      netTotalEmissions.multiply(eggAllocation),
+      net.includingLULUCF.multiply(eggAllocation),
+      eggsProduced,
+    ),
+    eggsIntensityExcludingRevegRegen: generateIntensity(
+      net.excludingRevegRegen.multiply(eggAllocation),
       eggsProduced,
     ),
   };

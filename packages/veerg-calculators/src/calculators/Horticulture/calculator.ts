@@ -26,7 +26,10 @@ import { calculateOtherPurchasedGoodsAndServicesEmissions } from '@/modules/scop
 import { IntermediateScope1 } from '@/tools/calculators';
 import { Container } from '@/tools/containers';
 import { exposeMassValue } from '@/tools/extract';
-import { generateIntensity } from '@/tools/intensity';
+import {
+  generateIntensity,
+  netEmissionsForIntensities,
+} from '@/tools/intensity';
 import { zeroMassDryMatter } from '@/tools/sentinels';
 import { sum } from '@/tools/sum';
 import { Mass } from '@/tools/units';
@@ -53,6 +56,7 @@ function getSingleIntensities(
 function getTotalIntensities(
   netTotalEmissions: Container<Mass<'CO2e'>>,
   netLulucf: Container<Mass<'CO2e'>>,
+  netLulucfExcludingRevegRegen: Container<Mass<'CO2e'>>,
   crops: HorticultureCropInputTransformed[],
   context: ExecutionContext<ConstantsForHorticultureCalculator>,
 ) {
@@ -61,12 +65,19 @@ function getTotalIntensities(
     zeroMassDryMatter,
   );
 
+  const net = netEmissionsForIntensities(
+    netTotalEmissions,
+    netLulucf,
+    netLulucfExcludingRevegRegen,
+  );
+
   return {
-    cropExcludingLULUCF: generateIntensity(
-      netTotalEmissions.minus(netLulucf),
+    cropExcludingLULUCF: generateIntensity(net.excludingLULUCF, totalCrop),
+    cropIncludingLULUCF: generateIntensity(net.includingLULUCF, totalCrop),
+    cropExcludingRevegRegen: generateIntensity(
+      net.excludingRevegRegen,
       totalCrop,
     ),
-    cropIncludingLULUCF: generateIntensity(netTotalEmissions, totalCrop),
     totalCropKilograms: exposeMassValue(totalCrop),
   };
 }

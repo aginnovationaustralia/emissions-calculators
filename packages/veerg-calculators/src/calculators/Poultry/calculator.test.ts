@@ -20,7 +20,9 @@ const co2e = (kg: number) => root(mass('CO2e', kg));
 describe('getTotalIntensities', () => {
   it('allocates emissions between meat and eggs by mass', () => {
     // 300kg liveweight and 100kg eggs: 75% of emissions to meat, 25% to eggs
-    const result = getTotalIntensities(co2e(10_000), co2e(-2_000), [
+    // LULUCF is -2000kg, of which plantings and regeneration are -1500kg, so the net total
+    // excluding plantings and regeneration is 10000 + 2000 - 500 = 11500kg
+    const result = getTotalIntensities(co2e(10_000), co2e(-2_000), co2e(-500), [
       flock(200, 40),
       flock(100, 60),
     ]);
@@ -39,13 +41,23 @@ describe('getTotalIntensities', () => {
     expect(result.eggsIntensityExcludingLULUCF.value).toBeCloseTo(
       (12_000 * 0.25) / 100,
     );
+    expect(result.liveweightIntensityExcludingRevegRegen.value).toBeCloseTo(
+      (11_500 * 0.75) / 300,
+    );
+    expect(result.eggsIntensityExcludingRevegRegen.value).toBeCloseTo(
+      (11_500 * 0.25) / 100,
+    );
   });
 
   it('gives zero intensities when nothing was produced', () => {
-    const result = getTotalIntensities(co2e(10_000), co2e(0), [flock(0, 0)]);
+    const result = getTotalIntensities(co2e(10_000), co2e(0), co2e(0), [
+      flock(0, 0),
+    ]);
 
     expect(result.liveweightIntensityIncludingLULUCF.value).toBe(0);
     expect(result.eggsIntensityIncludingLULUCF.value).toBe(0);
+    expect(result.liveweightIntensityExcludingRevegRegen.value).toBe(0);
+    expect(result.eggsIntensityExcludingRevegRegen.value).toBe(0);
   });
 });
 

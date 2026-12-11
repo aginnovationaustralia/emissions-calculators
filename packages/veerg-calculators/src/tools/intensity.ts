@@ -23,6 +23,28 @@ export function generateIntensity<S extends Substance>(
 }
 
 /**
+ * The net emissions that the enterprise intensities divide, from the net total (which already
+ * includes the LULUCF intensities total) and the two LULUCF intensities totals:
+ * - including LULUCF: the net total as it is
+ * - excluding LULUCF: the net total without the LULUCF total
+ * - excluding environmental plantings and human-induced regeneration (CRF 10.3): the net total,
+ *   with the LULUCF total replaced by the LULUCF total without those activities
+ */
+export function netEmissionsForIntensities(
+  netTotalEmissions: Container<Mass<'CO2e'>>,
+  netLulucf: Container<Mass<'CO2e'>>,
+  netLulucfExcludingRevegRegen: Container<Mass<'CO2e'>>,
+) {
+  const excludingLULUCF = netTotalEmissions.minus(netLulucf);
+
+  return {
+    includingLULUCF: netTotalEmissions,
+    excludingLULUCF,
+    excludingRevegRegen: excludingLULUCF.plus(netLulucfExcludingRevegRegen),
+  };
+}
+
+/**
  * Emissions intensity in kg CO2e per unit produced, for products counted rather than weighed.
  * See `generateIntensity`.
  */
