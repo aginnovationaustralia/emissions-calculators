@@ -11,7 +11,7 @@ export const CroppingIntensitiesOutputSchema = z.object({
   cropIntensityIncludingLULUCF: outputValue(
     'Cropping emissions intensity including LULUCF, in kg-CO2e/kg crop',
   ),
-  cropIntensityExcludingRevegRegen: outputValue(
+  cropIntensityExcludingRegeneration: outputValue(
     'Cropping emissions intensity including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg crop',
   ),
 });

@@ -181,7 +181,7 @@ export const createCalculator =
     getTotalIntensities: (
       netTotalEmissions: Container<Mass<'CO2e'>>,
       netLulucf: Container<Mass<'CO2e'>>,
-      netLulucfExcludingRevegRegen: Container<Mass<'CO2e'>>,
+      netLulucfExcludingRegeneration: Container<Mass<'CO2e'>>,
       activities: TActivity[],
       context: ExecutionContext<TContext>,
       input: TInput,
@@ -273,7 +273,7 @@ export const createCalculator =
       intensities: getTotalIntensities(
         netTotalForIntensities,
         lulucfTotals.intensities,
-        lulucfTotals.intensitiesExcludingRevegRegen,
+        lulucfTotals.intensitiesExcludingRegeneration,
         activities,
         context,
         input,

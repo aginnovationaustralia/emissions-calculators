@@ -3962,7 +3962,7 @@
                           "additionalProperties": false,
                           "description": "Horticulture emissions intensity including LULUCF, in kg-CO2e/kg crop"
                         },
-                        "cropExcludingRevegRegen": {
+                        "cropExcludingRegeneration": {
                           "type": "object",
                           "properties": {
                             "value": {
@@ -3980,7 +3980,7 @@
                         "totalCropKilograms",
                         "cropExcludingLULUCF",
                         "cropIncludingLULUCF",
-                        "cropExcludingRevegRegen"
+                        "cropExcludingRegeneration"
                       ],
                       "additionalProperties": false
                     }
@@ -17660,7 +17660,7 @@
                 "additionalProperties": false,
                 "description": "Total LULUCF emissions that can be allocated to products for intensities, in tonnes-CO2e"
               },
-              "totalExcludingRevegRegen": {
+              "totalExcludingRegeneration": {
                 "type": "object",
                 "properties": {
                   "tonnesCO2e": {
@@ -17691,7 +17691,7 @@
               "perennialWoodyCropsRotationBurningCH4",
               "perennialWoodyCropsRotationBurningN2O",
               "total",
-              "totalExcludingRevegRegen"
+              "totalExcludingRegeneration"
             ],
             "additionalProperties": false,
             "description": "LULUCF emissions that can be allocated to intensities, following the specific guidance in CRF 10.3 and chapter 16 A2.6. Land clearing emissions in particular must be calculated correctly for allocation to product intensities"

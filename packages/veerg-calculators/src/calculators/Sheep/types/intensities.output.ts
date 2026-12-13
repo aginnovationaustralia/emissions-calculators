@@ -9,7 +9,7 @@ export const SheepIntensitiesOutputSchema = z.object({
   liveweightIntensityIncludingLULUCF: outputValue(
     'Sheep liveweight emissions intensity including LULUCF, in kg-CO2e/kg liveweight',
   ),
-  liveweightIntensityExcludingRevegRegen: outputValue(
+  liveweightIntensityExcludingRegeneration: outputValue(
     'Sheep liveweight emissions intensity including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg liveweight',
   ),
   woolProducedKilograms: outputValue('Greasy wool produced in kg'),
@@ -19,7 +19,7 @@ export const SheepIntensitiesOutputSchema = z.object({
   woolIntensityIncludingLULUCF: outputValue(
     'Sheep wool emissions intensity including LULUCF, in kg-CO2e/kg greasy wool',
   ),
-  woolIntensityExcludingRevegRegen: outputValue(
+  woolIntensityExcludingRegeneration: outputValue(
     'Sheep wool emissions intensity including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg greasy wool',
   ),
 });

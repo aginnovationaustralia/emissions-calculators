@@ -59,7 +59,7 @@ function getSingleIntensities(
 function getTotalIntensities(
   netTotalEmissions: Container<Mass<'CO2e'>>,
   netLulucf: Container<Mass<'CO2e'>>,
-  netLulucfExcludingRevegRegen: Container<Mass<'CO2e'>>,
+  netLulucfExcludingRegeneration: Container<Mass<'CO2e'>>,
   crops: CroppingCropInputTransformed[],
   context: ExecutionContext<ConstantsForCroppingCalculator>,
 ): CroppingIntensitiesOutput {
@@ -71,7 +71,7 @@ function getTotalIntensities(
   const net = netEmissionsForIntensities(
     netTotalEmissions,
     netLulucf,
-    netLulucfExcludingRevegRegen,
+    netLulucfExcludingRegeneration,
   );
 
   return {
@@ -83,8 +83,8 @@ function getTotalIntensities(
       net.includingLULUCF,
       totalCrop,
     ),
-    cropIntensityExcludingRevegRegen: generateIntensity(
-      net.excludingRevegRegen,
+    cropIntensityExcludingRegeneration: generateIntensity(
+      net.excludingRegeneration,
       totalCrop,
     ),
     totalCropKilograms: exposeMassValue(totalCrop),

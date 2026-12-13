@@ -155,10 +155,10 @@ const lulucf: LULUCFResult = {
       'perennialWoodyCropsRotationBurningN2O',
     ),
   },
-  intensitiesTotalExcludingRevegRegen: kg(
+  intensitiesTotalExcludingRegeneration: kg(
     'CO2e',
     2000,
-    'intensitiesTotalExcludingRevegRegen',
+    'intensitiesTotalExcludingRegeneration',
   ),
   harvestedWoodProductsCO2: kg('CO2', -2000, 'harvestedWoodProductsCO2'),
 };
@@ -172,7 +172,7 @@ const lulucfEmissionsKeys = Object.keys(LULUCFEmissionsOutputSchema.shape);
 const lulucfIntensitiesKeys = Object.keys(LULUCFIntensitiesOutputSchema.shape);
 const LULUCF_TOTAL_TONNES = 0.3;
 const LULUCF_INTENSITIES_TOTAL_TONNES = 1.4;
-const LULUCF_INTENSITIES_EXCLUDING_REVEG_REGEN_TONNES = 2.0;
+const LULUCF_INTENSITIES_EXCLUDING_REGENERATION_TONNES = 2.0;
 
 // Two activities, each with 3 t of scope 1 CO2 and half of the enterprise's electricity:
 // scope 1 = 6 t, scope 2 = 2 t, scope 3 = 1 t
@@ -196,7 +196,7 @@ const TestOutputSchema = z.object({
   intensities: z.object({
     intensityIncludingLULUCF: IntensitySchema,
     intensityExcludingLULUCF: IntensitySchema,
-    intensityExcludingRevegRegen: IntensitySchema,
+    intensityExcludingRegeneration: IntensitySchema,
   }),
   intermediate: z.array(
     z.object({ intensities: z.object({ intensity: IntensitySchema }) }),
@@ -211,7 +211,7 @@ const getSingleIntensities = (netEmissions: Container<Mass<'CO2e'>>) => ({
 const getTotalIntensities = (
   netTotalEmissions: Container<Mass<'CO2e'>>,
   netLulucf: Container<Mass<'CO2e'>>,
-  netLulucfExcludingRevegRegen: Container<Mass<'CO2e'>>,
+  netLulucfExcludingRegeneration: Container<Mass<'CO2e'>>,
   activities: unknown[],
 ) => {
   const totalProduced = sum(
@@ -221,7 +221,7 @@ const getTotalIntensities = (
   const net = netEmissionsForIntensities(
     netTotalEmissions,
     netLulucf,
-    netLulucfExcludingRevegRegen,
+    netLulucfExcludingRegeneration,
   );
   return {
     intensityIncludingLULUCF: generateIntensity(
@@ -232,8 +232,8 @@ const getTotalIntensities = (
       net.excludingLULUCF,
       totalProduced,
     ),
-    intensityExcludingRevegRegen: generateIntensity(
-      net.excludingRevegRegen,
+    intensityExcludingRegeneration: generateIntensity(
+      net.excludingRegeneration,
       totalProduced,
     ),
   };
@@ -356,8 +356,8 @@ describe('createCalculator LULUCF reporting', () => {
       const { lulucf } = calculate();
 
       expect(
-        lulucf.intensities.totalExcludingRevegRegen.tonnesCO2e,
-      ).toBeCloseTo(LULUCF_INTENSITIES_EXCLUDING_REVEG_REGEN_TONNES);
+        lulucf.intensities.totalExcludingRegeneration.tonnesCO2e,
+      ).toBeCloseTo(LULUCF_INTENSITIES_EXCLUDING_REGENERATION_TONNES);
     });
   });
 
@@ -399,8 +399,8 @@ describe('createCalculator LULUCF reporting', () => {
       const { intensities } = calculate();
 
       // 11 t / 2000 kg produced
-      expect(intensities.intensityExcludingRevegRegen.value).toBeCloseTo(
-        ((6 + 2 + 1 + LULUCF_INTENSITIES_EXCLUDING_REVEG_REGEN_TONNES) * 1000) /
+      expect(intensities.intensityExcludingRegeneration.value).toBeCloseTo(
+        ((6 + 2 + 1 + LULUCF_INTENSITIES_EXCLUDING_REGENERATION_TONNES) * 1000) /
           totalProducedKg,
       );
     });

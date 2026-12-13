@@ -3582,7 +3582,7 @@
                           "additionalProperties": false,
                           "description": "Cotton emissions intensity including LULUCF, in kg-CO2e/kg seed cotton."
                         },
-                        "cottonExcludingRevegRegen": {
+                        "cottonExcludingRegeneration": {
                           "type": "object",
                           "properties": {
                             "value": {
@@ -3624,7 +3624,7 @@
                               "additionalProperties": false,
                               "description": "Cotton lint emissions intensity including LULUCF, in kg-CO2e/kg cotton lint."
                             },
-                            "cottonLintExcludingRevegRegen": {
+                            "cottonLintExcludingRegeneration": {
                               "type": "object",
                               "properties": {
                                 "value": {
@@ -3663,7 +3663,7 @@
                               "additionalProperties": false,
                               "description": "Cotton seed emissions intensity including LULUCF, in kg-CO2e/kg cotton seed."
                             },
-                            "cottonSeedExcludingRevegRegen": {
+                            "cottonSeedExcludingRegeneration": {
                               "type": "object",
                               "properties": {
                                 "value": {
@@ -3680,10 +3680,10 @@
                           "required": [
                             "cottonLintExcludingLULUCF",
                             "cottonLintIncludingLULUCF",
-                            "cottonLintExcludingRevegRegen",
+                            "cottonLintExcludingRegeneration",
                             "cottonSeedExcludingLULUCF",
                             "cottonSeedIncludingLULUCF",
-                            "cottonSeedExcludingRevegRegen"
+                            "cottonSeedExcludingRegeneration"
                           ],
                           "additionalProperties": false,
                           "description": "Separate cotton seed and lint intensities based on economic allocation. When post production processes for cotton are included within the system boundary, economic allocation should be used. An allocation of 83% is assumed."
@@ -3717,7 +3717,7 @@
                               "additionalProperties": false,
                               "description": "Cotton lint emissions intensity including LULUCF, in kg-CO2e/kg cotton lint."
                             },
-                            "cottonLintExcludingRevegRegen": {
+                            "cottonLintExcludingRegeneration": {
                               "type": "object",
                               "properties": {
                                 "value": {
@@ -3756,7 +3756,7 @@
                               "additionalProperties": false,
                               "description": "Cotton seed emissions intensity including LULUCF, in kg-CO2e/kg cotton seed."
                             },
-                            "cottonSeedExcludingRevegRegen": {
+                            "cottonSeedExcludingRegeneration": {
                               "type": "object",
                               "properties": {
                                 "value": {
@@ -3773,10 +3773,10 @@
                           "required": [
                             "cottonLintExcludingLULUCF",
                             "cottonLintIncludingLULUCF",
-                            "cottonLintExcludingRevegRegen",
+                            "cottonLintExcludingRegeneration",
                             "cottonSeedExcludingLULUCF",
                             "cottonSeedIncludingLULUCF",
-                            "cottonSeedExcludingRevegRegen"
+                            "cottonSeedExcludingRegeneration"
                           ],
                           "additionalProperties": false,
                           "description": "Separate cotton seed and lint intensities, with allocations based on mass."
@@ -3788,7 +3788,7 @@
                         "cottonSeedHarvestedKilograms",
                         "cottonExcludingLULUCF",
                         "cottonIncludingLULUCF",
-                        "cottonExcludingRevegRegen",
+                        "cottonExcludingRegeneration",
                         "economicIntensities",
                         "massIntensities"
                       ],
@@ -18037,7 +18037,7 @@
                 "additionalProperties": false,
                 "description": "Total LULUCF emissions that can be allocated to products for intensities, in tonnes-CO2e"
               },
-              "totalExcludingRevegRegen": {
+              "totalExcludingRegeneration": {
                 "type": "object",
                 "properties": {
                   "tonnesCO2e": {
@@ -18068,7 +18068,7 @@
               "perennialWoodyCropsRotationBurningCH4",
               "perennialWoodyCropsRotationBurningN2O",
               "total",
-              "totalExcludingRevegRegen"
+              "totalExcludingRegeneration"
             ],
             "additionalProperties": false,
             "description": "LULUCF emissions that can be allocated to intensities, following the specific guidance in CRF 10.3 and chapter 16 A2.6. Land clearing emissions in particular must be calculated correctly for allocation to product intensities"

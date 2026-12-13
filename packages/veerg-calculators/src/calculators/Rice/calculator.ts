@@ -60,7 +60,7 @@ function getSingleIntensities(
 function getTotalIntensities(
   netTotalEmissions: Container<Mass<'CO2e'>>,
   netLulucf: Container<Mass<'CO2e'>>,
-  netLulucfExcludingRevegRegen: Container<Mass<'CO2e'>>,
+  netLulucfExcludingRegeneration: Container<Mass<'CO2e'>>,
   crops: RiceCropInputTransformed[],
 ) {
   const riceHarvested = sum(
@@ -71,14 +71,14 @@ function getTotalIntensities(
   const net = netEmissionsForIntensities(
     netTotalEmissions,
     netLulucf,
-    netLulucfExcludingRevegRegen,
+    netLulucfExcludingRegeneration,
   );
 
   return {
     riceExcludingLULUCF: generateIntensity(net.excludingLULUCF, riceHarvested),
     riceIncludingLULUCF: generateIntensity(net.includingLULUCF, riceHarvested),
-    riceExcludingRevegRegen: generateIntensity(
-      net.excludingRevegRegen,
+    riceExcludingRegeneration: generateIntensity(
+      net.excludingRegeneration,
       riceHarvested,
     ),
     riceHarvestedKilograms: exposeMassValue(riceHarvested),

@@ -11,7 +11,7 @@ export const SugarIntensitiesOutputSchema = z.object({
   sugarCaneIncludingLULUCF: outputValue(
     'Sugar emissions intensity including LULUCF, in kg-CO2e/kg sugarcane',
   ),
-  sugarCaneExcludingRevegRegen: outputValue(
+  sugarCaneExcludingRegeneration: outputValue(
     'Sugar emissions intensity including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg sugarcane',
   ),
 });

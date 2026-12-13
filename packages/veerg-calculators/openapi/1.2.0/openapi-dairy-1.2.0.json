@@ -10168,7 +10168,7 @@
                               "additionalProperties": false,
                               "description": "Dairy liveweight emissions intensity using energy based allocation including LULUCF, in kg-CO2e/kg liveweight"
                             },
-                            "liveweightIntensityExcludingRevegRegen": {
+                            "liveweightIntensityExcludingRegeneration": {
                               "type": "object",
                               "properties": {
                                 "value": {
@@ -10207,7 +10207,7 @@
                               "additionalProperties": false,
                               "description": "Dairy milk emissions intensity using energy based allocation including LULUCF, in kg-CO2e/kg fat and protein corrected milk (FPCM)"
                             },
-                            "milkIntensityExcludingRevegRegen": {
+                            "milkIntensityExcludingRegeneration": {
                               "type": "object",
                               "properties": {
                                 "value": {
@@ -10224,10 +10224,10 @@
                           "required": [
                             "liveweightIntensityExcludingLULUCF",
                             "liveweightIntensityIncludingLULUCF",
-                            "liveweightIntensityExcludingRevegRegen",
+                            "liveweightIntensityExcludingRegeneration",
                             "milkIntensityExcludingLULUCF",
                             "milkIntensityIncludingLULUCF",
-                            "milkIntensityExcludingRevegRegen"
+                            "milkIntensityExcludingRegeneration"
                           ],
                           "additionalProperties": false,
                           "description": "Separate milk and liveweight intensities, with allocations based on energy. This follows the International Dairy Federation method, and is the primary allocation used for dairy intensities."
@@ -10261,7 +10261,7 @@
                               "additionalProperties": false,
                               "description": "Dairy liveweight emissions intensity using mass based allocation including LULUCF, in kg-CO2e/kg liveweight"
                             },
-                            "liveweightIntensityExcludingRevegRegen": {
+                            "liveweightIntensityExcludingRegeneration": {
                               "type": "object",
                               "properties": {
                                 "value": {
@@ -10300,7 +10300,7 @@
                               "additionalProperties": false,
                               "description": "Dairy milk emissions intensity using mass based allocation including LULUCF, in kg-CO2e/kg fat and protein corrected milk (FPCM)"
                             },
-                            "milkIntensityExcludingRevegRegen": {
+                            "milkIntensityExcludingRegeneration": {
                               "type": "object",
                               "properties": {
                                 "value": {
@@ -10317,10 +10317,10 @@
                           "required": [
                             "liveweightIntensityExcludingLULUCF",
                             "liveweightIntensityIncludingLULUCF",
-                            "liveweightIntensityExcludingRevegRegen",
+                            "liveweightIntensityExcludingRegeneration",
                             "milkIntensityExcludingLULUCF",
                             "milkIntensityIncludingLULUCF",
-                            "milkIntensityExcludingRevegRegen"
+                            "milkIntensityExcludingRegeneration"
                           ],
                           "additionalProperties": false,
                           "description": "Separate milk and liveweight intensities, with allocations based on mass. A kg of fat and protein corrected milk and a kg of liveweight are treated as the same amount of product."
@@ -25780,7 +25780,7 @@
                 "additionalProperties": false,
                 "description": "Total LULUCF emissions that can be allocated to products for intensities, in tonnes-CO2e"
               },
-              "totalExcludingRevegRegen": {
+              "totalExcludingRegeneration": {
                 "type": "object",
                 "properties": {
                   "tonnesCO2e": {
@@ -25811,7 +25811,7 @@
               "perennialWoodyCropsRotationBurningCH4",
               "perennialWoodyCropsRotationBurningN2O",
               "total",
-              "totalExcludingRevegRegen"
+              "totalExcludingRegeneration"
             ],
             "additionalProperties": false,
             "description": "LULUCF emissions that can be allocated to intensities, following the specific guidance in CRF 10.3 and chapter 16 A2.6. Land clearing emissions in particular must be calculated correctly for allocation to product intensities"

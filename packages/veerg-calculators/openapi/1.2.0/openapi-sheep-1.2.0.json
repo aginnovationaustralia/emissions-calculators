@@ -4301,7 +4301,7 @@
                           "additionalProperties": false,
                           "description": "Sheep liveweight emissions intensity including LULUCF, in kg-CO2e/kg liveweight"
                         },
-                        "liveweightIntensityExcludingRevegRegen": {
+                        "liveweightIntensityExcludingRegeneration": {
                           "type": "object",
                           "properties": {
                             "value": {
@@ -4353,7 +4353,7 @@
                           "additionalProperties": false,
                           "description": "Sheep wool emissions intensity including LULUCF, in kg-CO2e/kg greasy wool"
                         },
-                        "woolIntensityExcludingRevegRegen": {
+                        "woolIntensityExcludingRegeneration": {
                           "type": "object",
                           "properties": {
                             "value": {
@@ -4371,11 +4371,11 @@
                         "liveweightProducedKilograms",
                         "liveweightIntensityExcludingLULUCF",
                         "liveweightIntensityIncludingLULUCF",
-                        "liveweightIntensityExcludingRevegRegen",
+                        "liveweightIntensityExcludingRegeneration",
                         "woolProducedKilograms",
                         "woolIntensityExcludingLULUCF",
                         "woolIntensityIncludingLULUCF",
-                        "woolIntensityExcludingRevegRegen"
+                        "woolIntensityExcludingRegeneration"
                       ],
                       "additionalProperties": false
                     }
@@ -30191,7 +30191,7 @@
                 "additionalProperties": false,
                 "description": "Total LULUCF emissions that can be allocated to products for intensities, in tonnes-CO2e"
               },
-              "totalExcludingRevegRegen": {
+              "totalExcludingRegeneration": {
                 "type": "object",
                 "properties": {
                   "tonnesCO2e": {
@@ -30222,7 +30222,7 @@
               "perennialWoodyCropsRotationBurningCH4",
               "perennialWoodyCropsRotationBurningN2O",
               "total",
-              "totalExcludingRevegRegen"
+              "totalExcludingRegeneration"
             ],
             "additionalProperties": false,
             "description": "LULUCF emissions that can be allocated to intensities, following the specific guidance in CRF 10.3 and chapter 16 A2.6. Land clearing emissions in particular must be calculated correctly for allocation to product intensities"

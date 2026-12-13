@@ -33,14 +33,14 @@ export function generateIntensity<S extends Substance>(
 export function netEmissionsForIntensities(
   netTotalEmissions: Container<Mass<'CO2e'>>,
   netLulucf: Container<Mass<'CO2e'>>,
-  netLulucfExcludingRevegRegen: Container<Mass<'CO2e'>>,
+  netLulucfExcludingRegeneration: Container<Mass<'CO2e'>>,
 ) {
   const excludingLULUCF = netTotalEmissions.minus(netLulucf);
 
   return {
     includingLULUCF: netTotalEmissions,
     excludingLULUCF,
-    excludingRevegRegen: excludingLULUCF.plus(netLulucfExcludingRevegRegen),
+    excludingRegeneration: excludingLULUCF.plus(netLulucfExcludingRegeneration),
   };
 }
 

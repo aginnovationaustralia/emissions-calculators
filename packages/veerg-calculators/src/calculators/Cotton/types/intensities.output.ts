@@ -8,7 +8,7 @@ const CottonSeedAndLintIntensitiesOutputSchema = z.object({
   cottonLintIncludingLULUCF: outputValue(
     'Cotton lint emissions intensity including LULUCF, in kg-CO2e/kg cotton lint.',
   ),
-  cottonLintExcludingRevegRegen: outputValue(
+  cottonLintExcludingRegeneration: outputValue(
     'Cotton lint emissions intensity including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg cotton lint.',
   ),
 
@@ -18,7 +18,7 @@ const CottonSeedAndLintIntensitiesOutputSchema = z.object({
   cottonSeedIncludingLULUCF: outputValue(
     'Cotton seed emissions intensity including LULUCF, in kg-CO2e/kg cotton seed.',
   ),
-  cottonSeedExcludingRevegRegen: outputValue(
+  cottonSeedExcludingRegeneration: outputValue(
     'Cotton seed emissions intensity including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg cotton seed.',
   ),
 });
@@ -38,7 +38,7 @@ export const CottonIntensitiesOutputSchema = z.object({
   cottonIncludingLULUCF: outputValue(
     'Cotton emissions intensity including LULUCF, in kg-CO2e/kg seed cotton.',
   ),
-  cottonExcludingRevegRegen: outputValue(
+  cottonExcludingRegeneration: outputValue(
     'Cotton emissions intensity including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg seed cotton.',
   ),
 

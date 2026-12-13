@@ -200,7 +200,7 @@ export type LULUCFResult = {
   emissions: IntermediateScope1<LULUCFEmissionsOutput>;
   intensities: IntermediateScope1<LULUCFIntensitiesOutput>;
   /** The total of `intensities`, without environmental plantings and human-induced regeneration */
-  intensitiesTotalExcludingRevegRegen: TypedContainer<Mass<'CO2e'>>;
+  intensitiesTotalExcludingRegeneration: TypedContainer<Mass<'CO2e'>>;
   harvestedWoodProductsCO2: TypedContainer<Mass<'CO2'>>;
 };
 
@@ -216,7 +216,7 @@ export function calculateLULUCF(
   // CRF 10.3 also needs the intensities without environmental plantings and human-induced
   // regeneration. Those only contribute through their activities, so the intensities are
   // calculated again without them, and only the total is kept.
-  const intensitiesTotalExcludingRevegRegen = sumCO2e(
+  const intensitiesTotalExcludingRegeneration = sumCO2e(
     Object.values(
       calculateLulucfIntensities(
         input,
@@ -235,7 +235,7 @@ export function calculateLULUCF(
   return {
     emissions,
     intensities,
-    intensitiesTotalExcludingRevegRegen,
+    intensitiesTotalExcludingRegeneration,
     harvestedWoodProductsCO2,
   };
 }
@@ -245,7 +245,7 @@ export function totalLULUCF(lulucf: LULUCFResult) {
   return {
     emissions: sumCO2e(Object.values(lulucf.emissions)),
     intensities: sumCO2e(Object.values(lulucf.intensities)),
-    intensitiesExcludingRevegRegen: lulucf.intensitiesTotalExcludingRevegRegen,
+    intensitiesExcludingRegeneration: lulucf.intensitiesTotalExcludingRegeneration,
   };
 }
 
@@ -268,9 +268,9 @@ export function sumLULUCF(results: LULUCFResult[], zero: LULUCFResult) {
     (total, result) => ({
       emissions: addContainers(total.emissions, result.emissions),
       intensities: addContainers(total.intensities, result.intensities),
-      intensitiesTotalExcludingRevegRegen:
-        total.intensitiesTotalExcludingRevegRegen.plus(
-          result.intensitiesTotalExcludingRevegRegen,
+      intensitiesTotalExcludingRegeneration:
+        total.intensitiesTotalExcludingRegeneration.plus(
+          result.intensitiesTotalExcludingRegeneration,
         ),
       harvestedWoodProductsCO2: total.harvestedWoodProductsCO2.plus(
         result.harvestedWoodProductsCO2,
@@ -298,7 +298,7 @@ export function serialiseLULUCF(
         emissions: lulucf.intensities,
         totals: {
           total: totals.intensities,
-          totalExcludingRevegRegen: totals.intensitiesExcludingRevegRegen,
+          totalExcludingRegeneration: totals.intensitiesExcludingRegeneration,
         },
       },
       1,

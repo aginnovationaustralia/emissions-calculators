@@ -400,10 +400,10 @@ describe('Cropping Calculator', () => {
       );
       // ...but not the total excluding them, which matches the clearing alone
       expect(
-        extractMassAsNumber(withPlantings.intensitiesTotalExcludingRevegRegen),
+        extractMassAsNumber(withPlantings.intensitiesTotalExcludingRegeneration),
       ).toBeCloseTo(totalKg(clearingOnly.intensities));
       expect(
-        extractMassAsNumber(clearingOnly.intensitiesTotalExcludingRevegRegen),
+        extractMassAsNumber(clearingOnly.intensitiesTotalExcludingRegeneration),
       ).toBeCloseTo(totalKg(clearingOnly.intensities));
     });
 
@@ -420,20 +420,20 @@ describe('Cropping Calculator', () => {
         toKg(lulucf.emissions.total.tonnesCO2e);
 
       expect(
-        lulucf.intensities.totalExcludingRevegRegen.tonnesCO2e,
+        lulucf.intensities.totalExcludingRegeneration.tonnesCO2e,
       ).toBeCloseTo(
         extractMassAsNumber(
-          lulucfFor([clearing]).intensitiesTotalExcludingRevegRegen,
+          lulucfFor([clearing]).intensitiesTotalExcludingRegeneration,
         ) / 1000,
       );
-      expect(intensities.cropIntensityExcludingRevegRegen.value).toBeCloseTo(
+      expect(intensities.cropIntensityExcludingRegeneration.value).toBeCloseTo(
         (netExcludingLulucfKg +
-          toKg(lulucf.intensities.totalExcludingRevegRegen.tonnesCO2e)) /
+          toKg(lulucf.intensities.totalExcludingRegeneration.tonnesCO2e)) /
           harvestedKg,
       );
       // The plantings remove carbon, so leaving them out gives a higher intensity
       expect(
-        intensities.cropIntensityExcludingRevegRegen.value,
+        intensities.cropIntensityExcludingRegeneration.value,
       ).toBeGreaterThan(intensities.cropIntensityIncludingLULUCF.value);
     });
 
@@ -444,7 +444,7 @@ describe('Cropping Calculator', () => {
       ]);
 
       expect(
-        extractMassAsNumber(result.intensitiesTotalExcludingRevegRegen),
+        extractMassAsNumber(result.intensitiesTotalExcludingRegeneration),
       ).toBeCloseTo(totalKg(result.intensities));
     });
   });
@@ -589,7 +589,7 @@ describe('Cropping Calculator', () => {
     it('calculates the LULUCF intensities total correctly, excluding harvested wood products', () => {
       const {
         total,
-        totalExcludingRevegRegen: _excludingRevegRegen,
+        totalExcludingRegeneration: _excludingRegeneration,
         ...lulucfIncludedInTotal
       } = emissions.lulucf.intensities;
       const sumOfKeys = Object.values(lulucfIncludedInTotal).reduce(

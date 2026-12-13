@@ -69,16 +69,16 @@ describe('getTotalIntensities', () => {
   const netTotalEmissionsKgCO2e = 100_000;
   const netLulucfKgCO2e = -20_000;
   // Plantings and regeneration remove 15 t of the 20 t LULUCF removals
-  const netLulucfExcludingRevegRegenKgCO2e = -5_000;
-  const netExcludingRevegRegenKgCO2e =
+  const netLulucfExcludingRegenerationKgCO2e = -5_000;
+  const netExcludingRegenerationKgCO2e =
     netTotalEmissionsKgCO2e -
     netLulucfKgCO2e +
-    netLulucfExcludingRevegRegenKgCO2e;
+    netLulucfExcludingRegenerationKgCO2e;
 
   const result = getTotalIntensities(
     root(mass('CO2e', netTotalEmissionsKgCO2e)),
     root(mass('CO2e', netLulucfKgCO2e)),
-    root(mass('CO2e', netLulucfExcludingRevegRegenKgCO2e)),
+    root(mass('CO2e', netLulucfExcludingRegenerationKgCO2e)),
     [flockA, flockB],
     context,
     input,
@@ -114,8 +114,8 @@ describe('getTotalIntensities', () => {
       ((netTotalEmissionsKgCO2e - netLulucfKgCO2e) * woolAllocation) /
         expectedGreasyWoolKg,
     );
-    expect(result.woolIntensityExcludingRevegRegen.value).toBeCloseTo(
-      (netExcludingRevegRegenKgCO2e * woolAllocation) / expectedGreasyWoolKg,
+    expect(result.woolIntensityExcludingRegeneration.value).toBeCloseTo(
+      (netExcludingRegenerationKgCO2e * woolAllocation) / expectedGreasyWoolKg,
     );
   });
 
@@ -127,8 +127,8 @@ describe('getTotalIntensities', () => {
       ((netTotalEmissionsKgCO2e - netLulucfKgCO2e) * meatAllocation) /
         expectedLiveweightKg,
     );
-    expect(result.liveweightIntensityExcludingRevegRegen.value).toBeCloseTo(
-      (netExcludingRevegRegenKgCO2e * meatAllocation) / expectedLiveweightKg,
+    expect(result.liveweightIntensityExcludingRegeneration.value).toBeCloseTo(
+      (netExcludingRegenerationKgCO2e * meatAllocation) / expectedLiveweightKg,
     );
   });
 });

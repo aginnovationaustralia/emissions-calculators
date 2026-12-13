@@ -446,7 +446,7 @@ function getSingleIntensities(
 function getTotalIntensities(
   netTotalEmissions: Container<Mass<'CO2e'>>,
   netLulucf: Container<Mass<'CO2e'>>,
-  netLulucfExcludingRevegRegen: Container<Mass<'CO2e'>>,
+  netLulucfExcludingRegeneration: Container<Mass<'CO2e'>>,
   herds: DairyHerdInputTransformed[],
   context: ExecutionContext<ConstantsForDairyCalculator>,
 ): DairyIntensitiesOutput {
@@ -472,7 +472,7 @@ function getTotalIntensities(
   const net = netEmissionsForIntensities(
     netTotalEmissions,
     netLulucf,
-    netLulucfExcludingRevegRegen,
+    netLulucfExcludingRegeneration,
   );
 
   const allocatedIntensities = (
@@ -486,8 +486,8 @@ function getTotalIntensities(
       net.includingLULUCF.multiply(allocation.meat),
       liveweightProduced,
     ),
-    liveweightIntensityExcludingRevegRegen: generateIntensity(
-      net.excludingRevegRegen.multiply(allocation.meat),
+    liveweightIntensityExcludingRegeneration: generateIntensity(
+      net.excludingRegeneration.multiply(allocation.meat),
       liveweightProduced,
     ),
     milkIntensityExcludingLULUCF: generateIntensity(
@@ -498,8 +498,8 @@ function getTotalIntensities(
       net.includingLULUCF.multiply(allocation.milk),
       fpcmProduced,
     ),
-    milkIntensityExcludingRevegRegen: generateIntensity(
-      net.excludingRevegRegen.multiply(allocation.milk),
+    milkIntensityExcludingRegeneration: generateIntensity(
+      net.excludingRegeneration.multiply(allocation.milk),
       fpcmProduced,
     ),
   });

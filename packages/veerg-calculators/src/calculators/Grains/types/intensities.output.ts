@@ -11,7 +11,7 @@ export const GrainsIntensitiesOutputSchema = z.object({
   grainsIncludingLULUCF: outputValue(
     'Grains emissions intensity including LULUCF, in kg-CO2e/kg grain',
   ),
-  grainsExcludingRevegRegen: outputValue(
+  grainsExcludingRegeneration: outputValue(
     'Grains emissions intensity including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg grain',
   ),
 });

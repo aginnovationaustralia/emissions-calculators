@@ -57,7 +57,7 @@ function getSingleIntensities(
 function getTotalIntensities(
   netTotalEmissions: Container<Mass<'CO2e'>>,
   netLulucf: Container<Mass<'CO2e'>>,
-  netLulucfExcludingRevegRegen: Container<Mass<'CO2e'>>,
+  netLulucfExcludingRegeneration: Container<Mass<'CO2e'>>,
   crops: GrainsCropInputTransformed[],
   context: ExecutionContext<ConstantsForGrainsCalculator>,
 ) {
@@ -69,14 +69,14 @@ function getTotalIntensities(
   const net = netEmissionsForIntensities(
     netTotalEmissions,
     netLulucf,
-    netLulucfExcludingRevegRegen,
+    netLulucfExcludingRegeneration,
   );
 
   return {
     grainsExcludingLULUCF: generateIntensity(net.excludingLULUCF, totalCrop),
     grainsIncludingLULUCF: generateIntensity(net.includingLULUCF, totalCrop),
-    grainsExcludingRevegRegen: generateIntensity(
-      net.excludingRevegRegen,
+    grainsExcludingRegeneration: generateIntensity(
+      net.excludingRegeneration,
       totalCrop,
     ),
     totalGrainKilograms: exposeMassValue(totalCrop),

@@ -47,7 +47,7 @@ function getSingleIntensities(
 function getTotalIntensities(
   netTotalEmissions: Container<Mass<'CO2e'>>,
   netLulucf: Container<Mass<'CO2e'>>,
-  netLulucfExcludingRevegRegen: Container<Mass<'CO2e'>>,
+  netLulucfExcludingRegeneration: Container<Mass<'CO2e'>>,
   herds: PigsHerdInputTransformed[],
 ): PigsIntensitiesOutput {
   const liveweightProduced = sum(
@@ -58,7 +58,7 @@ function getTotalIntensities(
   const net = netEmissionsForIntensities(
     netTotalEmissions,
     netLulucf,
-    netLulucfExcludingRevegRegen,
+    netLulucfExcludingRegeneration,
   );
 
   return {
@@ -71,8 +71,8 @@ function getTotalIntensities(
       net.includingLULUCF,
       liveweightProduced,
     ),
-    liveweightIntensityExcludingRevegRegen: generateIntensity(
-      net.excludingRevegRegen,
+    liveweightIntensityExcludingRegeneration: generateIntensity(
+      net.excludingRegeneration,
       liveweightProduced,
     ),
   };

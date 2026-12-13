@@ -13,7 +13,7 @@ const DairyAllocatedIntensitiesOutputSchema = (
     liveweightIntensityIncludingLULUCF: outputValue(
       `Dairy liveweight emissions intensity using ${allocation} based allocation including LULUCF, in kg-CO2e/kg liveweight`,
     ),
-    liveweightIntensityExcludingRevegRegen: outputValue(
+    liveweightIntensityExcludingRegeneration: outputValue(
       `Dairy liveweight emissions intensity using ${allocation} based allocation including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg liveweight`,
     ),
 
@@ -23,7 +23,7 @@ const DairyAllocatedIntensitiesOutputSchema = (
     milkIntensityIncludingLULUCF: outputValue(
       `Dairy milk emissions intensity using ${allocation} based allocation including LULUCF, in kg-CO2e/kg fat and protein corrected milk (FPCM)`,
     ),
-    milkIntensityExcludingRevegRegen: outputValue(
+    milkIntensityExcludingRegeneration: outputValue(
       `Dairy milk emissions intensity using ${allocation} based allocation including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg fat and protein corrected milk (FPCM)`,
     ),
   });

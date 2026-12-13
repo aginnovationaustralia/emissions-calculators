@@ -41,10 +41,10 @@ describe('getTotalIntensities', () => {
     expect(result.eggsIntensityExcludingLULUCF.value).toBeCloseTo(
       (12_000 * 0.25) / 100,
     );
-    expect(result.liveweightIntensityExcludingRevegRegen.value).toBeCloseTo(
+    expect(result.liveweightIntensityExcludingRegeneration.value).toBeCloseTo(
       (11_500 * 0.75) / 300,
     );
-    expect(result.eggsIntensityExcludingRevegRegen.value).toBeCloseTo(
+    expect(result.eggsIntensityExcludingRegeneration.value).toBeCloseTo(
       (11_500 * 0.25) / 100,
     );
   });
@@ -56,8 +56,8 @@ describe('getTotalIntensities', () => {
 
     expect(result.liveweightIntensityIncludingLULUCF.value).toBe(0);
     expect(result.eggsIntensityIncludingLULUCF.value).toBe(0);
-    expect(result.liveweightIntensityExcludingRevegRegen.value).toBe(0);
-    expect(result.eggsIntensityExcludingRevegRegen.value).toBe(0);
+    expect(result.liveweightIntensityExcludingRegeneration.value).toBe(0);
+    expect(result.eggsIntensityExcludingRegeneration.value).toBe(0);
   });
 });
 

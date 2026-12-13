@@ -9,7 +9,7 @@ export const PoultryIntensitiesOutputSchema = z.object({
   liveweightIntensityIncludingLULUCF: outputValue(
     'Poultry liveweight emissions intensity including LULUCF, in kg-CO2e/kg liveweight',
   ),
-  liveweightIntensityExcludingRevegRegen: outputValue(
+  liveweightIntensityExcludingRegeneration: outputValue(
     'Poultry liveweight emissions intensity including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg liveweight',
   ),
   eggsProducedKilograms: outputValue('Eggs produced in kg'),
@@ -19,7 +19,7 @@ export const PoultryIntensitiesOutputSchema = z.object({
   eggsIntensityIncludingLULUCF: outputValue(
     'Poultry egg emissions intensity including LULUCF, in kg-CO2e/kg eggs',
   ),
-  eggsIntensityExcludingRevegRegen: outputValue(
+  eggsIntensityExcludingRegeneration: outputValue(
     'Poultry egg emissions intensity including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg eggs',
   ),
 });

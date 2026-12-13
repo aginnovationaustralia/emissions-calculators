@@ -57,7 +57,7 @@ function getSingleIntensities(
 function getTotalIntensities(
   netTotalEmissions: Container<Mass<'CO2e'>>,
   netLulucf: Container<Mass<'CO2e'>>,
-  netLulucfExcludingRevegRegen: Container<Mass<'CO2e'>>,
+  netLulucfExcludingRegeneration: Container<Mass<'CO2e'>>,
   crops: SugarCropInputTransformed[],
   context: ExecutionContext<ConstantsForSugarCalculator>,
 ) {
@@ -69,14 +69,14 @@ function getTotalIntensities(
   const net = netEmissionsForIntensities(
     netTotalEmissions,
     netLulucf,
-    netLulucfExcludingRevegRegen,
+    netLulucfExcludingRegeneration,
   );
 
   return {
     sugarCaneExcludingLULUCF: generateIntensity(net.excludingLULUCF, totalCrop),
     sugarCaneIncludingLULUCF: generateIntensity(net.includingLULUCF, totalCrop),
-    sugarCaneExcludingRevegRegen: generateIntensity(
-      net.excludingRevegRegen,
+    sugarCaneExcludingRegeneration: generateIntensity(
+      net.excludingRegeneration,
       totalCrop,
     ),
     totalSugarCaneKilograms: exposeMassValue(totalCrop),

@@ -124,7 +124,7 @@ function getSingleIntensities(
 function getTotalIntensities(
   netTotalEmissions: Container<Mass<'CO2e'>>,
   netLulucf: Container<Mass<'CO2e'>>,
-  netLulucfExcludingRevegRegen: Container<Mass<'CO2e'>>,
+  netLulucfExcludingRegeneration: Container<Mass<'CO2e'>>,
   crops: CottonCropInputTransformed[],
   context: ExecutionContext<ConstantsForResidueManagement>,
 ): CottonIntensitiesOutput {
@@ -145,7 +145,7 @@ function getTotalIntensities(
   const net = netEmissionsForIntensities(
     netTotalEmissions,
     netLulucf,
-    netLulucfExcludingRevegRegen,
+    netLulucfExcludingRegeneration,
   );
 
   const economicLintAllocation = selectConstant(
@@ -179,8 +179,8 @@ function getTotalIntensities(
       net.includingLULUCF.multiply(lintAllocation),
       cottonLintHarvested,
     ),
-    cottonLintExcludingRevegRegen: generateIntensity(
-      net.excludingRevegRegen.multiply(lintAllocation),
+    cottonLintExcludingRegeneration: generateIntensity(
+      net.excludingRegeneration.multiply(lintAllocation),
       cottonLintHarvested,
     ),
     cottonSeedExcludingLULUCF: generateIntensity(
@@ -191,8 +191,8 @@ function getTotalIntensities(
       net.includingLULUCF.multiply(seedAllocation),
       cottonSeedHarvested,
     ),
-    cottonSeedExcludingRevegRegen: generateIntensity(
-      net.excludingRevegRegen.multiply(seedAllocation),
+    cottonSeedExcludingRegeneration: generateIntensity(
+      net.excludingRegeneration.multiply(seedAllocation),
       cottonSeedHarvested,
     ),
   });
@@ -209,8 +209,8 @@ function getTotalIntensities(
       net.includingLULUCF,
       cottonHarvested,
     ),
-    cottonExcludingRevegRegen: generateIntensity(
-      net.excludingRevegRegen,
+    cottonExcludingRegeneration: generateIntensity(
+      net.excludingRegeneration,
       cottonHarvested,
     ),
     // Lint and cottonseed intensities based on economic allocation of 83%

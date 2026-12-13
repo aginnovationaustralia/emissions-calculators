@@ -271,7 +271,7 @@ export function getSingleIntensities(
 export function getTotalIntensities(
   netTotalEmissions: Container<Mass<'CO2e'>>,
   netLulucf: Container<Mass<'CO2e'>>,
-  netLulucfExcludingRevegRegen: Container<Mass<'CO2e'>>,
+  netLulucfExcludingRegeneration: Container<Mass<'CO2e'>>,
   flocks: SheepFlockInputTransformed[],
   context: ExecutionContext<ConstantsForSheepCalculator>,
   input: Pick<SheepInputTransformed, 'isFebruaryInLeapYear'>,
@@ -304,7 +304,7 @@ export function getTotalIntensities(
   const net = netEmissionsForIntensities(
     netTotalEmissions,
     netLulucf,
-    netLulucfExcludingRevegRegen,
+    netLulucfExcludingRegeneration,
   );
 
   return {
@@ -317,8 +317,8 @@ export function getTotalIntensities(
       net.includingLULUCF.multiply(meat),
       liveweightProduced,
     ),
-    liveweightIntensityExcludingRevegRegen: generateIntensity(
-      net.excludingRevegRegen.multiply(meat),
+    liveweightIntensityExcludingRegeneration: generateIntensity(
+      net.excludingRegeneration.multiply(meat),
       liveweightProduced,
     ),
     woolProducedKilograms: exposeMassValue(greasyWoolProduced),
@@ -330,8 +330,8 @@ export function getTotalIntensities(
       net.includingLULUCF.multiply(wool),
       greasyWoolProduced,
     ),
-    woolIntensityExcludingRevegRegen: generateIntensity(
-      net.excludingRevegRegen.multiply(wool),
+    woolIntensityExcludingRegeneration: generateIntensity(
+      net.excludingRegeneration.multiply(wool),
       greasyWoolProduced,
     ),
   };

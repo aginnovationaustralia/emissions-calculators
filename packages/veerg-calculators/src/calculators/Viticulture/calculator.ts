@@ -56,7 +56,7 @@ function getSingleIntensities(
 function getTotalIntensities(
   netTotalEmissions: Container<Mass<'CO2e'>>,
   netLulucf: Container<Mass<'CO2e'>>,
-  netLulucfExcludingRevegRegen: Container<Mass<'CO2e'>>,
+  netLulucfExcludingRegeneration: Container<Mass<'CO2e'>>,
   crops: ViticultureCropInputTransformed[],
   context: ExecutionContext<ConstantsForViticultureCalculator>,
 ) {
@@ -68,14 +68,14 @@ function getTotalIntensities(
   const net = netEmissionsForIntensities(
     netTotalEmissions,
     netLulucf,
-    netLulucfExcludingRevegRegen,
+    netLulucfExcludingRegeneration,
   );
 
   return {
     grapesExcludingLULUCF: generateIntensity(net.excludingLULUCF, totalCrop),
     grapesIncludingLULUCF: generateIntensity(net.includingLULUCF, totalCrop),
-    grapesExcludingRevegRegen: generateIntensity(
-      net.excludingRevegRegen,
+    grapesExcludingRegeneration: generateIntensity(
+      net.excludingRegeneration,
       totalCrop,
     ),
     totalGrapesKilograms: exposeMassValue(totalCrop),

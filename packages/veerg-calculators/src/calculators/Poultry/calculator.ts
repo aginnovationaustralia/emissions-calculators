@@ -78,7 +78,7 @@ export function getSingleIntensities(
 export function getTotalIntensities(
   netTotalEmissions: Container<Mass<'CO2e'>>,
   netLulucf: Container<Mass<'CO2e'>>,
-  netLulucfExcludingRevegRegen: Container<Mass<'CO2e'>>,
+  netLulucfExcludingRegeneration: Container<Mass<'CO2e'>>,
   flocks: PoultryFlockInputTransformed[],
 ): PoultryIntensitiesOutput {
   const eggsProduced = sum(
@@ -97,7 +97,7 @@ export function getTotalIntensities(
   const net = netEmissionsForIntensities(
     netTotalEmissions,
     netLulucf,
-    netLulucfExcludingRevegRegen,
+    netLulucfExcludingRegeneration,
   );
 
   return {
@@ -110,8 +110,8 @@ export function getTotalIntensities(
       net.includingLULUCF.multiply(meatAllocation),
       liveweightProduced,
     ),
-    liveweightIntensityExcludingRevegRegen: generateIntensity(
-      net.excludingRevegRegen.multiply(meatAllocation),
+    liveweightIntensityExcludingRegeneration: generateIntensity(
+      net.excludingRegeneration.multiply(meatAllocation),
       liveweightProduced,
     ),
     eggsProducedKilograms: exposeMassValue(eggsProduced),
@@ -123,8 +123,8 @@ export function getTotalIntensities(
       net.includingLULUCF.multiply(eggAllocation),
       eggsProduced,
     ),
-    eggsIntensityExcludingRevegRegen: generateIntensity(
-      net.excludingRevegRegen.multiply(eggAllocation),
+    eggsIntensityExcludingRegeneration: generateIntensity(
+      net.excludingRegeneration.multiply(eggAllocation),
       eggsProduced,
     ),
   };
