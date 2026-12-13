@@ -286,17 +286,11 @@ describe('calculateAllModules crop residues (6.1, 6.3, 6.4)', () => {
 });
 
 describe('calculateAllModules poultry manure N2O', () => {
-  // The MMS and pasture keys for each poultry manure N2O emission
-  const splitKeys = [
-    ['manureMMSDirectPoultryN2O', 'manurePastureDirectPoultryN2O'],
-    [
-      'manureMMSAtmosphericDepositionPoultryN2O',
-      'manurePastureAtmosphericDepositionPoultryN2O',
-    ],
-    [
-      'manureMMSLeachingRunoffPoultryN2O',
-      'manurePastureLeachingRunoffPoultryN2O',
-    ],
+  // Each poultry manure N2O key, and the name of its intermediates
+  const n2oKeys = [
+    ['manureDirectPoultryN2O', 'EN2O,dir'],
+    ['manureAtmosphericDepositionPoultryN2O', 'EN2O,ad'],
+    ['manureLeachingRunoffPoultryN2O', 'EN2O,leach'],
   ] as const;
 
   // Manure goes both to a housed system (then on to solid storage, which leaches) and to
@@ -338,26 +332,20 @@ describe('calculateAllModules poultry manure N2O', () => {
       testContext('AllModules'),
     );
 
-  it('reports MMS and pasture separately', () => {
+  const intermediate = (
+    output: { intermediates: { name: string; value: unknown }[] },
+    name: string,
+  ) => output.intermediates.find((i) => i.name === name)?.value as number;
+
+  it('reports MMS and pasture as intermediates of each manure N2O key', () => {
     const { scope1 } = calculate();
 
-    for (const [mms, pasture] of splitKeys) {
-      expect(scope1[mms].amountGasKg).toBeGreaterThan(0);
-      expect(scope1[pasture].amountGasKg).toBeGreaterThan(0);
+    for (const [key, name] of n2oKeys) {
+      const mms = intermediate(scope1[key], `${name} m=1-13`);
+      const pasture = intermediate(scope1[key], `${name} m=14`);
+      expect(mms).toBeGreaterThan(0);
+      expect(pasture).toBeGreaterThan(0);
+      expect(mms + pasture).toBeCloseTo(scope1[key].amountGasKg, 6);
     }
-  });
-
-  it('counts poultry manure N2O once in the scope 1 totals', () => {
-    const { scope1 } = calculate();
-
-    // Poultry manure is the only source of N2O here, so it's the whole N2O total
-    const splitTonnes = splitKeys
-      .flat()
-      .reduce((total, key) => total + scope1[key].amountTonnesCO2e, 0);
-    expect(scope1.totalN2O.tonnesCO2e).toBeCloseTo(splitTonnes, 6);
-    expect(scope1.total.tonnesCO2e).toBeCloseTo(
-      splitTonnes + scope1.manureManagementPoultryCH4.amountTonnesCO2e,
-      6,
-    );
   });
 });

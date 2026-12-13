@@ -13169,7 +13169,7 @@
                             }
                           }
                         },
-                        "manureMMSDirectPoultryN2O": {
+                        "manureDirectPoultryN2O": {
                           "oneOf": [
                             {
                               "$ref": "#/components/schemas/OutputMethod1"
@@ -13178,7 +13178,7 @@
                               "$ref": "#/components/schemas/OutputMethod2"
                             }
                           ],
-                          "description": "N2O emissions from manure in manure management systems (direct), in tonnes-CO2e",
+                          "description": "N2O emissions from manure management (direct), in tonnes-CO2e",
                           "type": "object",
                           "discriminator": {
                             "propertyName": "method",
@@ -13188,7 +13188,7 @@
                             }
                           }
                         },
-                        "manurePastureDirectPoultryN2O": {
+                        "manureAtmosphericDepositionPoultryN2O": {
                           "oneOf": [
                             {
                               "$ref": "#/components/schemas/OutputMethod1"
@@ -13197,7 +13197,7 @@
                               "$ref": "#/components/schemas/OutputMethod2"
                             }
                           ],
-                          "description": "N2O emissions from manure deposited on pasture, range and paddock (direct), in tonnes-CO2e",
+                          "description": "N2O emissions from manure atmospheric deposition, in tonnes-CO2e",
                           "type": "object",
                           "discriminator": {
                             "propertyName": "method",
@@ -13207,7 +13207,7 @@
                             }
                           }
                         },
-                        "manureMMSAtmosphericDepositionPoultryN2O": {
+                        "manureLeachingRunoffPoultryN2O": {
                           "oneOf": [
                             {
                               "$ref": "#/components/schemas/OutputMethod1"
@@ -13216,64 +13216,7 @@
                               "$ref": "#/components/schemas/OutputMethod2"
                             }
                           ],
-                          "description": "N2O emissions from atmospheric deposition of nitrogen volatilised from manure in manure management systems, in tonnes-CO2e",
-                          "type": "object",
-                          "discriminator": {
-                            "propertyName": "method",
-                            "mapping": {
-                              "1": "#/components/schemas/OutputMethod1",
-                              "2": "#/components/schemas/OutputMethod2"
-                            }
-                          }
-                        },
-                        "manurePastureAtmosphericDepositionPoultryN2O": {
-                          "oneOf": [
-                            {
-                              "$ref": "#/components/schemas/OutputMethod1"
-                            },
-                            {
-                              "$ref": "#/components/schemas/OutputMethod2"
-                            }
-                          ],
-                          "description": "N2O emissions from atmospheric deposition of nitrogen volatilised from manure deposited on pasture, range and paddock, in tonnes-CO2e",
-                          "type": "object",
-                          "discriminator": {
-                            "propertyName": "method",
-                            "mapping": {
-                              "1": "#/components/schemas/OutputMethod1",
-                              "2": "#/components/schemas/OutputMethod2"
-                            }
-                          }
-                        },
-                        "manureMMSLeachingRunoffPoultryN2O": {
-                          "oneOf": [
-                            {
-                              "$ref": "#/components/schemas/OutputMethod1"
-                            },
-                            {
-                              "$ref": "#/components/schemas/OutputMethod2"
-                            }
-                          ],
-                          "description": "N2O emissions from leaching and runoff of manure in manure management systems, in tonnes-CO2e",
-                          "type": "object",
-                          "discriminator": {
-                            "propertyName": "method",
-                            "mapping": {
-                              "1": "#/components/schemas/OutputMethod1",
-                              "2": "#/components/schemas/OutputMethod2"
-                            }
-                          }
-                        },
-                        "manurePastureLeachingRunoffPoultryN2O": {
-                          "oneOf": [
-                            {
-                              "$ref": "#/components/schemas/OutputMethod1"
-                            },
-                            {
-                              "$ref": "#/components/schemas/OutputMethod2"
-                            }
-                          ],
-                          "description": "N2O emissions from leaching and runoff of manure deposited on pasture, range and paddock, in tonnes-CO2e",
+                          "description": "N2O emissions from manure leaching and runoff, in tonnes-CO2e",
                           "type": "object",
                           "discriminator": {
                             "propertyName": "method",
@@ -13935,12 +13878,9 @@
                         "manureAtmosphericDepositionPigsN2O",
                         "manureLeachingRunoffPigsN2O",
                         "manureManagementPoultryCH4",
-                        "manureMMSDirectPoultryN2O",
-                        "manurePastureDirectPoultryN2O",
-                        "manureMMSAtmosphericDepositionPoultryN2O",
-                        "manurePastureAtmosphericDepositionPoultryN2O",
-                        "manureMMSLeachingRunoffPoultryN2O",
-                        "manurePastureLeachingRunoffPoultryN2O",
+                        "manureDirectPoultryN2O",
+                        "manureAtmosphericDepositionPoultryN2O",
+                        "manureLeachingRunoffPoultryN2O",
                         "entericOtherLivestockCH4",
                         "manureManagementOtherLivestockCH4",
                         "manureDirectOtherLivestockN2O",

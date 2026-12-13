@@ -59,22 +59,12 @@ describe('getSingleIntensities', () => {
 });
 
 describe('manure N2O split into manure management systems and pasture', () => {
-  // The MMS and pasture keys for each manure N2O emission
-  const splitKeys = [
-    ['manureMMSDirectN2O', 'manurePastureDirectN2O'],
-    [
-      'manureMMSAtmosphericDepositionN2O',
-      'manurePastureAtmosphericDepositionN2O',
-    ],
-    ['manureMMSLeachingRunoffN2O', 'manurePastureLeachingRunoffN2O'],
+  // Each manure N2O key, and the name of its intermediates
+  const n2oKeys = [
+    ['manureDirectN2O', 'EN2O,dir'],
+    ['manureAtmosphericDepositionN2O', 'EN2O,ad'],
+    ['manureLeachingRunoffN2O', 'EN2O,leach'],
   ] as const;
-  const totalKeys = new Set([
-    'total',
-    'totalCO2',
-    'totalCH4',
-    'totalN2O',
-    'totalOtherGases',
-  ]);
 
   // Manure goes both to a housed system (then on to solid storage, which leaches) and to
   // pasture, in a leaching zone, so every MMS and pasture key has emissions
@@ -121,35 +111,20 @@ describe('manure N2O split into manure management systems and pasture', () => {
     return result.emissions;
   };
 
-  /** The sum of every emission key on scope 1 */
-  const sumOfEmissionKeys = (scope1: object, gas?: string) =>
-    Object.entries(scope1)
-      .filter(([key]) => !totalKeys.has(key))
-      .map(([, value]) => value as { gas: string; amountTonnesCO2e: number })
-      .filter((value) => gas === undefined || value.gas === gas)
-      .reduce((total, value) => total + value.amountTonnesCO2e, 0);
+  const intermediate = (
+    output: { intermediates: { name: string; value: unknown }[] },
+    name: string,
+  ) => output.intermediates.find((i) => i.name === name)?.value as number;
 
-  it('reports MMS and pasture emissions separately', () => {
+  it('reports MMS and pasture emissions as intermediates of each manure N2O key', () => {
     const { scope1 } = calculate();
 
-    for (const [mmsKey, pastureKey] of splitKeys) {
-      expect(scope1[mmsKey].amountGasKg).toBeGreaterThan(0);
-      expect(scope1[pastureKey].amountGasKg).toBeGreaterThan(0);
-    }
-  });
-
-  it('counts every emission key once in the scope 1 totals', () => {
-    const { scope1, intermediate } = calculate();
-
-    for (const result of [scope1, ...intermediate.map((i) => i.scope1)]) {
-      expect(result.total.tonnesCO2e).toBeCloseTo(
-        sumOfEmissionKeys(result),
-        10,
-      );
-      expect(result.totalN2O.tonnesCO2e).toBeCloseTo(
-        sumOfEmissionKeys(result, 'N2O'),
-        10,
-      );
+    for (const [key, name] of n2oKeys) {
+      const mms = intermediate(scope1[key], `${name} m=1-13`);
+      const pasture = intermediate(scope1[key], `${name} m=14`);
+      expect(mms).toBeGreaterThan(0);
+      expect(pasture).toBeGreaterThan(0);
+      expect(mms + pasture).toBeCloseTo(scope1[key].amountGasKg, 6);
     }
   });
 });

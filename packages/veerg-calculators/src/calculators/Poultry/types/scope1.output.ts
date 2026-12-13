@@ -6,19 +6,12 @@ import { z } from 'zod';
 
 export const PoultryScope1OutputSchema = Scope1TotalsSchema.safeExtend({
   manureManagementCH4: outputKey(OUTPUTDESCRIPTIONS.manureManagementCH4),
-  manureMMSDirectN2O: outputKey(OUTPUTDESCRIPTIONS.manureMMSDirectN2O),
-  manurePastureDirectN2O: outputKey(OUTPUTDESCRIPTIONS.manurePastureDirectN2O),
-  manureMMSAtmosphericDepositionN2O: outputKey(
-    OUTPUTDESCRIPTIONS.manureMMSAtmosphericDepositionN2O,
+  manureDirectN2O: outputKey(OUTPUTDESCRIPTIONS.manureDirectN2O),
+  manureAtmosphericDepositionN2O: outputKey(
+    OUTPUTDESCRIPTIONS.manureAtmosphericDepositionN2O,
   ),
-  manurePastureAtmosphericDepositionN2O: outputKey(
-    OUTPUTDESCRIPTIONS.manurePastureAtmosphericDepositionN2O,
-  ),
-  manureMMSLeachingRunoffN2O: outputKey(
-    OUTPUTDESCRIPTIONS.manureMMSLeachingRunoffN2O,
-  ),
-  manurePastureLeachingRunoffN2O: outputKey(
-    OUTPUTDESCRIPTIONS.manurePastureLeachingRunoffN2O,
+  manureLeachingRunoffN2O: outputKey(
+    OUTPUTDESCRIPTIONS.manureLeachingRunoffN2O,
   ),
   fuelTransportCO2: outputKey(OUTPUTDESCRIPTIONS.transportFuelCO2),
   fuelTransportCH4: outputKey(OUTPUTDESCRIPTIONS.transportFuelCH4),

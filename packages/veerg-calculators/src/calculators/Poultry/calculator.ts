@@ -121,12 +121,9 @@ const calculateScope1PoultryFlock = (
   // 4.6
   const {
     manureManagementCH4,
-    manureMMSDirectN2O,
-    manurePastureDirectN2O,
-    manureMMSAtmosphericDepositionN2O,
-    manurePastureAtmosphericDepositionN2O,
-    manureMMSLeachingRunoffN2O,
-    manurePastureLeachingRunoffN2O,
+    manureDirectN2O,
+    manureAtmosphericDepositionN2O,
+    manureLeachingRunoffN2O,
   } = calculate46PoultryManureManagement(flock, context);
 
   // 8.1
@@ -139,15 +136,11 @@ const calculateScope1PoultryFlock = (
   // 10.1
   const { solidWasteCO2, solidWasteCH4, solidWasteN2O } =
     calculate10SolidWasteEmissions(flock, context);
-
   return {
     manureManagementCH4,
-    manureMMSDirectN2O,
-    manurePastureDirectN2O,
-    manureMMSAtmosphericDepositionN2O,
-    manurePastureAtmosphericDepositionN2O,
-    manureMMSLeachingRunoffN2O,
-    manurePastureLeachingRunoffN2O,
+    manureDirectN2O,
+    manureAtmosphericDepositionN2O,
+    manureLeachingRunoffN2O,
     fuelTransportCO2,
     fuelTransportCH4,
     fuelTransportN2O,
