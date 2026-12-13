@@ -1,5 +1,6 @@
 import { isDefined } from '@/common/filters';
 import { FullCAMAreaInputTransformed } from './input';
+import { isInReportingYear, reportingYearOfDate } from './reporting-year';
 import { Result } from './result';
 import {
   AreaPlotContent,
@@ -179,13 +180,7 @@ function isInReportingYearForEmissions(
   endYear: number,
   endMonth: number,
 ): boolean {
-  if (endMonth === 6) {
-    return (
-      (line.year === endYear - 1 && line.month >= 7) ||
-      (line.year === endYear && line.month <= 6)
-    );
-  }
-  return line.year === endYear;
+  return isInReportingYear(line.year, line.month, endYear, endMonth);
 }
 
 function finiteOrZero(value: number): number {
@@ -232,12 +227,13 @@ const findCarbonMassInForestProductsForEvent = (
   );
 };
 
+/** The reporting year the clearing falls in, e.g. 2024 for a clearing in September 2023 when reporting financial years */
 const getClearingEventYear = (input: FullCAMAreaInputTransformed) => {
   if (input.initialTrees === false || input.clearingEvent === undefined) {
     return undefined;
   }
 
-  return input.clearingEvent.clearingDate.getFullYear();
+  return reportingYearOfDate(input.clearingEvent.clearingDate, input.endMonth);
 };
 
 const getKeyValuesForLandClearing = (

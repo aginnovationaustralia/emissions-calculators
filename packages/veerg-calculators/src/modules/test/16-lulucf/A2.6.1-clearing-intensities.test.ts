@@ -1,7 +1,10 @@
 import { calculateLULUCF } from '@/modules/lulucf/calculate';
+import { toYearSinceClearing, YearsSinceClearing } from '@/constants/enums';
+import { lulucfConstants } from '@/constants/values';
 import {
   addMonths,
   reportingPeriodFrom,
+  toIsoDate,
   yearsSinceClearingFor,
 } from '@/modules/lulucf/dates';
 import { LULUCFInput, LULUCFParentInputSchema } from '@/modules/lulucf/input';
@@ -80,6 +83,12 @@ const burn = (overrides: Partial<BurnInput>): BurnInput => ({
 });
 
 describe('LULUCF dates', () => {
+  it('formats a date back to the ISO date it was parsed from', () => {
+    expect(toIsoDate(new Date('2024-02-29'))).toBe('2024-02-29');
+    expect(toIsoDate(new Date('2023-12-31'))).toBe('2023-12-31');
+    expect(toIsoDate(addMonths(new Date('2023-01-31'), 1))).toBe('2023-02-28');
+  });
+
   it('counts the years since clearing to the anniversary in the reporting period', () => {
     const period = reportingPeriodFrom(new Date('2025-01-01'));
 
@@ -123,9 +132,10 @@ describe('A2.6.1 Land clearing allocated to intensities', () => {
       expect(
         tonnes(result.intensities.woodyCarbonStocksLandClearingCO2),
       ).toBeCloseTo(allocated2029, 6);
-      expect(
-        tonnes(result.intensities.landClearingAdjustmentCO2e),
-      ).toBeCloseTo(adjustment2026to28, 6);
+      expect(tonnes(result.intensities.landClearingAdjustmentCO2e)).toBeCloseTo(
+        adjustment2026to28,
+        6,
+      );
     };
 
     it('adds the difference for 2026-28 from the previous total', () => {
@@ -186,9 +196,10 @@ describe('A2.6.1 Land clearing allocated to intensities', () => {
         ],
       });
 
-      expect(
-        tonnes(result.intensities.landClearingAdjustmentCO2e),
-      ).toBeCloseTo((350.08 - 343.37) * 0.19, 6);
+      expect(tonnes(result.intensities.landClearingAdjustmentCO2e)).toBeCloseTo(
+        (350.08 - 343.37) * 0.19,
+        6,
+      );
     });
 
     it('adjusts for the burn emissions in CO2e, and applies the fraction to the adjustment', () => {
@@ -218,11 +229,11 @@ describe('A2.6.1 Land clearing allocated to intensities', () => {
       ).toBeCloseTo(totalCH4 * 0.0825 * 0.5, 6);
 
       // The difference in CO2e, with aia's GWPs of 28 for CH4 and 265 for N2O
-      const difference =
-        350.08 - 343.37 + totalCH4 * 28 + totalN2O * 265;
-      expect(
-        tonnes(result.intensities.landClearingAdjustmentCO2e),
-      ).toBeCloseTo(difference * 0.2775 * 0.5, 6);
+      const difference = 350.08 - 343.37 + totalCH4 * 28 + totalN2O * 265;
+      expect(tonnes(result.intensities.landClearingAdjustmentCO2e)).toBeCloseTo(
+        difference * 0.2775 * 0.5,
+        6,
+      );
     });
   });
 
@@ -459,5 +470,33 @@ describe('LULUCF input checks', () => {
         ],
       }),
     ).toEqual([expect.stringContaining('last reported in a period before')]);
+  });
+});
+
+describe('Discount factors (Table 16.27)', () => {
+  const factor = (year: (typeof YearsSinceClearing)[number]) =>
+    lulucfConstants.DISCOUNT_FACTORS[year].store.value.toNumber();
+
+  it('allocates the whole clearing over the 20 years', () => {
+    const total = YearsSinceClearing.reduce(
+      (acc, year) => acc + factor(year),
+      0,
+    );
+
+    expect(total).toBeCloseTo(1, 10);
+  });
+
+  it('declines linearly, Ds = (39 - 2s) / 400', () => {
+    YearsSinceClearing.forEach((year) => {
+      expect(factor(year)).toBeCloseTo((39 - 2 * Number(year)) / 400, 10);
+    });
+  });
+
+  it('only gives a year since clearing for whole years from 0 to 19', () => {
+    expect(toYearSinceClearing(0)).toBe('0');
+    expect(toYearSinceClearing(19)).toBe('19');
+    expect(toYearSinceClearing(20)).toBeUndefined();
+    expect(toYearSinceClearing(-1)).toBeUndefined();
+    expect(toYearSinceClearing(1.5)).toBeUndefined();
   });
 });

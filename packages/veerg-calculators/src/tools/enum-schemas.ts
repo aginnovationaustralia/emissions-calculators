@@ -97,7 +97,6 @@ const namedEnums = {
   VesselFuelType: E.VesselFuelTypes,
   WastewaterCommodity: E.WastewaterCommodities,
   WastewaterFacilityType: E.WastewaterFacilityTypes,
-  YearSinceClearing: E.YearsSinceClearing,
 } as const satisfies Record<string, readonly string[]>;
 
 export const { enumSchema } = createEnumRegistry(namedEnums, {

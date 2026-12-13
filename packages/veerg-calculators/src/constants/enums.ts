@@ -1568,6 +1568,17 @@ export const YearsSinceClearing = [
 ] as const;
 export type YearSinceClearing = (typeof YearsSinceClearing)[number];
 
+/**
+ * The year since clearing for a whole number of years, or undefined when it is outside the years
+ * that clearing emissions are allocated over (Table 16.27)
+ */
+export const toYearSinceClearing = (
+  years: number,
+): YearSinceClearing | undefined =>
+  Number.isInteger(years) && years >= 0 && years < YearsSinceClearing.length
+    ? YearsSinceClearing[years]
+    : undefined;
+
 export const CarbonCreditStatuses = ['Transferred', 'Local', 'None'] as const;
 export type CarbonCreditStatus = (typeof CarbonCreditStatuses)[number];
 

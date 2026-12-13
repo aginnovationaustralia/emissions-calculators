@@ -1,5 +1,10 @@
 import { LandUseChangeActivityInput } from '@/modules/lulucf';
 import {
+  isInPeriod,
+  reportingPeriodFrom,
+  toIsoDate,
+} from '@/modules/lulucf/dates';
+import {
   FarmForestryInput,
   HumanInducedNationalRegenerationInput,
   LandClearingForestToCroplandInput,
@@ -12,7 +17,7 @@ import {
   FullCAMResults,
   isAreaClearable,
 } from './input';
-import { isInPeriod, reportingPeriodFrom } from '@/modules/lulucf/dates';
+import { reportingYearStartDate } from './reporting-year';
 import type {
   FullCAMOutputKeyFields,
   InputAreaWithOutputKeyFields,
@@ -33,13 +38,9 @@ const carbonMassFields = (keyFields: FullCAMOutputKeyFields) => ({
   ),
 });
 
-/** The start of the reporting year FullCAM extracted results for: a financial year when it ends in June */
+/** The start of the reporting year FullCAM extracted results for */
 const reportingPeriodStartDate = (input: FullCAMAreaInputTransformed) =>
-  input.endMonth === 6
-    ? `${input.endYear - 1}-07-01`
-    : `${input.endYear}-01-01`;
-
-const isoDate = (date: Date) => date.toISOString().slice(0, 10);
+  reportingYearStartDate(input.endYear, input.endMonth);
 
 /**
  * The fire emissions FullCAM simulated for the reporting year, as one burn over the whole area.
@@ -69,7 +70,7 @@ const burnFields = (
   return {
     burns: [
       {
-        date: events.length === 1 ? isoDate(events[0].fireDate) : periodStart,
+        date: events.length === 1 ? toIsoDate(events[0].fireDate) : periodStart,
         fireType:
           wildfires.length > 0 && prescribedBurns.length === 0
             ? 'wildfire'
@@ -87,7 +88,7 @@ const landClearingFields = (
   clearingDate: Date,
   keyFields: FullCAMOutputKeyFields,
 ) => ({
-  clearingDate: isoDate(clearingDate),
+  clearingDate: toIsoDate(clearingDate),
   productIntensity: {
     simulation: {
       carbonMassInTreesBeforeClearingTonnesPerHectare: nv(
@@ -210,11 +211,7 @@ export function generateLulucfInput(
     },
   );
 
-  const firstArea = pairs[0]?.area.input;
   const result: FullCAMResults = {
-    ...(firstArea
-      ? { reportingPeriodStartDate: reportingPeriodStartDate(firstArea) }
-      : {}),
     activities,
   };
 

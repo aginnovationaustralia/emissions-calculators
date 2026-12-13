@@ -12,6 +12,13 @@ export const isoDateInput = (description: string) =>
     .meta({ description })
     .transform((value) => new Date(value));
 
+/** Formats a date held as UTC midnight back to an ISO date (YYYY-MM-DD) */
+export const toIsoDate = (date: Date): string => {
+  const pad = (value: number) => value.toString().padStart(2, '0');
+
+  return `${date.getUTCFullYear()}-${pad(date.getUTCMonth() + 1)}-${pad(date.getUTCDate())}`;
+};
+
 /**
  * Adds whole months to a date. A day that doesn't exist in the target month is moved back to the
  * last day of that month, as Excel's EDATE does (e.g. 29 Feb + 12 months = 28 Feb).

@@ -134,8 +134,9 @@ const getCalculatorInput = (
   return LULUCFParentInputSchema.parse(lulucfInput);
 };
 
+// The sheet reports removals as a positive amount, but the calculator returns them as negative CO2
 const getExpectedOutput = (sheet: XLSX.Sheet, row: number): number => {
-  return Number(sheet.cell(`P${row}`).value());
+  return -Number(sheet.cell(`P${row}`).value());
 };
 
 const extractInputsAndOutput = createSheetExtractor(

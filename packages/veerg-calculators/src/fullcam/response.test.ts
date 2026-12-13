@@ -517,3 +517,86 @@ describe('extractKeyFieldsFromFullCAMOutput', () => {
     );
   });
 });
+
+describe('generateSummaryFromLines for a land clearing', () => {
+  const clearingArea = (endYear: number, endMonth: number): AreaPlotContent => {
+    const originalInput = minimalAreaInput({
+      initialTrees: DEFAULT_INITIAL_TREES,
+      startYear: 2020,
+      startMonth: 1,
+      endYear,
+      endMonth,
+      clearingEvent: {
+        clearingDate: '2023-09-15',
+        percentThinned: 100,
+        percentMassRecoveredAsProducts: 0,
+        useAfterClearing: 'settlement',
+      },
+    });
+
+    return {
+      uniqueAreaKey: 'area-1',
+      plotfileName: 'area-1.plo',
+      plotContent: '',
+      input: FullCAMAreaSchema.parse(originalInput),
+      originalInput,
+    };
+  };
+
+  // Each row's tree and debris values identify the row: trees = year, debris = month
+  const rowAt = (year: number, month: number) =>
+    row({ year, month, trees: year, debris: month });
+
+  it('reads the clearing rows from the financial years either side of a clearing in July to December', () => {
+    const lines = [
+      [2022, 6],
+      [2023, 6],
+      [2042, 6],
+      [2043, 6],
+      [2044, 6],
+      [2045, 6],
+    ].map(([year, month]) => rowAt(year, month));
+
+    const result = generateSummaryFromLines(lines, clearingArea(2045, 6));
+
+    expect(result.isOk).toBe(true);
+    if (!result.isOk) {
+      return;
+    }
+    const { keyFields } = result.value;
+
+    // A clearing in September 2023 is in the financial year ending June 2024
+    expect(keyFields.carbonMassInTreesYearBeforeClearingTonnesPerHectare).toBe(
+      2023,
+    );
+    expect(
+      keyFields.carbonMassInTrees20YearsAfterClearingTonnesPerHectare,
+    ).toBe(2043);
+  });
+
+  it('reads the clearing rows from the calendar years either side of the clearing', () => {
+    const lines = [
+      [2022, 12],
+      [2023, 12],
+      [2042, 12],
+      [2043, 12],
+      [2044, 12],
+      [2045, 12],
+    ].map(([year, month]) => rowAt(year, month));
+
+    const result = generateSummaryFromLines(lines, clearingArea(2045, 12));
+
+    expect(result.isOk).toBe(true);
+    if (!result.isOk) {
+      return;
+    }
+    const { keyFields } = result.value;
+
+    expect(keyFields.carbonMassInTreesYearBeforeClearingTonnesPerHectare).toBe(
+      2022,
+    );
+    expect(
+      keyFields.carbonMassInTrees20YearsAfterClearingTonnesPerHectare,
+    ).toBe(2042);
+  });
+});

@@ -1,5 +1,9 @@
 import { ExecutionContext } from '@/calculators/executionContext';
-import { YearSinceClearing } from '@/constants/enums';
+import {
+  toYearSinceClearing,
+  YearsSinceClearing,
+  YearSinceClearing,
+} from '@/constants/enums';
 import { selectConstant } from '@/tools/constants';
 import { br, num } from '@/tools/containers';
 import { sumCO2e } from '@/tools/ledger';
@@ -19,9 +23,6 @@ import {
   LandUseChangeActivityInputTransformed,
   PreviousClearingAssessmentInputTransformed,
 } from './land-use-change-activity-input';
-
-/** Emissions are allocated over the year of clearing and the 19 years after it (Table 16.27) */
-const ALLOCATION_YEARS = 20;
 
 type ClearingContext = {
   index: number;
@@ -102,12 +103,12 @@ const previousTotalCO2e = (
 
 const discountFactor = (
   context: ExecutionContext<ConstantsForLULUCF>,
-  yearsSinceClearing: number,
+  yearsSinceClearing: YearSinceClearing,
 ) =>
   selectConstant(
     context.constants.LULUCF,
     'DISCOUNT_FACTORS',
-    yearsSinceClearing.toString() as YearSinceClearing,
+    yearsSinceClearing,
   );
 
 /**
@@ -117,12 +118,12 @@ const discountFactor = (
 const yearsReportedWithPreviousAssessment = (
   clearingDate: Date,
   lastReportedPeriodStartDate: Date,
-  yearsSinceClearing: number,
+  yearsSinceClearing: YearSinceClearing,
 ) => {
   const endOfLastReported = addYears(lastReportedPeriodStartDate, 1);
 
-  return Array.from({ length: yearsSinceClearing }, (_, year) => year).filter(
-    (year) => addYears(clearingDate, year) < endOfLastReported,
+  return YearsSinceClearing.slice(0, Number(yearsSinceClearing)).filter(
+    (year) => addYears(clearingDate, Number(year)) < endOfLastReported,
   );
 };
 
@@ -145,17 +146,18 @@ const calculateClearingForIntensities = (
   period: ReportingPeriod,
   context: ExecutionContext<ConstantsForLULUCF>,
 ) => {
-  const yearsSinceClearing = yearsSinceClearingFor(
+  const yearsSinceClearingCount = yearsSinceClearingFor(
     activity.clearingDate,
     period,
   );
+  const yearsSinceClearing =
+    yearsSinceClearingCount === undefined
+      ? undefined
+      : toYearSinceClearing(yearsSinceClearingCount);
 
   // A clearing more than 19 years before the period is no longer allocated to products. A clearing
   // after the period is rejected when the input is validated.
-  if (
-    yearsSinceClearing === undefined ||
-    yearsSinceClearing >= ALLOCATION_YEARS
-  ) {
+  if (yearsSinceClearing === undefined) {
     return { CO2: zeroCO2, CH4: zeroCH4, N2O: zeroN2O, adjustment: zeroCO2e };
   }
 
