@@ -40,6 +40,7 @@ const kg = <G extends Gas>(gas: G, amount: number, name: string) =>
   root(mass(gas, new Decimal(amount)), { name });
 
 /*
+  NOTE: Specific numbers with a worked example, to help exersize the quirks and edge cases of intensities
   LULUCF, in tonnes CO2e:
     woodyCarbonStocksCO2           -4.0
     biomassBurningCH4               2.8  (100 kg CH4 x GWP 28)
