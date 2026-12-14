@@ -112,7 +112,7 @@ const cropMethod2: ViticultureCropResidueInput = {
 // -------- Agrichemicals --------
 
 const chemicalMethod1: AgrichemicalInput = {
-  type: 'Fungicide',
+  type: 'Atrazine',
   amountKilograms: { value: 200 },
 };
 

@@ -600,12 +600,6 @@ export type FuelStationaryGaseousType =
   (typeof FuelStationaryGaseousTypes)[number];
 
 export const AgrochemicalTypes = [
-  // Guidelines appendix
-  'Herbicide (paraquat, diquat, glyphosate)',
-  'Other herbicide',
-  'Insecticide',
-  'Fungicide',
-  'Plant growth regulator',
   // AusLCI
   '2,4-D',
   'Atrazine',

@@ -329,7 +329,7 @@ const otherPurchasedGoodOrService: OtherPurchasedGoodOrServiceInput = {
 // -------- Agrichemicals --------
 
 const chemicalMethod1: AgrichemicalInput = {
-  type: 'Herbicide (paraquat, diquat, glyphosate)',
+  type: 'Glyphosate',
   amountKilograms: { value: 50 },
 };
 
