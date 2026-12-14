@@ -115,7 +115,7 @@ const cropMethod2: CropResidueInput = {
 // -------- Agrichemicals and refrigerants --------
 
 const chemicalMethod1: AgrichemicalInput = {
-  type: 'Herbicide (paraquat, diquat, glyphosate)',
+  type: 'Glyphosate',
   amountKilograms: { value: 400 },
 };
 

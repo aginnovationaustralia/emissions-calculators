@@ -1280,7 +1280,7 @@ const freightMethod2: FreightMethod2Input = {
 // -------- Agrichemicals --------
 
 const chemicalMethod1: AgrichemicalInput = {
-  type: 'Insecticide',
+  type: 'MCPA',
   amountKilograms: { value: 50 },
 };
 

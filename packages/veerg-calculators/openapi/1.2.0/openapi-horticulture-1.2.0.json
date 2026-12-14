@@ -5929,11 +5929,6 @@
       "AgrochemicalType": {
         "type": "string",
         "enum": [
-          "Herbicide (paraquat, diquat, glyphosate)",
-          "Other herbicide",
-          "Insecticide",
-          "Fungicide",
-          "Plant growth regulator",
           "2,4-D",
           "Atrazine",
           "Diuron",

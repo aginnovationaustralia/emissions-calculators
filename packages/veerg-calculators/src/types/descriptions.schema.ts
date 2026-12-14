@@ -20,9 +20,6 @@ export const DESCRIPTIONS = {
   LIMESTONE: 'Lime applied',
   LIMESTONEFRACTION:
     'The fraction of lime that is allocated as limestone (calcium carbonate - CaCO3) may be determined based on the content by weight per cent (wt%) on the product information label. Product information label values expressed as wt% shall be converted into a fraction (e.g., for a 80 wt% content of limestone, FracLime = 0.80)',
-  HERBICIDE:
-    'Total amount of active ingredients of from herbicide (Paraquat, Diquat, Glyphosate)',
-  HERBICIDEOTHER: 'Total amount of active ingredients of from other herbicides',
   VOLATILESOLIDS_OUTDOORSYSTEMS:
     'Amount of volatile solids sent to outoor systems',
   VOLATILESOLIDS_COVEREDANAEROBICPOND:
