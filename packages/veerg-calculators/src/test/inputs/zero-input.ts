@@ -168,7 +168,7 @@ export const zeroPurchasedMineralSupplements: PurchasedMineralSupplementMethod1I
   [{ type: 'Lick block, dry season mix', amountTonnes: nv(0) }];
 
 export const zeroAgrichemicals: AgrichemicalInput[] = [
-  { type: 'Herbicide (paraquat, diquat, glyphosate)', amountKilograms: nv(0) },
+  { type: 'Glyphosate', amountKilograms: nv(0) },
 ];
 
 export const zeroWaste: HasSolidWasteInput['waste'] = {};

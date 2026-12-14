@@ -270,16 +270,6 @@ export const commonConstants: CommonConstants = {
    * @reference AusLCI Lifecycles GHG Emission Intensities for Material Inputs to AUS Ag Fisheries Forestry V48 (March 2026)
    */
   AGROCHEMICAL_FACTORS: {
-    'Herbicide (paraquat, diquat, glyphosate)': massPerMass(
-      'CO2e',
-      'Chemical',
-      33,
-    ),
-    'Other herbicide': massPerMass('CO2e', 'Chemical', 18.6),
-    Insecticide: massPerMass('CO2e', 'Chemical', 18.9),
-    Fungicide: massPerMass('CO2e', 'Chemical', 12.6),
-    'Plant growth regulator': massPerMass('CO2e', 'Chemical', 10.5),
-    // AusLCI Lifecycles GHG Emission Intensities for Material Inputs to AUS Ag Fisheries Forestry V48 (March 2026)
     '2,4-D': massPerMass('CO2e', 'Chemical', 5.2),
     Atrazine: massPerMass('CO2e', 'Chemical', 8.38),
     Diuron: massPerMass('CO2e', 'Chemical', 8.8),

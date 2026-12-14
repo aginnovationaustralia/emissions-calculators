@@ -27,11 +27,11 @@ export const grainWheat: GrainsCropInput = {
   },
   chemicals: [
     {
-      type: 'Herbicide (paraquat, diquat, glyphosate)',
+      type: 'Glyphosate',
       amountKilograms: nv(8.5),
     },
     {
-      type: 'Other herbicide',
+      type: '2,4-D',
       amountKilograms: nv(3.6),
     },
   ],
@@ -107,11 +107,11 @@ export const grainSorghum: GrainsCropInput = {
   },
   chemicals: [
     {
-      type: 'Herbicide (paraquat, diquat, glyphosate)',
+      type: 'Glyphosate',
       amountKilograms: nv(4.25),
     },
     {
-      type: 'Other herbicide',
+      type: '2,4-D',
       amountKilograms: nv(10.8),
     },
   ],
@@ -161,11 +161,11 @@ export const grainLegume: GrainsCropInput = {
   },
   chemicals: [
     {
-      type: 'Herbicide (paraquat, diquat, glyphosate)',
+      type: 'Glyphosate',
       amountKilograms: nv(2.12),
     },
     {
-      type: 'Other herbicide',
+      type: '2,4-D',
       amountKilograms: nv(3.6),
     },
   ],
@@ -215,11 +215,11 @@ export const grainGrass: GrainsCropInput = {
   },
   chemicals: [
     {
-      type: 'Herbicide (paraquat, diquat, glyphosate)',
+      type: 'Glyphosate',
       amountKilograms: nv(4.25),
     },
     {
-      type: 'Other herbicide',
+      type: '2,4-D',
       amountKilograms: nv(18),
     },
   ],
@@ -268,11 +268,11 @@ export const grainTriticale: GrainsCropInput = {
   },
   chemicals: [
     {
-      type: 'Herbicide (paraquat, diquat, glyphosate)',
+      type: 'Glyphosate',
       amountKilograms: nv(8.5),
     },
     {
-      type: 'Other herbicide',
+      type: '2,4-D',
       amountKilograms: nv(5.4),
     },
   ],
@@ -337,11 +337,11 @@ export const grainsTestData102: GrainsInput = {
       },
       chemicals: [
         {
-          type: 'Herbicide (paraquat, diquat, glyphosate)',
+          type: 'Glyphosate',
           amountKilograms: nv(54.504),
         },
         {
-          type: 'Other herbicide',
+          type: '2,4-D',
           amountKilograms: nv(100),
         },
       ],
