@@ -87,6 +87,9 @@ export const LULUCFIntensitiesOutputSchema = object({
   total: outputTonnesCO2e(
     'Total LULUCF emissions that can be allocated to products for intensities, in tonnes-CO2e',
   ),
+  totalExcludingRegeneration: outputTonnesCO2e(
+    'Total LULUCF emissions that can be allocated to products for intensities, excluding emissions and removals from environmental plantings (revegetation by planting) and human-induced regeneration (CRF 10.3), in tonnes-CO2e',
+  ),
 }).meta({
   description:
     'LULUCF emissions that can be allocated to intensities, following the specific guidance in CRF 10.3 and chapter 16 A2.6. Land clearing emissions in particular must be calculated correctly for allocation to product intensities',

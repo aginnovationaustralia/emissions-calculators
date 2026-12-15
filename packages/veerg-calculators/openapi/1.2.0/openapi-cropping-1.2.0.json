@@ -4329,12 +4329,26 @@
                           ],
                           "additionalProperties": false,
                           "description": "Cropping emissions intensity including LULUCF, in kg-CO2e/kg crop"
+                        },
+                        "cropIntensityExcludingRegeneration": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "value"
+                          ],
+                          "additionalProperties": false,
+                          "description": "Cropping emissions intensity including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg crop"
                         }
                       },
                       "required": [
                         "totalCropKilograms",
                         "cropIntensityExcludingLULUCF",
-                        "cropIntensityIncludingLULUCF"
+                        "cropIntensityIncludingLULUCF",
+                        "cropIntensityExcludingRegeneration"
                       ],
                       "additionalProperties": false
                     }
@@ -19775,6 +19789,19 @@
                 ],
                 "additionalProperties": false,
                 "description": "Total LULUCF emissions that can be allocated to products for intensities, in tonnes-CO2e"
+              },
+              "totalExcludingRegeneration": {
+                "type": "object",
+                "properties": {
+                  "tonnesCO2e": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "tonnesCO2e"
+                ],
+                "additionalProperties": false,
+                "description": "Total LULUCF emissions that can be allocated to products for intensities, excluding emissions and removals from environmental plantings (revegetation by planting) and human-induced regeneration (CRF 10.3), in tonnes-CO2e"
               }
             },
             "required": [
@@ -19793,7 +19820,8 @@
               "perennialWoodyCropsRotationCO2",
               "perennialWoodyCropsRotationBurningCH4",
               "perennialWoodyCropsRotationBurningN2O",
-              "total"
+              "total",
+              "totalExcludingRegeneration"
             ],
             "additionalProperties": false,
             "description": "LULUCF emissions that can be allocated to intensities, following the specific guidance in CRF 10.3 and chapter 16 A2.6. Land clearing emissions in particular must be calculated correctly for allocation to product intensities"

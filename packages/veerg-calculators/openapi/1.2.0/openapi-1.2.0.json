@@ -20466,12 +20466,26 @@
                           ],
                           "additionalProperties": false,
                           "description": "Beef liveweight emissions intensity including LULUCF, in kg CO2e/kg liveweight"
+                        },
+                        "liveweightIntensityExcludingRegeneration": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "value"
+                          ],
+                          "additionalProperties": false,
+                          "description": "Beef liveweight emissions intensity including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg CO2e/kg liveweight"
                         }
                       },
                       "required": [
                         "liveweightProducedKilograms",
                         "liveweightIntensityExcludingLULUCF",
-                        "liveweightIntensityIncludingLULUCF"
+                        "liveweightIntensityIncludingLULUCF",
+                        "liveweightIntensityExcludingRegeneration"
                       ],
                       "additionalProperties": false
                     }
@@ -24052,6 +24066,19 @@
                           "additionalProperties": false,
                           "description": "Cotton emissions intensity including LULUCF, in kg-CO2e/kg seed cotton."
                         },
+                        "cottonExcludingRegeneration": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "value"
+                          ],
+                          "additionalProperties": false,
+                          "description": "Cotton emissions intensity including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg seed cotton."
+                        },
                         "economicIntensities": {
                           "type": "object",
                           "properties": {
@@ -24081,6 +24108,19 @@
                               "additionalProperties": false,
                               "description": "Cotton lint emissions intensity including LULUCF, in kg-CO2e/kg cotton lint."
                             },
+                            "cottonLintExcludingRegeneration": {
+                              "type": "object",
+                              "properties": {
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "value"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Cotton lint emissions intensity including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg cotton lint."
+                            },
                             "cottonSeedExcludingLULUCF": {
                               "type": "object",
                               "properties": {
@@ -24106,13 +24146,28 @@
                               ],
                               "additionalProperties": false,
                               "description": "Cotton seed emissions intensity including LULUCF, in kg-CO2e/kg cotton seed."
+                            },
+                            "cottonSeedExcludingRegeneration": {
+                              "type": "object",
+                              "properties": {
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "value"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Cotton seed emissions intensity including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg cotton seed."
                             }
                           },
                           "required": [
                             "cottonLintExcludingLULUCF",
                             "cottonLintIncludingLULUCF",
+                            "cottonLintExcludingRegeneration",
                             "cottonSeedExcludingLULUCF",
-                            "cottonSeedIncludingLULUCF"
+                            "cottonSeedIncludingLULUCF",
+                            "cottonSeedExcludingRegeneration"
                           ],
                           "additionalProperties": false,
                           "description": "Separate cotton seed and lint intensities based on economic allocation. When post production processes for cotton are included within the system boundary, economic allocation should be used. An allocation of 83% is assumed."
@@ -24146,6 +24201,19 @@
                               "additionalProperties": false,
                               "description": "Cotton lint emissions intensity including LULUCF, in kg-CO2e/kg cotton lint."
                             },
+                            "cottonLintExcludingRegeneration": {
+                              "type": "object",
+                              "properties": {
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "value"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Cotton lint emissions intensity including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg cotton lint."
+                            },
                             "cottonSeedExcludingLULUCF": {
                               "type": "object",
                               "properties": {
@@ -24171,13 +24239,28 @@
                               ],
                               "additionalProperties": false,
                               "description": "Cotton seed emissions intensity including LULUCF, in kg-CO2e/kg cotton seed."
+                            },
+                            "cottonSeedExcludingRegeneration": {
+                              "type": "object",
+                              "properties": {
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "value"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Cotton seed emissions intensity including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg cotton seed."
                             }
                           },
                           "required": [
                             "cottonLintExcludingLULUCF",
                             "cottonLintIncludingLULUCF",
+                            "cottonLintExcludingRegeneration",
                             "cottonSeedExcludingLULUCF",
-                            "cottonSeedIncludingLULUCF"
+                            "cottonSeedIncludingLULUCF",
+                            "cottonSeedExcludingRegeneration"
                           ],
                           "additionalProperties": false,
                           "description": "Separate cotton seed and lint intensities, with allocations based on mass."
@@ -24189,6 +24272,7 @@
                         "cottonSeedHarvestedKilograms",
                         "cottonExcludingLULUCF",
                         "cottonIncludingLULUCF",
+                        "cottonExcludingRegeneration",
                         "economicIntensities",
                         "massIntensities"
                       ],
@@ -28518,12 +28602,26 @@
                           ],
                           "additionalProperties": false,
                           "description": "Cropping emissions intensity including LULUCF, in kg-CO2e/kg crop"
+                        },
+                        "cropIntensityExcludingRegeneration": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "value"
+                          ],
+                          "additionalProperties": false,
+                          "description": "Cropping emissions intensity including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg crop"
                         }
                       },
                       "required": [
                         "totalCropKilograms",
                         "cropIntensityExcludingLULUCF",
-                        "cropIntensityIncludingLULUCF"
+                        "cropIntensityIncludingLULUCF",
+                        "cropIntensityExcludingRegeneration"
                       ],
                       "additionalProperties": false
                     }
@@ -38690,6 +38788,19 @@
                               "additionalProperties": false,
                               "description": "Dairy liveweight emissions intensity using energy based allocation including LULUCF, in kg-CO2e/kg liveweight"
                             },
+                            "liveweightIntensityExcludingRegeneration": {
+                              "type": "object",
+                              "properties": {
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "value"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Dairy liveweight emissions intensity using energy based allocation including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg liveweight"
+                            },
                             "milkIntensityExcludingLULUCF": {
                               "type": "object",
                               "properties": {
@@ -38715,13 +38826,28 @@
                               ],
                               "additionalProperties": false,
                               "description": "Dairy milk emissions intensity using energy based allocation including LULUCF, in kg-CO2e/kg fat and protein corrected milk (FPCM)"
+                            },
+                            "milkIntensityExcludingRegeneration": {
+                              "type": "object",
+                              "properties": {
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "value"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Dairy milk emissions intensity using energy based allocation including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg fat and protein corrected milk (FPCM)"
                             }
                           },
                           "required": [
                             "liveweightIntensityExcludingLULUCF",
                             "liveweightIntensityIncludingLULUCF",
+                            "liveweightIntensityExcludingRegeneration",
                             "milkIntensityExcludingLULUCF",
-                            "milkIntensityIncludingLULUCF"
+                            "milkIntensityIncludingLULUCF",
+                            "milkIntensityExcludingRegeneration"
                           ],
                           "additionalProperties": false,
                           "description": "Separate milk and liveweight intensities, with allocations based on energy. This follows the International Dairy Federation method, and is the primary allocation used for dairy intensities."
@@ -38755,6 +38881,19 @@
                               "additionalProperties": false,
                               "description": "Dairy liveweight emissions intensity using mass based allocation including LULUCF, in kg-CO2e/kg liveweight"
                             },
+                            "liveweightIntensityExcludingRegeneration": {
+                              "type": "object",
+                              "properties": {
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "value"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Dairy liveweight emissions intensity using mass based allocation including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg liveweight"
+                            },
                             "milkIntensityExcludingLULUCF": {
                               "type": "object",
                               "properties": {
@@ -38780,13 +38919,28 @@
                               ],
                               "additionalProperties": false,
                               "description": "Dairy milk emissions intensity using mass based allocation including LULUCF, in kg-CO2e/kg fat and protein corrected milk (FPCM)"
+                            },
+                            "milkIntensityExcludingRegeneration": {
+                              "type": "object",
+                              "properties": {
+                                "value": {
+                                  "type": "number"
+                                }
+                              },
+                              "required": [
+                                "value"
+                              ],
+                              "additionalProperties": false,
+                              "description": "Dairy milk emissions intensity using mass based allocation including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg fat and protein corrected milk (FPCM)"
                             }
                           },
                           "required": [
                             "liveweightIntensityExcludingLULUCF",
                             "liveweightIntensityIncludingLULUCF",
+                            "liveweightIntensityExcludingRegeneration",
                             "milkIntensityExcludingLULUCF",
-                            "milkIntensityIncludingLULUCF"
+                            "milkIntensityIncludingLULUCF",
+                            "milkIntensityExcludingRegeneration"
                           ],
                           "additionalProperties": false,
                           "description": "Separate milk and liveweight intensities, with allocations based on mass. A kg of fat and protein corrected milk and a kg of liveweight are treated as the same amount of product."
@@ -42523,12 +42677,26 @@
                           ],
                           "additionalProperties": false,
                           "description": "Feedlot liveweight emissions intensity including LULUCF, in kg-CO2e/kg liveweight"
+                        },
+                        "liveweightIntensityExcludingRegeneration": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "value"
+                          ],
+                          "additionalProperties": false,
+                          "description": "Feedlot liveweight emissions intensity including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg liveweight"
                         }
                       },
                       "required": [
                         "liveweightProducedKilograms",
                         "liveweightIntensityExcludingLULUCF",
-                        "liveweightIntensityIncludingLULUCF"
+                        "liveweightIntensityIncludingLULUCF",
+                        "liveweightIntensityExcludingRegeneration"
                       ],
                       "additionalProperties": false
                     },
@@ -48935,12 +49103,26 @@
                           ],
                           "additionalProperties": false,
                           "description": "Grains emissions intensity including LULUCF, in kg-CO2e/kg grain"
+                        },
+                        "grainsExcludingRegeneration": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "value"
+                          ],
+                          "additionalProperties": false,
+                          "description": "Grains emissions intensity including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg grain"
                         }
                       },
                       "required": [
                         "totalGrainKilograms",
                         "grainsExcludingLULUCF",
-                        "grainsIncludingLULUCF"
+                        "grainsIncludingLULUCF",
+                        "grainsExcludingRegeneration"
                       ],
                       "additionalProperties": false
                     }
@@ -52900,12 +53082,26 @@
                           ],
                           "additionalProperties": false,
                           "description": "Horticulture emissions intensity including LULUCF, in kg-CO2e/kg crop"
+                        },
+                        "cropExcludingRegeneration": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "value"
+                          ],
+                          "additionalProperties": false,
+                          "description": "Horticulture emissions intensity including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg crop"
                         }
                       },
                       "required": [
                         "totalCropKilograms",
                         "cropExcludingLULUCF",
-                        "cropIncludingLULUCF"
+                        "cropIncludingLULUCF",
+                        "cropExcludingRegeneration"
                       ],
                       "additionalProperties": false
                     }
@@ -57654,12 +57850,26 @@
                           ],
                           "additionalProperties": false,
                           "description": "Other livestock liveweight emissions intensity including LULUCF, in kg-CO2e/kg liveweight"
+                        },
+                        "liveweightIntensityExcludingRegeneration": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "value"
+                          ],
+                          "additionalProperties": false,
+                          "description": "Other livestock liveweight emissions intensity including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg liveweight"
                         }
                       },
                       "required": [
                         "liveweightProducedKilograms",
                         "liveweightIntensityExcludingLULUCF",
-                        "liveweightIntensityIncludingLULUCF"
+                        "liveweightIntensityIncludingLULUCF",
+                        "liveweightIntensityExcludingRegeneration"
                       ],
                       "additionalProperties": false
                     }
@@ -60938,12 +61148,26 @@
                           ],
                           "additionalProperties": false,
                           "description": "Pigs liveweight emissions intensity including LULUCF, in kg-CO2e/kg liveweight"
+                        },
+                        "liveweightIntensityExcludingRegeneration": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "value"
+                          ],
+                          "additionalProperties": false,
+                          "description": "Pigs liveweight emissions intensity including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg liveweight"
                         }
                       },
                       "required": [
                         "liveweightProducedKilograms",
                         "liveweightIntensityExcludingLULUCF",
-                        "liveweightIntensityIncludingLULUCF"
+                        "liveweightIntensityIncludingLULUCF",
+                        "liveweightIntensityExcludingRegeneration"
                       ],
                       "additionalProperties": false
                     },
@@ -69320,6 +69544,19 @@
                           "additionalProperties": false,
                           "description": "Poultry liveweight emissions intensity including LULUCF, in kg-CO2e/kg liveweight"
                         },
+                        "liveweightIntensityExcludingRegeneration": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "value"
+                          ],
+                          "additionalProperties": false,
+                          "description": "Poultry liveweight emissions intensity including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg liveweight"
+                        },
                         "eggsProducedKilograms": {
                           "type": "object",
                           "properties": {
@@ -69358,15 +69595,30 @@
                           ],
                           "additionalProperties": false,
                           "description": "Poultry egg emissions intensity including LULUCF, in kg-CO2e/kg eggs"
+                        },
+                        "eggsIntensityExcludingRegeneration": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "value"
+                          ],
+                          "additionalProperties": false,
+                          "description": "Poultry egg emissions intensity including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg eggs"
                         }
                       },
                       "required": [
                         "liveweightProducedKilograms",
                         "liveweightIntensityExcludingLULUCF",
                         "liveweightIntensityIncludingLULUCF",
+                        "liveweightIntensityExcludingRegeneration",
                         "eggsProducedKilograms",
                         "eggsIntensityExcludingLULUCF",
-                        "eggsIntensityIncludingLULUCF"
+                        "eggsIntensityIncludingLULUCF",
+                        "eggsIntensityExcludingRegeneration"
                       ],
                       "additionalProperties": false
                     },
@@ -72387,12 +72639,26 @@
                           ],
                           "additionalProperties": false,
                           "description": "Rice emissions intensity including LULUCF, in kg-CO2e/kg rice"
+                        },
+                        "riceExcludingRegeneration": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "value"
+                          ],
+                          "additionalProperties": false,
+                          "description": "Rice emissions intensity including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg rice"
                         }
                       },
                       "required": [
                         "riceHarvestedKilograms",
                         "riceExcludingLULUCF",
-                        "riceIncludingLULUCF"
+                        "riceIncludingLULUCF",
+                        "riceExcludingRegeneration"
                       ],
                       "additionalProperties": false
                     }
@@ -76692,6 +76958,19 @@
                           "additionalProperties": false,
                           "description": "Sheep liveweight emissions intensity including LULUCF, in kg-CO2e/kg liveweight"
                         },
+                        "liveweightIntensityExcludingRegeneration": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "value"
+                          ],
+                          "additionalProperties": false,
+                          "description": "Sheep liveweight emissions intensity including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg liveweight"
+                        },
                         "woolProducedKilograms": {
                           "type": "object",
                           "properties": {
@@ -76730,15 +77009,30 @@
                           ],
                           "additionalProperties": false,
                           "description": "Sheep wool emissions intensity including LULUCF, in kg-CO2e/kg greasy wool"
+                        },
+                        "woolIntensityExcludingRegeneration": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "value"
+                          ],
+                          "additionalProperties": false,
+                          "description": "Sheep wool emissions intensity including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg greasy wool"
                         }
                       },
                       "required": [
                         "liveweightProducedKilograms",
                         "liveweightIntensityExcludingLULUCF",
                         "liveweightIntensityIncludingLULUCF",
+                        "liveweightIntensityExcludingRegeneration",
                         "woolProducedKilograms",
                         "woolIntensityExcludingLULUCF",
-                        "woolIntensityIncludingLULUCF"
+                        "woolIntensityIncludingLULUCF",
+                        "woolIntensityExcludingRegeneration"
                       ],
                       "additionalProperties": false
                     }
@@ -79628,12 +79922,26 @@
                           ],
                           "additionalProperties": false,
                           "description": "Sugar emissions intensity including LULUCF, in kg-CO2e/kg sugarcane"
+                        },
+                        "sugarCaneExcludingRegeneration": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "value"
+                          ],
+                          "additionalProperties": false,
+                          "description": "Sugar emissions intensity including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg sugarcane"
                         }
                       },
                       "required": [
                         "totalSugarCaneKilograms",
                         "sugarCaneExcludingLULUCF",
-                        "sugarCaneIncludingLULUCF"
+                        "sugarCaneIncludingLULUCF",
+                        "sugarCaneExcludingRegeneration"
                       ],
                       "additionalProperties": false
                     }
@@ -83407,12 +83715,26 @@
                           ],
                           "additionalProperties": false,
                           "description": "Grapes emissions intensity including LULUCF, in kg-CO2e/kg grapes."
+                        },
+                        "grapesExcludingRegeneration": {
+                          "type": "object",
+                          "properties": {
+                            "value": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "value"
+                          ],
+                          "additionalProperties": false,
+                          "description": "Grapes emissions intensity including LULUCF, but excluding emissions and removals from environmental plantings and human-induced regeneration (CRF 10.3), in kg-CO2e/kg grapes."
                         }
                       },
                       "required": [
                         "totalGrapesKilograms",
                         "grapesExcludingLULUCF",
-                        "grapesIncludingLULUCF"
+                        "grapesIncludingLULUCF",
+                        "grapesExcludingRegeneration"
                       ],
                       "additionalProperties": false
                     }
@@ -128734,6 +129056,19 @@
                 ],
                 "additionalProperties": false,
                 "description": "Total LULUCF emissions that can be allocated to products for intensities, in tonnes-CO2e"
+              },
+              "totalExcludingRegeneration": {
+                "type": "object",
+                "properties": {
+                  "tonnesCO2e": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "tonnesCO2e"
+                ],
+                "additionalProperties": false,
+                "description": "Total LULUCF emissions that can be allocated to products for intensities, excluding emissions and removals from environmental plantings (revegetation by planting) and human-induced regeneration (CRF 10.3), in tonnes-CO2e"
               }
             },
             "required": [
@@ -128752,7 +129087,8 @@
               "perennialWoodyCropsRotationCO2",
               "perennialWoodyCropsRotationBurningCH4",
               "perennialWoodyCropsRotationBurningN2O",
-              "total"
+              "total",
+              "totalExcludingRegeneration"
             ],
             "additionalProperties": false,
             "description": "LULUCF emissions that can be allocated to intensities, following the specific guidance in CRF 10.3 and chapter 16 A2.6. Land clearing emissions in particular must be calculated correctly for allocation to product intensities"

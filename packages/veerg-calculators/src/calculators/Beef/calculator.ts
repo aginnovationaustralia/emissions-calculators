@@ -30,7 +30,10 @@ import { calculateOtherPurchasedGoodsAndServicesEmissions } from '@/modules/scop
 import { IntermediateScope1, IntermediateScope23 } from '@/tools/calculators';
 import { Container } from '@/tools/containers';
 import { exposeMassValue } from '@/tools/extract';
-import { generateIntensity } from '@/tools/intensity';
+import {
+  generateIntensity,
+  netEmissionsForIntensities,
+} from '@/tools/intensity';
 import { zeroMassLiveweight } from '@/tools/sentinels';
 import { sum } from '@/tools/sum';
 import { Mass } from '@/tools/units';
@@ -58,6 +61,7 @@ function getSingleIntensities(
 function getTotalIntensities(
   netTotalEmissions: Container<Mass<'CO2e'>>,
   netLulucf: Container<Mass<'CO2e'>>,
+  netLulucfExcludingRegeneration: Container<Mass<'CO2e'>>,
   herds: BeefHerdInputTransformed[],
 ) {
   const liveweightProduced = sum(
@@ -65,14 +69,24 @@ function getTotalIntensities(
     zeroMassLiveweight,
   );
 
+  const net = netEmissionsForIntensities(
+    netTotalEmissions,
+    netLulucf,
+    netLulucfExcludingRegeneration,
+  );
+
   return {
     liveweightProducedKilograms: exposeMassValue(liveweightProduced),
     liveweightIntensityExcludingLULUCF: generateIntensity(
-      netTotalEmissions.minus(netLulucf),
+      net.excludingLULUCF,
       liveweightProduced,
     ),
     liveweightIntensityIncludingLULUCF: generateIntensity(
-      netTotalEmissions,
+      net.includingLULUCF,
+      liveweightProduced,
+    ),
+    liveweightIntensityExcludingRegeneration: generateIntensity(
+      net.excludingRegeneration,
       liveweightProduced,
     ),
   };

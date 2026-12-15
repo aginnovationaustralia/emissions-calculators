@@ -549,6 +549,21 @@ export const isLandClearingActivity = (
   );
 };
 
+/**
+ * Environmental plantings and human-induced regeneration, which CRF 10.3 requires product
+ * intensities to be reported both with and without
+ */
+export const isRevegetationOrRegenerationActivity = (
+  activity: LandUseChangeActivityInputTransformed,
+): activity is
+  | RevegetationByPlantingInputTransformed
+  | HumanInducedNationalRegenerationInputTransformed => {
+  return (
+    activity.type === 'revegetationByPlanting' ||
+    activity.type === 'humanInducedNaturalRegeneration'
+  );
+};
+
 export const isForestryActivity = (
   activity: LandUseChangeActivityInputTransformed,
 ): activity is

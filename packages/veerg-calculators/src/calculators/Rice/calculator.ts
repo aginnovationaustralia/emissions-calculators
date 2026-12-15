@@ -27,7 +27,10 @@ import { calculateOtherPurchasedGoodsAndServicesEmissions } from '@/modules/scop
 import { IntermediateScope1, IntermediateScope23 } from '@/tools/calculators';
 import { Container } from '@/tools/containers';
 import { exposeMassValue } from '@/tools/extract';
-import { generateIntensity } from '@/tools/intensity';
+import {
+  generateIntensity,
+  netEmissionsForIntensities,
+} from '@/tools/intensity';
 import { zeroMassDryMatter } from '@/tools/sentinels';
 import { sum } from '@/tools/sum';
 import { Mass } from '@/tools/units';
@@ -57,6 +60,7 @@ function getSingleIntensities(
 function getTotalIntensities(
   netTotalEmissions: Container<Mass<'CO2e'>>,
   netLulucf: Container<Mass<'CO2e'>>,
+  netLulucfExcludingRegeneration: Container<Mass<'CO2e'>>,
   crops: RiceCropInputTransformed[],
 ) {
   const riceHarvested = sum(
@@ -64,12 +68,19 @@ function getTotalIntensities(
     zeroMassDryMatter,
   );
 
+  const net = netEmissionsForIntensities(
+    netTotalEmissions,
+    netLulucf,
+    netLulucfExcludingRegeneration,
+  );
+
   return {
-    riceExcludingLULUCF: generateIntensity(
-      netTotalEmissions.minus(netLulucf),
+    riceExcludingLULUCF: generateIntensity(net.excludingLULUCF, riceHarvested),
+    riceIncludingLULUCF: generateIntensity(net.includingLULUCF, riceHarvested),
+    riceExcludingRegeneration: generateIntensity(
+      net.excludingRegeneration,
       riceHarvested,
     ),
-    riceIncludingLULUCF: generateIntensity(netTotalEmissions, riceHarvested),
     riceHarvestedKilograms: exposeMassValue(riceHarvested),
   };
 }

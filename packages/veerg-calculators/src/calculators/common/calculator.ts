@@ -125,8 +125,11 @@ const addOutputs = <KOutputs extends string>(
  * The LULUCF used for intensities is `lulucf.intensities` (land clearing handled per chapter 16
  * A 2.6), not `lulucf.emissions`. The net total it receives already includes that LULUCF
  * intensities total, so intensities excluding LULUCF must subtract the LULUCF total from it.
- * Both totals are CO2e mass containers, and both leave out harvested wood products. Like
- * calculateScope1, it also receives the whole input.
+ * It also receives the LULUCF intensities total without environmental plantings and
+ * human-induced regeneration, for the intensities CRF 10.3 requires without them: those take
+ * the full LULUCF total off the net total, and add this one back. All three totals are CO2e mass
+ * containers, and all leave out harvested wood products. Like calculateScope1, it also receives
+ * the whole input.
  * @param calculateOutputs - Optional, see `CalculateOutputs`. Each activity's outputs are
  * reported under `intermediate[].outputs`, and their sum (starting from the outputs for no
  * activity, all 0) under the top level `outputs`.
@@ -178,6 +181,7 @@ export const createCalculator =
     getTotalIntensities: (
       netTotalEmissions: Container<Mass<'CO2e'>>,
       netLulucf: Container<Mass<'CO2e'>>,
+      netLulucfExcludingRegeneration: Container<Mass<'CO2e'>>,
       activities: TActivity[],
       context: ExecutionContext<TContext>,
       input: TInput,
@@ -269,6 +273,7 @@ export const createCalculator =
       intensities: getTotalIntensities(
         netTotalForIntensities,
         lulucfTotals.intensities,
+        lulucfTotals.intensitiesExcludingRegeneration,
         activities,
         context,
         input,

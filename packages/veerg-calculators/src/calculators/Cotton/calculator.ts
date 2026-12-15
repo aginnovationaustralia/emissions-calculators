@@ -28,10 +28,13 @@ import { IntermediateScope1 } from '@/tools/calculators';
 import { selectConstant } from '@/tools/constants';
 import { Container, num } from '@/tools/containers';
 import { exposeMassValue, extractMassAsNumber } from '@/tools/extract';
-import { generateIntensity } from '@/tools/intensity';
+import {
+  generateIntensity,
+  netEmissionsForIntensities,
+} from '@/tools/intensity';
 import { zeroMassDryMatter } from '@/tools/sentinels';
 import { sum } from '@/tools/sum';
-import { Mass } from '@/tools/units';
+import { Mass, RealNumber } from '@/tools/units';
 import { createCalculator } from '../common/calculator';
 import { divideBySafeFromZero } from '../common/tools';
 import { ExecutionContext } from '../executionContext';
@@ -41,6 +44,7 @@ import {
   CottonIntermediateIntensitiesOutput,
   CottonOutputSchema,
   CottonScope1Output,
+  CottonSeedAndLintIntensitiesOutput,
 } from './types';
 import { CottonCropInputTransformed } from './types/crop.input';
 
@@ -120,6 +124,7 @@ function getSingleIntensities(
 function getTotalIntensities(
   netTotalEmissions: Container<Mass<'CO2e'>>,
   netLulucf: Container<Mass<'CO2e'>>,
+  netLulucfExcludingRegeneration: Container<Mass<'CO2e'>>,
   crops: CottonCropInputTransformed[],
   context: ExecutionContext<ConstantsForResidueManagement>,
 ): CottonIntensitiesOutput {
@@ -137,7 +142,11 @@ function getTotalIntensities(
     zeroMassDryMatter,
   );
 
-  const netEmissionsExcludingLulucf = netTotalEmissions.minus(netLulucf);
+  const net = netEmissionsForIntensities(
+    netTotalEmissions,
+    netLulucf,
+    netLulucfExcludingRegeneration,
+  );
 
   const economicLintAllocation = selectConstant(
     constants.CROP,
@@ -158,56 +167,62 @@ function getTotalIntensities(
     ),
   );
 
+  const allocatedIntensities = (
+    lintAllocation: Container<RealNumber>,
+    seedAllocation: Container<RealNumber>,
+  ): CottonSeedAndLintIntensitiesOutput => ({
+    cottonLintExcludingLULUCF: generateIntensity(
+      net.excludingLULUCF.multiply(lintAllocation),
+      cottonLintHarvested,
+    ),
+    cottonLintIncludingLULUCF: generateIntensity(
+      net.includingLULUCF.multiply(lintAllocation),
+      cottonLintHarvested,
+    ),
+    cottonLintExcludingRegeneration: generateIntensity(
+      net.excludingRegeneration.multiply(lintAllocation),
+      cottonLintHarvested,
+    ),
+    cottonSeedExcludingLULUCF: generateIntensity(
+      net.excludingLULUCF.multiply(seedAllocation),
+      cottonSeedHarvested,
+    ),
+    cottonSeedIncludingLULUCF: generateIntensity(
+      net.includingLULUCF.multiply(seedAllocation),
+      cottonSeedHarvested,
+    ),
+    cottonSeedExcludingRegeneration: generateIntensity(
+      net.excludingRegeneration.multiply(seedAllocation),
+      cottonSeedHarvested,
+    ),
+  });
+
   return {
     cottonHarvestedKilograms: exposeMassValue(cottonHarvested),
     cottonLintHarvestedKilograms: exposeMassValue(cottonLintHarvested),
     cottonSeedHarvestedKilograms: exposeMassValue(cottonSeedHarvested),
     cottonExcludingLULUCF: generateIntensity(
-      netEmissionsExcludingLulucf,
+      net.excludingLULUCF,
       cottonHarvested,
     ),
     cottonIncludingLULUCF: generateIntensity(
-      netTotalEmissions,
+      net.includingLULUCF,
+      cottonHarvested,
+    ),
+    cottonExcludingRegeneration: generateIntensity(
+      net.excludingRegeneration,
       cottonHarvested,
     ),
     // Lint and cottonseed intensities based on economic allocation of 83%
-    economicIntensities: {
-      cottonLintExcludingLULUCF: generateIntensity(
-        netEmissionsExcludingLulucf.multiply(economicLintAllocation),
-        cottonLintHarvested,
-      ),
-      cottonLintIncludingLULUCF: generateIntensity(
-        netTotalEmissions.multiply(economicLintAllocation),
-        cottonLintHarvested,
-      ),
-      cottonSeedExcludingLULUCF: generateIntensity(
-        netEmissionsExcludingLulucf.multiply(economicSeedAllocation),
-        cottonSeedHarvested,
-      ),
-      cottonSeedIncludingLULUCF: generateIntensity(
-        netTotalEmissions.multiply(economicSeedAllocation),
-        cottonSeedHarvested,
-      ),
-    },
+    economicIntensities: allocatedIntensities(
+      economicLintAllocation,
+      economicSeedAllocation,
+    ),
     // Lint and cottonseed intensities based on mass
-    massIntensities: {
-      cottonLintExcludingLULUCF: generateIntensity(
-        netEmissionsExcludingLulucf.multiply(massLintAllocation),
-        cottonLintHarvested,
-      ),
-      cottonLintIncludingLULUCF: generateIntensity(
-        netTotalEmissions.multiply(massLintAllocation),
-        cottonLintHarvested,
-      ),
-      cottonSeedExcludingLULUCF: generateIntensity(
-        netEmissionsExcludingLulucf.multiply(massSeedAllocation),
-        cottonSeedHarvested,
-      ),
-      cottonSeedIncludingLULUCF: generateIntensity(
-        netTotalEmissions.multiply(massSeedAllocation),
-        cottonSeedHarvested,
-      ),
-    },
+    massIntensities: allocatedIntensities(
+      massLintAllocation,
+      massSeedAllocation,
+    ),
   };
 }
 

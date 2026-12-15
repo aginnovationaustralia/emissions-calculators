@@ -25,6 +25,7 @@ type Scope123ExcludedKeys =
   | 'totalN2O'
   | 'totalLULUCF'
   | 'total'
+  | 'totalExcludingRegeneration'
   | 'totalOtherGases';
 
 /** The gas of a scope 1 output key, from its suffix. Keys without a gas suffix are CO2e. */

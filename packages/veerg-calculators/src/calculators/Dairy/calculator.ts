@@ -39,7 +39,10 @@ import { IntermediateScope1, IntermediateScope23 } from '@/tools/calculators';
 import { selectConstant } from '@/tools/constants';
 import { br, Container, num, relabelMass } from '@/tools/containers';
 import { exposeMassValue } from '@/tools/extract';
-import { generateIntensity } from '@/tools/intensity';
+import {
+  generateIntensity,
+  netEmissionsForIntensities,
+} from '@/tools/intensity';
 import {
   zeroEnergy,
   zeroMassLiveweight,
@@ -443,6 +446,7 @@ function getSingleIntensities(
 function getTotalIntensities(
   netTotalEmissions: Container<Mass<'CO2e'>>,
   netLulucf: Container<Mass<'CO2e'>>,
+  netLulucfExcludingRegeneration: Container<Mass<'CO2e'>>,
   herds: DairyHerdInputTransformed[],
   context: ExecutionContext<ConstantsForDairyCalculator>,
 ): DairyIntensitiesOutput {
@@ -465,25 +469,37 @@ function getTotalIntensities(
     fpcmProduced,
     context,
   );
-  const netEmissionsExcludingLulucf = netTotalEmissions.minus(netLulucf);
+  const net = netEmissionsForIntensities(
+    netTotalEmissions,
+    netLulucf,
+    netLulucfExcludingRegeneration,
+  );
 
   const allocatedIntensities = (
     allocation: Allocation,
   ): DairyAllocatedIntensitiesOutput => ({
     liveweightIntensityExcludingLULUCF: generateIntensity(
-      netEmissionsExcludingLulucf.multiply(allocation.meat),
+      net.excludingLULUCF.multiply(allocation.meat),
       liveweightProduced,
     ),
     liveweightIntensityIncludingLULUCF: generateIntensity(
-      netTotalEmissions.multiply(allocation.meat),
+      net.includingLULUCF.multiply(allocation.meat),
+      liveweightProduced,
+    ),
+    liveweightIntensityExcludingRegeneration: generateIntensity(
+      net.excludingRegeneration.multiply(allocation.meat),
       liveweightProduced,
     ),
     milkIntensityExcludingLULUCF: generateIntensity(
-      netEmissionsExcludingLulucf.multiply(allocation.milk),
+      net.excludingLULUCF.multiply(allocation.milk),
       fpcmProduced,
     ),
     milkIntensityIncludingLULUCF: generateIntensity(
-      netTotalEmissions.multiply(allocation.milk),
+      net.includingLULUCF.multiply(allocation.milk),
+      fpcmProduced,
+    ),
+    milkIntensityExcludingRegeneration: generateIntensity(
+      net.excludingRegeneration.multiply(allocation.milk),
       fpcmProduced,
     ),
   });
