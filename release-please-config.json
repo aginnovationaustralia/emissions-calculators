@@ -11,8 +11,7 @@
       "prerelease": true,
       "versioning": "prerelease",
       "prerelease-type": "beta",
-      "release-as": "1.2.0",
-      "skip-github-release": true
+      "release-as": "1.2.1"
     },
     "packages/calculator-units": {
       "changelog-path": "CHANGELOG.md",
@@ -20,8 +19,7 @@
       "component": "calculator-units",
       "include-component-in-tag": true,
       "include-v-in-tag": true,
-      "last-release-sha": "a9c0110c9d0871debe09f9e1dd811a1e7048b548",
-      "skip-github-release": true
+      "release-as": "0.1.2"
     },
     "packages/calculator-inputs": {
       "changelog-path": "CHANGELOG.md",
@@ -29,8 +27,7 @@
       "component": "calculator-inputs",
       "include-component-in-tag": true,
       "include-v-in-tag": true,
-      "last-release-sha": "a9c0110c9d0871debe09f9e1dd811a1e7048b548",
-      "skip-github-release": true
+      "release-as": "0.1.2"
     }
   },
   "pull-request-title-pattern": "chore(main): release ${version}"
