@@ -1543,3 +1543,49 @@ export const SoilAmeliorants = ['Limestone', 'Dolomite', 'Gypsum'] as const;
 export type SoilAmeliorant = (typeof SoilAmeliorants)[number];
 
 export const LimeAmeliorants = ['Limestone', 'Dolomite'] as const;
+
+export const YearsSinceClearing = [
+  '0',
+  '1',
+  '2',
+  '3',
+  '4',
+  '5',
+  '6',
+  '7',
+  '8',
+  '9',
+  '10',
+  '11',
+  '12',
+  '13',
+  '14',
+  '15',
+  '16',
+  '17',
+  '18',
+  '19',
+] as const;
+export type YearSinceClearing = (typeof YearsSinceClearing)[number];
+
+/**
+ * The year since clearing for a whole number of years, or undefined when it is outside the years
+ * that clearing emissions are allocated over (Table 16.27)
+ */
+export const toYearSinceClearing = (
+  years: number,
+): YearSinceClearing | undefined =>
+  Number.isInteger(years) && years >= 0 && years < YearsSinceClearing.length
+    ? YearsSinceClearing[years]
+    : undefined;
+
+export const CarbonCreditStatuses = ['Transferred', 'Local', 'None'] as const;
+export type CarbonCreditStatus = (typeof CarbonCreditStatuses)[number];
+
+/** The kind of fire behind a biomass burning event in a land use activity area (chapter 16.2.1.4) */
+export const FireTypes = ['wildfire', 'plannedBurn', 'debrisBurn'] as const;
+export type FireType = (typeof FireTypes)[number];
+
+/** Whether a burn of the debris left by land clearing has happened yet, or is only planned (chapter 16 A2.6.1) */
+export const DebrisBurnStatuses = ['occurred', 'planned'] as const;
+export type DebrisBurnStatus = (typeof DebrisBurnStatuses)[number];

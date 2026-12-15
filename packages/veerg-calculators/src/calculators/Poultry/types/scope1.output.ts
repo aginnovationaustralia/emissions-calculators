@@ -1,5 +1,4 @@
 import { Scope1TotalsSchema } from '@/calculators/types/scope1.output';
-import { LULUCFInScope1OutputSchema } from '@/modules/lulucf/output';
 import { outputKey } from '@/tools/zod';
 import { OUTPUTDESCRIPTIONS } from '@/types/descriptions.schema';
 import { z } from 'zod';
@@ -25,13 +24,3 @@ export const PoultryScope1OutputSchema = Scope1TotalsSchema.safeExtend({
 }).meta({ id: 'PoultryScope1Output', description: OUTPUTDESCRIPTIONS.scope1 });
 
 export type PoultryScope1Output = z.infer<typeof PoultryScope1OutputSchema>;
-
-export const PoultryScope1OutputSchemaPlusLULUCF =
-  PoultryScope1OutputSchema.extend(LULUCFInScope1OutputSchema.shape).meta({
-    id: 'PoultryScope1OutputPlusLULUCF',
-    description: OUTPUTDESCRIPTIONS.scope1,
-  });
-
-export type PoultryScope1OutputPlusLULUCF = z.infer<
-  typeof PoultryScope1OutputSchemaPlusLULUCF
->;

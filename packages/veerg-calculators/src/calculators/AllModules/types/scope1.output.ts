@@ -1,11 +1,9 @@
 import { Scope1TotalsSchema } from '@/calculators/types/scope1.output';
-import { LULUCFOutputSchema } from '@/modules/lulucf/output';
 import { outputKey } from '@/tools/zod';
 import { OUTPUTDESCRIPTIONS } from '@/types/descriptions.schema';
 import { z } from 'zod';
 
-export const AllModulesScope1OutputSchema = LULUCFOutputSchema.safeExtend({
-  ...Scope1TotalsSchema.shape,
+export const AllModulesScope1OutputSchema = Scope1TotalsSchema.safeExtend({
   entericBeefCH4: outputKey(OUTPUTDESCRIPTIONS.entericCH4),
   manureManagementBeefCH4: outputKey(OUTPUTDESCRIPTIONS.manureCH4),
   manureAtmosphericDepositionBeefN2O: outputKey(OUTPUTDESCRIPTIONS.manureN2O),

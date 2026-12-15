@@ -1,23 +1,83 @@
 import {
+  CarbonCreditStatuses,
   CropOnlyProductionSystems,
+  DebrisBurnStatuses,
+  FireTypes,
   IBRA7Regions,
   PastureOnlyProductionSystems,
 } from '@/constants/enums';
-import { enumInput, literalInput, numberInput } from '@/tools/inputs';
+import {
+  enumInput,
+  enumInputOptional,
+  isProportion,
+  literalInput,
+  numberInput,
+  numberInputOptional,
+} from '@/tools/inputs';
 import {
   hectaresToSquareMetres,
   tonnesPerHectareToKgPerSquareMetres,
+  tonnesToKg,
 } from '@/tools/unit-conversion';
-import { area, massPerArea } from '@/tools/units';
+import { area, mass, massPerArea, realNumber } from '@/tools/units';
 import { object } from '@/types/schemas';
 
 import { hasIsInLeachingZoneInputSchema } from '@/calculators/types/has-is-in-leaching.input';
 import {
+  INTENSITIES,
   LAND_USE_16_2,
   N_LEACHING_16_4,
   N_SOIL_LOSS_16_3,
 } from '@/tools/modules';
 import { z } from 'zod';
+import { isoDateInput } from './dates';
+
+/** A biomass burning event in an activity area, for the inventory (chapter 16.2.1.4) */
+export const BurnInputSchema = object({
+  date: isoDateInput(
+    'Date of the burn (YYYY-MM-DD). Only burns dated in the reporting period are included, so a running list of burns can be kept from year to year.',
+  ),
+  fireType: enumInput(FireTypes, {
+    name: 'Fire',
+    description:
+      'The kind of fire. Wildfires can be excluded from the estimates. A debris burn after land clearing is allocated to products through the clearing simulation (chapter 16 A2.6.1), so it is left out of the burning allocated to products here.',
+    modules: [LAND_USE_16_2, INTENSITIES],
+  }),
+  areaBurntHectares: numberInput(
+    (val) => area(hectaresToSquareMetres(val)),
+    {
+      name: 'ag,i,j,y',
+      description: 'Area burnt. Derived from FullCAM output.',
+      modules: [LAND_USE_16_2],
+    },
+    (s) => s.min(0),
+  ),
+  massCH4TonnesPerHectare: numberInput(
+    (val) => massPerArea('CH4', tonnesPerHectareToKgPerSquareMetres(val)),
+    {
+      name: 'Eg=ch4,i,j,y',
+      description:
+        'Mass of CH4 from biomass burning, per hectare burnt. Derived from FullCAM output.',
+      method: '2',
+      modules: [LAND_USE_16_2],
+    },
+    (s) => s.min(0),
+  ),
+  massN2OTonnesPerHectare: numberInput(
+    (val) => massPerArea('N2O', tonnesPerHectareToKgPerSquareMetres(val)),
+    {
+      name: 'Eg=n2o,i,j,y',
+      description:
+        'Mass of N2O from biomass burning, per hectare burnt. Derived from FullCAM output.',
+      method: '2',
+      modules: [LAND_USE_16_2],
+    },
+    (s) => s.min(0),
+  ),
+}).meta({ id: 'LandUseBurnInput' });
+
+export type BurnInput = z.input<typeof BurnInputSchema>;
+export type BurnInputTransformed = z.output<typeof BurnInputSchema>;
 
 export const LandUseChangeActivityBaseInputSchema = object({
   activityAreaHectares: numberInput(
@@ -73,39 +133,171 @@ export const LandUseChangeActivityBaseInputSchema = object({
     },
     (s) => s.min(0),
   ),
-  massCH4FromBiomassBurningTonnesPerHectare: numberInput(
-    (val) => massPerArea('CH4', tonnesPerHectareToKgPerSquareMetres(val)),
+  burns: z.array(BurnInputSchema).optional().meta({
+    description:
+      'Biomass burning events in this activity area (chapter 16.2.1.4). Only burns dated in the reporting period are included.',
+  }),
+  carbonCreditStatus: enumInputOptional(CarbonCreditStatuses, {
+    name: 'Carbon credit status',
+    description:
+      'The carbon credit status of the reductions or removals from this LULUCF activity area. All emissions are included in the net total. Reductions that are transferred as a carbon credit to another party are not included in product emission intensities',
+    modules: [INTENSITIES],
+  }),
+  fractionToAllocateToIntensities: numberInputOptional(
+    realNumber,
     {
-      name: 'Eg=ch4,i,j,y',
+      name: 'fraction of lulucf to allocate',
       description:
-        'Mass CH4 from biomass burning. Derived from FullCAM output.',
-      method: '2',
-      modules: [LAND_USE_16_2],
+        'What fraction of the total LULUCF emissions from this activity area should be allocated to the products of this enterprise?',
+      modules: [INTENSITIES],
     },
-    (s) => s.min(0),
+    isProportion,
   ),
-  massN2OFromBiomassBurningTonnesPerHectare: numberInput(
-    (val) => massPerArea('N2O', tonnesPerHectareToKgPerSquareMetres(val)),
-    {
-      name: 'Eg=n2o,i,j,y',
-      description:
-        'Mass N2O from biomass burning. Derived from FullCAM output.',
-      method: '2',
-      modules: [LAND_USE_16_2],
-    },
-    (s) => s.min(0),
-  ),
+});
 
+/** The debris left by a land clearing, burnt within 3 years of the clearing, as included in a FullCAM simulation */
+const DebrisBurnInputSchema = object({
+  date: isoDateInput(
+    'Date of the burn, actual or planned (YYYY-MM-DD). Must be no more than 3 years (36 months) after the clearing.',
+  ),
+  status: enumInput(DebrisBurnStatuses, {
+    name: 'Debris burn status',
+    description:
+      'Whether the burn has happened, or is planned. A planned burn dated before the reporting period must be updated: mark it occurred, or rerun FullCAM without it and supply the earlier simulation as the previous assessment.',
+    modules: [INTENSITIES],
+  }),
   areaBurntHectares: numberInput(
     (val) => area(hectaresToSquareMetres(val)),
     {
-      name: 'ag,i,j,y',
-      description: 'Area burnt. Derived from FullCAM output.',
-      modules: [LAND_USE_16_2],
+      name: 'ag,i,j=1-3,y',
+      description: 'Area burnt in the debris burn',
+      modules: [INTENSITIES],
     },
     (s) => s.min(0),
   ),
+  massCH4TonnesPerHectare: numberInput(
+    (val) => massPerArea('CH4', tonnesPerHectareToKgPerSquareMetres(val)),
+    {
+      name: 'Eg=ch4,i,j=1-3,y',
+      description:
+        'Mass of CH4 emitted by the debris burn, per hectare burnt. Derived from the FullCAM simulation of the clearing.',
+      modules: [INTENSITIES],
+    },
+    (s) => s.min(0),
+  ),
+  massN2OTonnesPerHectare: numberInput(
+    (val) => massPerArea('N2O', tonnesPerHectareToKgPerSquareMetres(val)),
+    {
+      name: 'Eg=n2o,i,j=1-3,y',
+      description:
+        'Mass of N2O emitted by the debris burn, per hectare burnt. Derived from the FullCAM simulation of the clearing.',
+      modules: [INTENSITIES],
+    },
+    (s) => s.min(0),
+  ),
+}).meta({ id: 'DebrisBurnInput' });
+
+/** A FullCAM simulation of a land clearing over 20 years, for allocating its emissions to products (chapter 16 A2.6.1) */
+const ClearingSimulationInputSchema = object({
+  carbonMassInTreesBeforeClearingTonnesPerHectare: numberInput(
+    (val) => massPerArea('Carbon', tonnesPerHectareToKgPerSquareMetres(val)),
+    {
+      name: 'Ct,i,j=1-3,before',
+      description:
+        'Carbon mass in trees at the end of the year before clearing. Derived from FullCAM output.',
+      modules: [INTENSITIES],
+    },
+    (s) => s.min(0),
+  ),
+  carbonMassInTrees20YearsAfterClearingTonnesPerHectare: numberInput(
+    (val) => massPerArea('Carbon', tonnesPerHectareToKgPerSquareMetres(val)),
+    {
+      name: 'Ct,i,j=1-3,after',
+      description:
+        'Carbon mass in trees at the end of the 20th year after clearing. Derived from FullCAM output.',
+      modules: [INTENSITIES],
+    },
+    (s) => s.min(0),
+  ),
+  carbonMassInDebrisBeforeClearingTonnesPerHectare: numberInput(
+    (val) => massPerArea('Carbon', tonnesPerHectareToKgPerSquareMetres(val)),
+    {
+      name: 'Cd,i,j=1-3,before',
+      description:
+        'Carbon mass in debris at the end of the year before clearing. Derived from FullCAM output.',
+      modules: [INTENSITIES],
+    },
+    (s) => s.min(0),
+  ),
+  carbonMassInDebris20YearsAfterClearingTonnesPerHectare: numberInput(
+    (val) => massPerArea('Carbon', tonnesPerHectareToKgPerSquareMetres(val)),
+    {
+      name: 'Cd,i,j=1-3,after',
+      description:
+        'Carbon mass in debris at the end of the 20th year after clearing. Derived from FullCAM output.',
+      modules: [INTENSITIES],
+    },
+    (s) => s.min(0),
+  ),
+  debrisBurns: z.array(DebrisBurnInputSchema).optional().meta({
+    description:
+      'Burns of the cleared debris included in the simulation: every burn that happened, or is planned, within 3 years of the clearing',
+  }),
+}).meta({ id: 'ClearingSimulationInput' });
+
+/** The total of an earlier assessment of a clearing, when its simulation is no longer available */
+const previousTotalCO2eTonnes = numberInput(
+  (val) => mass('CO2e', tonnesToKg(val)),
+  {
+    name: 'Total - previous assessment',
+    description:
+      "The clearing's total emissions over the 20 years as previously assessed, in tonnes CO2e: the CO2 from the change in woody carbon stocks plus the CH4 and N2O from debris burning, Ci,j=1-3 + Eg,i,j=1-3",
+    modules: [INTENSITIES],
+  },
+);
+
+const lastReportedPeriodStartDate = isoDateInput(
+  'Start date of the last reporting period that used the previous assessment (YYYY-MM-DD). Every year of the clearing up to the end of that period is recalculated, and the difference is added to this reporting period.',
+);
+
+const PreviousClearingAssessmentInputSchema = z
+  .xor([
+    object({
+      lastReportedPeriodStartDate,
+      simulation: ClearingSimulationInputSchema,
+    }).meta({ title: 'Previous simulation' }),
+    object({
+      lastReportedPeriodStartDate,
+      totalCO2eTonnes: previousTotalCO2eTonnes,
+    }).meta({ title: 'Previous total' }),
+  ])
+  .meta({
+    description:
+      'Supply when the burn plans for the clearing changed since it was last reported: a burn that was not planned happened, or a planned burn did not. See chapter 16 A2.6.1 and Box 16.4.',
+  });
+
+const ClearingProductIntensityInputSchema = object({
+  simulation: ClearingSimulationInputSchema,
+  previousAssessment: PreviousClearingAssessmentInputSchema.optional(),
+}).meta({
+  id: 'ClearingProductIntensityInput',
+  description:
+    'Inputs for allocating the emissions from this clearing to products over the 20 years after it (chapter 16 A2.6.1)',
 });
+
+export type DebrisBurnInput = z.input<typeof DebrisBurnInputSchema>;
+export type ClearingSimulationInput = z.input<
+  typeof ClearingSimulationInputSchema
+>;
+export type ClearingSimulationInputTransformed = z.output<
+  typeof ClearingSimulationInputSchema
+>;
+export type PreviousClearingAssessmentInputTransformed = z.output<
+  typeof PreviousClearingAssessmentInputSchema
+>;
+export type ClearingProductIntensityInput = z.input<
+  typeof ClearingProductIntensityInputSchema
+>;
 
 const LandUseLandClearingBaseInputSchema =
   LandUseChangeActivityBaseInputSchema.extend({
@@ -115,6 +307,10 @@ const LandUseLandClearingBaseInputSchema =
       description: 'IBRA7 region of the activity area',
       modules: [LAND_USE_16_2, N_SOIL_LOSS_16_3, N_LEACHING_16_4],
     }),
+    clearingDate: isoDateInput(
+      'Date of the clearing (YYYY-MM-DD). With the reporting period, it gives the years since clearing, which set the share of the clearing emissions allocated to products this year.',
+    ),
+    productIntensity: ClearingProductIntensityInputSchema,
   });
 
 const carbonMassOfWoodProductsFromFullCAMSchema = z

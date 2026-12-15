@@ -19,9 +19,7 @@ export {
 export { CroppingOutput, CroppingOutputSchema } from './output';
 export {
   CroppingScope1Output,
-  CroppingScope1OutputPlusLULUCF,
   CroppingScope1OutputSchema,
-  CroppingScope1OutputSchemaPlusLULUCF,
 } from './scope1.output';
 export {
   CroppingScope3Output,

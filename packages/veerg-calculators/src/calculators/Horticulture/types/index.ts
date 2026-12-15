@@ -19,9 +19,7 @@ export {
 export { HorticultureOutput, HorticultureOutputSchema } from './output';
 export {
   HorticultureScope1Output,
-  HorticultureScope1OutputPlusLULUCF,
   HorticultureScope1OutputSchema,
-  HorticultureScope1OutputSchemaPlusLULUCF,
 } from './scope1.output';
 export {
   HorticultureScope3Output,

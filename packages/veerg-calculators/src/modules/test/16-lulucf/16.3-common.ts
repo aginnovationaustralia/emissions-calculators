@@ -38,9 +38,15 @@ export const getLandClearingEvent = (
     carbonMassInTreesPreviousYearTonnesPerHectare: nv(0),
     carbonMassInDebrisCurrentYearTonnesPerHectare: nv(0),
     carbonMassInDebrisPreviousYearTonnesPerHectare: nv(0),
-    massCH4FromBiomassBurningTonnesPerHectare: nv(0),
-    massN2OFromBiomassBurningTonnesPerHectare: nv(0),
-    areaBurntHectares: nv(0),
+    clearingDate: '2025-01-01',
+    productIntensity: {
+      simulation: {
+        carbonMassInTreesBeforeClearingTonnesPerHectare: nv(0),
+        carbonMassInTrees20YearsAfterClearingTonnesPerHectare: nv(0),
+        carbonMassInDebrisBeforeClearingTonnesPerHectare: nv(0),
+        carbonMassInDebris20YearsAfterClearingTonnesPerHectare: nv(0),
+      },
+    },
     region,
     activityAreaHectares: nv(activityAreaHectares),
     isInLeachingZone,

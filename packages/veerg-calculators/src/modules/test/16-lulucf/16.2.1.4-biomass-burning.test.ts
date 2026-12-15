@@ -11,6 +11,7 @@ import { LandClearingForestToGrasslandInput } from '@/modules/lulucf/land-use-ch
 import { getSheet } from '@/test/common/sheets';
 import { nv } from '@/tools/inputs';
 import XLSX from 'xlsx-populate';
+import { fromLulucfInput } from './lulucf-domain';
 import {
   compareInputsAndOutputs,
   createSheetExtractor,
@@ -46,15 +47,31 @@ const getCalculatorInput = (
     carbonMassInTreesPreviousYearTonnesPerHectare: nv(0),
     carbonMassInDebrisCurrentYearTonnesPerHectare: nv(0),
     carbonMassInDebrisPreviousYearTonnesPerHectare: nv(0),
-    massCH4FromBiomassBurningTonnesPerHectare: nv(massCH4PerHectare),
-    massN2OFromBiomassBurningTonnesPerHectare: nv(massN2OPerHectare),
-    areaBurntHectares: nv(areaBurnt),
+    clearingDate: '2025-01-01',
+    productIntensity: {
+      simulation: {
+        carbonMassInTreesBeforeClearingTonnesPerHectare: nv(0),
+        carbonMassInTrees20YearsAfterClearingTonnesPerHectare: nv(0),
+        carbonMassInDebrisBeforeClearingTonnesPerHectare: nv(0),
+        carbonMassInDebris20YearsAfterClearingTonnesPerHectare: nv(0),
+      },
+    },
+    burns: [
+      {
+        date: '2025-06-01',
+        fireType: 'plannedBurn',
+        areaBurntHectares: nv(areaBurnt),
+        massCH4TonnesPerHectare: nv(massCH4PerHectare),
+        massN2OTonnesPerHectare: nv(massN2OPerHectare),
+      },
+    ],
     region: 'Arnhem Coast',
     activityAreaHectares: nv(100),
   };
 
   const lulucfInput: LULUCFParentInput = {
     landUse: {
+      reportingPeriodStartDate: '2025-01-01',
       activities: [activity],
     },
   };
@@ -91,7 +108,7 @@ describe('16.2.1.4 Biomass Burning', () => {
 
     compareInputsAndOutputs(
       inputsAndOutputs,
-      calculate_16_2_1_4_BiomassBurningCH4,
+      fromLulucfInput(calculate_16_2_1_4_BiomassBurningCH4),
       '16.2',
     );
   });
@@ -106,7 +123,7 @@ describe('16.2.1.4 Biomass Burning', () => {
 
     compareInputsAndOutputs(
       inputsAndOutputs,
-      calculate_16_2_1_4_BiomassBurningN2O,
+      fromLulucfInput(calculate_16_2_1_4_BiomassBurningN2O),
       '16.2',
     );
   });

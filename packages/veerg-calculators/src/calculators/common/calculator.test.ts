@@ -1,12 +1,10 @@
-import { calculateLULUCF } from '@/modules/lulucf/calculate';
+import { calculateLULUCF, LULUCFResult } from '@/modules/lulucf/calculate';
 import {
-  LULUCFInScope1OutputSchema,
-  LULUCFOutput,
-  LULUCFOutputSchema,
+  LULUCFEmissionsOutputSchema,
+  LULUCFIntensitiesOutputSchema,
 } from '@/modules/lulucf/output';
 import { calculateElectricityScope2 } from '@/modules/scope2/14-electricity';
 import { calculateElectricityScope3 } from '@/modules/scope3/15.11-electricity';
-import { IntermediateScope1 } from '@/tools/calculators';
 import { Container, root } from '@/tools/containers';
 import { nv } from '@/tools/inputs';
 import { generateIntensity } from '@/tools/intensity';
@@ -26,7 +24,10 @@ import { createCalculator } from './calculator';
 
 // The enterprise level calculations are replaced with fixed values, so every number in the
 // result below can be worked out by hand.
-jest.mock('@/modules/lulucf/calculate', () => ({ calculateLULUCF: jest.fn() }));
+jest.mock('@/modules/lulucf/calculate', () => ({
+  ...jest.requireActual('@/modules/lulucf/calculate'),
+  calculateLULUCF: jest.fn(),
+}));
 jest.mock('@/modules/scope2/14-electricity', () => ({
   calculateElectricityScope2: jest.fn(),
 }));
@@ -41,21 +42,27 @@ const kg = <G extends Gas>(gas: G, amount: number, name: string) =>
 
 /*
   NOTE: Specific numbers with a worked example, to help exersize the quirks and edge cases of intensities
-  LULUCF, in tonnes CO2e:
+  LULUCF emissions, in tonnes CO2e:
     woodyCarbonStocksCO2           -4.0
     biomassBurningCH4               2.8  (100 kg CH4 x GWP 28)
     soilOrganicStockLossesCO2       1.0
     savannaFireBiomassBurningCO2e   0.5
-    harvestedWoodProductsCO2       -2.0  (reported, but left out of every total)
     everything else                 0
-  LULUCF total, excluding harvested wood products: 0.3
+  LULUCF emissions total: 0.3
+
+  LULUCF intensities, in tonnes CO2e:
+    woodyCarbonStocksNonLandClearingCO2  -1.0
+    woodyCarbonStocksLandClearingCO2     -0.5
+    biomassBurningLandClearingCH4         1.4  (50 kg CH4 x GWP 28)
+    soilOrganicStockLossesCO2             1.0
+    savannaFireBiomassBurningCO2e         0.5
+    everything else                       0
+  LULUCF intensities total: 1.4
+
+  harvestedWoodProductsCO2  -2.0  (reported, but left out of every total)
 */
-const lulucf: IntermediateScope1<LULUCFOutput> = {
-  woodyCarbonStocksCO2: kg('CO2', -4000, 'woodyCarbonStocksCO2'),
-  biomassBurningCH4: kg('CH4', 100, 'biomassBurningCH4'),
-  biomassBurningN2O: kg('N2O', 0, 'biomassBurningN2O'),
+const lulucfShared = {
   soilOrganicStockLossesCO2: kg('CO2', 1000, 'soilOrganicStockLossesCO2'),
-  harvestedWoodProductsCO2: kg('CO2', -2000, 'harvestedWoodProductsCO2'),
   nitrogenMineralisationSoilLossesN2O: kg(
     'N2O',
     0,
@@ -76,20 +83,90 @@ const lulucf: IntermediateScope1<LULUCFOutput> = {
     500,
     'savannaFireBiomassBurningCO2e',
   ),
-  perennialWoodyCropsRemovalsCO2: kg(
-    'CO2',
-    0,
-    'perennialWoodyCropsRemovalsCO2',
-  ),
-  perennialWoodyCropsEmissionsCO2: kg(
-    'CO2',
-    0,
-    'perennialWoodyCropsEmissionsCO2',
-  ),
 };
 
-const lulucfKeys = Object.keys(LULUCFOutputSchema.shape);
+const lulucf: LULUCFResult = {
+  emissions: {
+    ...lulucfShared,
+    perennialWoodyCropsRemovalsCO2: kg(
+      'CO2',
+      0,
+      'perennialWoodyCropsRemovalsCO2',
+    ),
+    perennialWoodyCropsEmissionsCO2: kg(
+      'CO2',
+      0,
+      'perennialWoodyCropsEmissionsCO2',
+    ),
+    woodyCarbonStocksCO2: kg('CO2', -4000, 'woodyCarbonStocksCO2'),
+    biomassBurningCH4: kg('CH4', 100, 'biomassBurningCH4'),
+    biomassBurningN2O: kg('N2O', 0, 'biomassBurningN2O'),
+  },
+  intensities: {
+    ...lulucfShared,
+    woodyCarbonStocksNonLandClearingCO2: kg(
+      'CO2',
+      -1000,
+      'woodyCarbonStocksNonLandClearingCO2',
+    ),
+    woodyCarbonStocksLandClearingCO2: kg(
+      'CO2',
+      -500,
+      'woodyCarbonStocksLandClearingCO2',
+    ),
+    biomassBurningNonLandClearingCH4: kg(
+      'CH4',
+      0,
+      'biomassBurningNonLandClearingCH4',
+    ),
+    biomassBurningLandClearingCH4: kg(
+      'CH4',
+      50,
+      'biomassBurningLandClearingCH4',
+    ),
+    biomassBurningNonLandClearingN2O: kg(
+      'N2O',
+      0,
+      'biomassBurningNonLandClearingN2O',
+    ),
+    biomassBurningLandClearingN2O: kg(
+      'N2O',
+      0,
+      'biomassBurningLandClearingN2O',
+    ),
+    landClearingAdjustmentCO2e: kg(
+      'CO2e',
+      0,
+      'landClearingAdjustmentCO2e',
+    ),
+    perennialWoodyCropsRotationCO2: kg(
+      'CO2',
+      0,
+      'perennialWoodyCropsRotationCO2',
+    ),
+    perennialWoodyCropsRotationBurningCH4: kg(
+      'CH4',
+      0,
+      'perennialWoodyCropsRotationBurningCH4',
+    ),
+    perennialWoodyCropsRotationBurningN2O: kg(
+      'N2O',
+      0,
+      'perennialWoodyCropsRotationBurningN2O',
+    ),
+  },
+  harvestedWoodProductsCO2: kg('CO2', -2000, 'harvestedWoodProductsCO2'),
+};
+
+const lulucfKeys = [
+  ...Object.keys(LULUCFEmissionsOutputSchema.shape),
+  ...Object.keys(LULUCFIntensitiesOutputSchema.shape),
+  'harvestedWoodProductsCO2',
+].filter((key) => key !== 'total');
+const lulucfEmissionsKeys = Object.keys(LULUCFEmissionsOutputSchema.shape);
+const lulucfIntensitiesKeys = Object.keys(LULUCFIntensitiesOutputSchema.shape);
 const LULUCF_TOTAL_TONNES = 0.3;
+const LULUCF_INTENSITIES_TOTAL_TONNES = 1.4;
 
 // Two activities, each with 3 t of scope 1 CO2 and half of the enterprise's electricity:
 // scope 1 = 6 t, scope 2 = 2 t, scope 3 = 1 t
@@ -107,9 +184,7 @@ const produced = () =>
 
 const IntensitySchema = z.object({ value: z.number() });
 const TestOutputSchema = z.object({
-  scope1: Scope1TotalsSchema.safeExtend({ fuelCO2: outputKey() }).extend(
-    LULUCFInScope1OutputSchema.shape,
-  ),
+  scope1: Scope1TotalsSchema.safeExtend({ fuelCO2: outputKey() }),
   scope2: Scope2OutputSchema,
   scope3: Scope3TotalsSchema.safeExtend({ electricity: outputKey() }),
   intensities: z.object({
@@ -193,14 +268,12 @@ describe('createCalculator LULUCF reporting', () => {
   });
 
   describe('scope 1', () => {
-    it('still carries every LULUCF key, for backwards compatibility', () => {
+    it('has no LULUCF keys', () => {
       const { scope1 } = calculate();
 
       for (const key of lulucfKeys) {
-        expect(scope1).toHaveProperty(key);
+        expect(scope1).not.toHaveProperty(key);
       }
-      expect(scope1.woodyCarbonStocksCO2.amountTonnesCO2e).toBeCloseTo(-4);
-      expect(scope1.harvestedWoodProductsCO2.amountTonnesCO2e).toBeCloseTo(-2);
     });
 
     it('leaves LULUCF out of its totals', () => {
@@ -215,25 +288,51 @@ describe('createCalculator LULUCF reporting', () => {
   });
 
   describe('lulucf', () => {
-    it('reports every LULUCF key at the top level', () => {
-      const result = calculate();
+    it('reports every LULUCF emissions key under lulucf.emissions', () => {
+      const { lulucf } = calculate();
 
-      for (const key of lulucfKeys) {
-        expect(result.lulucf).toHaveProperty(key);
+      for (const key of lulucfEmissionsKeys) {
+        expect(lulucf.emissions).toHaveProperty(key);
       }
-      expect(result.lulucf.woodyCarbonStocksCO2.amountTonnesCO2e).toBeCloseTo(
-        -4,
-      );
-      expect(result.lulucf.biomassBurningCH4.amountTonnesCO2e).toBeCloseTo(2.8);
       expect(
-        result.lulucf.harvestedWoodProductsCO2.amountTonnesCO2e,
-      ).toBeCloseTo(-2);
+        lulucf.emissions.woodyCarbonStocksCO2.amountTonnesCO2e,
+      ).toBeCloseTo(-4);
+      expect(lulucf.emissions.biomassBurningCH4.amountTonnesCO2e).toBeCloseTo(
+        2.8,
+      );
     });
 
-    it('has a total that excludes harvested wood products', () => {
-      const result = calculate();
+    it('reports every LULUCF intensities key under lulucf.intensities', () => {
+      const { lulucf } = calculate();
 
-      expect(result.lulucf.total.tonnesCO2e).toBeCloseTo(LULUCF_TOTAL_TONNES);
+      for (const key of lulucfIntensitiesKeys) {
+        expect(lulucf.intensities).toHaveProperty(key);
+      }
+      expect(
+        lulucf.intensities.woodyCarbonStocksLandClearingCO2.amountTonnesCO2e,
+      ).toBeCloseTo(-0.5);
+      expect(
+        lulucf.intensities.biomassBurningLandClearingCH4.amountTonnesCO2e,
+      ).toBeCloseTo(1.4);
+    });
+
+    it('reports harvested wood products separately', () => {
+      const { lulucf } = calculate();
+
+      expect(lulucf.harvestedWoodProductsCO2.amountTonnesCO2e).toBeCloseTo(-2);
+      expect(lulucf.emissions).not.toHaveProperty('harvestedWoodProductsCO2');
+      expect(lulucf.intensities).not.toHaveProperty('harvestedWoodProductsCO2');
+    });
+
+    it('has totals that exclude harvested wood products', () => {
+      const { lulucf } = calculate();
+
+      expect(lulucf.emissions.total.tonnesCO2e).toBeCloseTo(
+        LULUCF_TOTAL_TONNES,
+      );
+      expect(lulucf.intensities.total.tonnesCO2e).toBeCloseTo(
+        LULUCF_INTENSITIES_TOTAL_TONNES,
+      );
     });
   });
 
@@ -252,12 +351,13 @@ describe('createCalculator LULUCF reporting', () => {
   describe('intensities', () => {
     const totalProducedKg = PRODUCED_PER_ACTIVITY_KG * ACTIVITY_COUNT;
 
-    it('including LULUCF uses the net total, which excludes harvested wood products', () => {
+    it('including LULUCF uses the LULUCF intensities total, which excludes harvested wood products', () => {
       const { intensities } = calculate();
 
-      // 9.3 t net / 2000 kg produced
+      // 10.4 t / 2000 kg produced
       expect(intensities.intensityIncludingLULUCF.value).toBeCloseTo(
-        ((6 + 2 + 1 + LULUCF_TOTAL_TONNES) * 1000) / totalProducedKg,
+        ((6 + 2 + 1 + LULUCF_INTENSITIES_TOTAL_TONNES) * 1000) /
+          totalProducedKg,
       );
     });
 

@@ -32,6 +32,10 @@ export type FullCAMOutputKeyFields = {
   carbonMassInForestProductsPerHectare: number; // Cp,i,j=6-7,y
   ch4FromBiomassBurningPerHectare: number; // Eg,i,j,y for g = CH4
   n2oFromBiomassBurningPerHectare: number; // Eg,i,j,y for g = N2O
+  carbonMassInTreesYearBeforeClearingTonnesPerHectare: number; // Ct,i,j=1-3,before
+  carbonMassInTrees20YearsAfterClearingTonnesPerHectare: number; // Ct,i,j=1-3,after
+  carbonMassInDebrisYearBeforeClearingTonnesPerHectare: number; // Cd,i,j=1-3,before
+  carbonMassInDebris20YearsAfterClearingTonnesPerHectare: number; // Cd,i,j=1-3,after
 };
 
 export type BatchSimulationRequest = {

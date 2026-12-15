@@ -1,5 +1,10 @@
-import { calculateLULUCF } from '@/modules/lulucf/calculate';
-import { LULUCFOutput } from '@/modules/lulucf/output';
+import {
+  calculateLULUCF,
+  LULUCFResult,
+  serialiseLULUCF,
+  sumLULUCF,
+  totalLULUCF,
+} from '@/modules/lulucf/calculate';
 import { calculate10SolidWasteEmissions } from '@/modules/scope1/10-solid-waste';
 import {
   calculate51InorganicFertiliser,
@@ -21,6 +26,9 @@ import { IntermediateScope1, mergeScopeOutputs } from '@/tools/calculators';
 import { Container } from '@/tools/containers';
 import {
   buildCalculatorLedger,
+  CalculatorLedger,
+  exposeTonnesCO2e,
+  GasContainer,
   serialiseCalculatorLedger,
 } from '@/tools/ledger';
 import { Mass } from '@/tools/units';
@@ -46,7 +54,6 @@ import { ForestryPlantationInputTransformed } from './types/plantation.input';
 const calculateScope1Forestry = (
   plantation: ForestryPlantationInputTransformed,
   context: ExecutionContext<ConstantsForForestryCalculator>,
-  lulucf: IntermediateScope1<LULUCFOutput>,
 ): IntermediateScope1<ForestryScope1Output> => {
   // 5.1 Inorganic and urea fertiliser application
   const { inorganicFertiliserN2O, inorganicFertiliserCO2 } =
@@ -67,11 +74,6 @@ const calculateScope1Forestry = (
   const { solidWasteCO2, solidWasteCH4, solidWasteN2O } =
     calculate10SolidWasteEmissions(plantation, context);
 
-  /*
-   * Specific LULUCF chapters: 16.2.1.2, 16.2.1.7, 16.2.1.8
-   * Additional lulucf chapters can also be triggered if the right activity types are supplied on the plantation
-   */
-
   return {
     fuelTransportCO2,
     fuelTransportCH4,
@@ -85,7 +87,6 @@ const calculateScope1Forestry = (
     solidWasteCO2,
     solidWasteCH4,
     solidWasteN2O,
-    ...lulucf,
   };
 };
 
@@ -143,6 +144,25 @@ const calculateScope3Forestry = (
 
 const calculatorName = 'forestry';
 
+/** Serialises a ledger with its LULUCF reported alongside, and included in the net total */
+const serialiseWithLULUCF = <
+  E1 extends Record<string, GasContainer>,
+  E2 extends Record<string, GasContainer>,
+  E3 extends Record<string, GasContainer>,
+>(
+  ledger: CalculatorLedger<E1, E2, E3>,
+  lulucf: LULUCFResult,
+) => {
+  const lulucfTotals = totalLULUCF(lulucf);
+  return {
+    ...serialiseCalculatorLedger(ledger),
+    lulucf: serialiseLULUCF(lulucf, lulucfTotals),
+    net: {
+      total: exposeTonnesCO2e(ledger.net.plus(lulucfTotals.emissions)),
+    },
+  };
+};
+
 export const calculateForestry = (
   input: ForestryInputTransformed,
   context: ExecutionContext<ConstantsForForestryCalculator>,
@@ -157,9 +177,13 @@ export const calculateForestry = (
   );
   const activities = input.plantations;
   const activityResults = activities.map((activity, ix) => {
-    const lulucfForActivity = calculateLULUCF(activity, context);
     return {
-      scope1: calculateScope1Forestry(activity, context, lulucfForActivity),
+      scope1: calculateScope1Forestry(activity, context),
+      /*
+       * Specific LULUCF chapters: 16.2.1.2, 16.2.1.7, 16.2.1.8
+       * Additional lulucf chapters can also be triggered if the right activity types are supplied on the plantation
+       */
+      lulucf: calculateLULUCF(activity, context),
       scope2: calculateScope2(activity, enterpriseScope2Electricity),
       scope3: calculateScope3Forestry(
         activity,
@@ -174,12 +198,16 @@ export const calculateForestry = (
 
   const merged = mergeScopeOutputs(activityResults, ForestryOutputSchema.shape);
   const enterprise = buildCalculatorLedger(merged);
+  const lulucf = sumLULUCF(
+    activityResults.map((activity) => activity.lulucf),
+    calculateLULUCF({}, context),
+  );
 
   return {
-    ...serialiseCalculatorLedger(enterprise),
+    ...serialiseWithLULUCF(enterprise, lulucf),
     intermediate: activityResults.map((activity) => ({
       id: activity.meta.id,
-      ...serialiseCalculatorLedger(buildCalculatorLedger(activity)),
+      ...serialiseWithLULUCF(buildCalculatorLedger(activity), activity.lulucf),
     })),
   };
 };

@@ -37,6 +37,7 @@ const createPerennialCropInput = (
       return {
         cropType,
         plantings,
+        rotationLengthYears: nv(20),
         clearings: [],
         calculationMethod: '2 (stem density)',
         actualStemDensityPerHectare: nv(method2ActualStemDensity),
@@ -47,6 +48,7 @@ const createPerennialCropInput = (
       return {
         cropType,
         plantings,
+        rotationLengthYears: nv(20),
         clearings: [],
         calculationMethod: '2 (BAM)',
         biomassAtMaturityTonnesPerHectare: nv(method2BiomassAtMaturity),
@@ -56,6 +58,7 @@ const createPerennialCropInput = (
     return {
       cropType,
       plantings,
+      rotationLengthYears: nv(20),
       clearings: [],
       calculationMethod: '1',
     };
@@ -64,6 +67,7 @@ const createPerennialCropInput = (
   return {
     cropType,
     plantings,
+    rotationLengthYears: nv(20),
     clearings: [],
     calculationMethod: '1',
   };
@@ -130,8 +134,9 @@ const getCalculatorInput = (
   return LULUCFParentInputSchema.parse(lulucfInput);
 };
 
+// The sheet reports removals as a positive amount, but the calculator returns them as negative CO2
 const getExpectedOutput = (sheet: XLSX.Sheet, row: number): number => {
-  return Number(sheet.cell(`P${row}`).value());
+  return -Number(sheet.cell(`P${row}`).value());
 };
 
 const extractInputsAndOutput = createSheetExtractor(

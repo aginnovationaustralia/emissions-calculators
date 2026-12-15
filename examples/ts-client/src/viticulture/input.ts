@@ -426,9 +426,15 @@ const landUseChangeActivityMethod1: FarmForestryInput = {
   carbonMassInTreesPreviousYearTonnesPerHectare: { value: 100 },
   carbonMassInDebrisCurrentYearTonnesPerHectare: { value: 10.5 },
   carbonMassInDebrisPreviousYearTonnesPerHectare: { value: 10 },
-  massCH4FromBiomassBurningTonnesPerHectare: { value: 0.01 },
-  massN2OFromBiomassBurningTonnesPerHectare: { value: 0.001 },
-  areaBurntHectares: { value: 2 },
+  burns: [
+    {
+      date: '2025-06-01',
+      fireType: 'plannedBurn',
+      areaBurntHectares: { value: 2 },
+      massCH4TonnesPerHectare: { value: 0.01 },
+      massN2OTonnesPerHectare: { value: 0.001 },
+    },
+  ],
   carbonMassOfWoodProducts: carbonMassOfWoodProductsMethod1,
 };
 
@@ -462,6 +468,7 @@ const perennialCropMethod1: PerennialCropMethod1Input = {
   calculationMethod: '1',
   cropType: 'Almonds',
   plantings: [perennialCropPlanting],
+  rotationLengthYears: { value: 25 },
   clearings: [perennialCropClearingMethod1],
 };
 
@@ -471,16 +478,19 @@ const perennialCropMethod2: PerennialCropFullMethod2StemDensityInput = {
   actualStemDensityPerHectare: { value: 300 },
   biomassAtMaturityTonnesPerHectare: { value: 50 },
   plantings: [perennialCropPlanting],
+  rotationLengthYears: { value: 25 },
   clearings: [perennialCropClearingMethod2],
 };
 
 const landUseMethod1: LULUCFInput = {
+  reportingPeriodStartDate: '2025-01-01',
   activities: [landUseChangeActivityMethod1],
   burning: [burning],
   perennialCrops: [perennialCropMethod1],
 };
 
 const landUseMethod2: LULUCFInput = {
+  reportingPeriodStartDate: '2025-01-01',
   activities: [landUseChangeActivityMethod2],
   burning: [burning],
   perennialCrops: [perennialCropMethod2],

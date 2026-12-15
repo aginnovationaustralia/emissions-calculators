@@ -17,10 +17,5 @@ export {
   GrainsIntermediateOutputSchema,
 } from './intermediate.output';
 export { GrainsOutput, GrainsOutputSchema } from './output';
-export {
-  GrainsScope1Output,
-  GrainsScope1OutputPlusLULUCF,
-  GrainsScope1OutputSchema,
-  GrainsScope1OutputSchemaPlusLULUCF,
-} from './scope1.output';
+export { GrainsScope1Output, GrainsScope1OutputSchema } from './scope1.output';
 export { GrainsScope3Output, GrainsScope3OutputSchema } from './scope3.output';

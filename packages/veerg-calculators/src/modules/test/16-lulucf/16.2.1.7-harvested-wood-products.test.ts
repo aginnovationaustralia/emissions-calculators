@@ -12,6 +12,7 @@ import {
 import { getSheet } from '@/test/common/sheets';
 import { nv } from '@/tools/inputs';
 import XLSX from 'xlsx-populate';
+import { fromLulucfInput } from './lulucf-domain';
 import { CellFn } from '../3.2-beef-enteric/common';
 import {
   compareInputsAndOutputs,
@@ -70,9 +71,6 @@ const getCalculatorInput = (
     carbonMassInTreesPreviousYearTonnesPerHectare: nv(0),
     carbonMassInDebrisCurrentYearTonnesPerHectare: nv(0),
     carbonMassInDebrisPreviousYearTonnesPerHectare: nv(0),
-    areaBurntHectares: nv(0),
-    massCH4FromBiomassBurningTonnesPerHectare: nv(0),
-    massN2OFromBiomassBurningTonnesPerHectare: nv(0),
   };
 
   const lulucfInput: LULUCFParentInput = {
@@ -104,7 +102,7 @@ describe('16.2.1.7 Harvested Wood Products', () => {
 
     compareInputsAndOutputs(
       inputsAndOutputs,
-      calculate_16_2_1_7_HarvestedWoodProducts,
+      fromLulucfInput(calculate_16_2_1_7_HarvestedWoodProducts),
       '16.2',
     );
   });
@@ -119,7 +117,7 @@ describe('16.2.1.7 Harvested Wood Products', () => {
 
     compareInputsAndOutputs(
       inputsAndOutputs,
-      calculate_16_2_1_7_HarvestedWoodProducts,
+      fromLulucfInput(calculate_16_2_1_7_HarvestedWoodProducts),
       '16.2',
     );
   });

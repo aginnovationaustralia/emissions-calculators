@@ -7815,6 +7815,33 @@ export const lulucfConstants: LULUCFConstants = {
       BARc: tonnesCarbonPerHectarePerYear(0.3),
     },
   },
+
+  /**
+   * @description Discount factor based on a linear decline for attributing land clearing emissions to a year since clearing
+   * @reference VEERG Table 16.27
+   */
+  DISCOUNT_FACTORS: {
+    0: realNumber(0.0975),
+    1: realNumber(0.0925),
+    2: realNumber(0.0875),
+    3: realNumber(0.0825),
+    4: realNumber(0.0775),
+    5: realNumber(0.0725),
+    6: realNumber(0.0675),
+    7: realNumber(0.0625),
+    8: realNumber(0.0575),
+    9: realNumber(0.0525),
+    10: realNumber(0.0475),
+    11: realNumber(0.0425),
+    12: realNumber(0.0375),
+    13: realNumber(0.0325),
+    14: realNumber(0.0275),
+    15: realNumber(0.0225),
+    16: realNumber(0.0175),
+    17: realNumber(0.0125),
+    18: realNumber(0.0075),
+    19: realNumber(0.0025),
+  },
 };
 
 const aquacultureEF = massPerMass('N2O', 'Fish', 0.00169);

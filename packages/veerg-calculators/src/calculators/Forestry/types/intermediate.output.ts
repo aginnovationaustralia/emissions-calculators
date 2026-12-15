@@ -1,3 +1,4 @@
+import { LULUCFOutputSchema } from '@/modules/lulucf/output';
 import { ActivityNetOutputSchema } from '@/calculators/types/activity-net.output';
 import { Scope2OutputSchema } from '@/calculators/types/scope2.output';
 import { intermediateEmissionsOutput } from '@/types/schemas';
@@ -11,6 +12,7 @@ export const ForestryIntermediateOutputSchema = intermediateEmissionsOutput(
     scope1: ForestryScope1OutputSchema,
     scope2: Scope2OutputSchema,
     scope3: ForestryScope3OutputSchema,
+    lulucf: LULUCFOutputSchema,
     net: ActivityNetOutputSchema,
   },
 );

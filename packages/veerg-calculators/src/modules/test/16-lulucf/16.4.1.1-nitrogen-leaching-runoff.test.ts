@@ -7,6 +7,7 @@ import {
 import { LandUseChangeActivityInput } from '@/modules/lulucf/land-use-change-activity-input';
 import { getSheet } from '@/test/common/sheets';
 import XLSX from 'xlsx-populate';
+import { fromLulucfInput } from './lulucf-domain';
 import {
   compareInputsAndOutputs,
   createSheetExtractor,
@@ -32,6 +33,7 @@ const getCalculatorInput = (
 
   const lulucfInput: LULUCFParentInput = {
     landUse: {
+      reportingPeriodStartDate: '2025-01-01',
       activities: [activity],
     },
   };
@@ -59,7 +61,7 @@ describe('16.4.1.1 Nitrogen Leaching and Runoff', () => {
 
     compareInputsAndOutputs(
       inputsAndOutputs,
-      calculate_16_4_1_1_NitrogenLeachingAndRunoff,
+      fromLulucfInput(calculate_16_4_1_1_NitrogenLeachingAndRunoff),
       '16.4',
     );
   });

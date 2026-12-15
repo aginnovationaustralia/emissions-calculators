@@ -1,5 +1,10 @@
 import { LandUseChangeActivityInput } from '@/modules/lulucf';
 import {
+  isInPeriod,
+  reportingPeriodFrom,
+  toIsoDate,
+} from '@/modules/lulucf/dates';
+import {
   FarmForestryInput,
   HumanInducedNationalRegenerationInput,
   LandClearingForestToCroplandInput,
@@ -7,7 +12,12 @@ import {
   LandClearingForestToSettlementsInput,
 } from '@/modules/lulucf/land-use-change-activity-input';
 import { nv } from '@/tools/inputs';
-import { FullCAMResults, isAreaClearable } from './input';
+import {
+  FullCAMAreaInputTransformed,
+  FullCAMResults,
+  isAreaClearable,
+} from './input';
+import { reportingYearStartDate } from './reporting-year';
 import type {
   FullCAMOutputKeyFields,
   InputAreaWithOutputKeyFields,
@@ -26,12 +36,75 @@ const carbonMassFields = (keyFields: FullCAMOutputKeyFields) => ({
   carbonMassInTreesPreviousYearTonnesPerHectare: nv(
     keyFields.carbonMassInTreesPerHectarePrevYear,
   ),
-  massCH4FromBiomassBurningTonnesPerHectare: nv(
-    keyFields.ch4FromBiomassBurningPerHectare,
-  ),
-  massN2OFromBiomassBurningTonnesPerHectare: nv(
-    keyFields.n2oFromBiomassBurningPerHectare,
-  ),
+});
+
+/** The start of the reporting year FullCAM extracted results for */
+const reportingPeriodStartDate = (input: FullCAMAreaInputTransformed) =>
+  reportingYearStartDate(input.endYear, input.endMonth);
+
+/**
+ * The fire emissions FullCAM simulated for the reporting year, as one burn over the whole area.
+ * FullCAM sums the year's fires, so the burn is dated by the area's fire event in the reporting
+ * year when there is exactly one, and otherwise by the start of the reporting year. It is a
+ * wildfire only when every fire event in the reporting year is a wildfire.
+ */
+const burnFields = (
+  input: FullCAMAreaInputTransformed,
+  keyFields: FullCAMOutputKeyFields,
+): Pick<LandUseChangeActivityInput, 'burns'> => {
+  const { ch4FromBiomassBurningPerHectare, n2oFromBiomassBurningPerHectare } =
+    keyFields;
+
+  if (!ch4FromBiomassBurningPerHectare && !n2oFromBiomassBurningPerHectare) {
+    return {};
+  }
+
+  const periodStart = reportingPeriodStartDate(input);
+  const period = reportingPeriodFrom(new Date(periodStart));
+  const inPeriod = (event: { fireDate: Date }) =>
+    isInPeriod(event.fireDate, period);
+  const wildfires = input.wildfireEvents.filter(inPeriod);
+  const prescribedBurns = input.prescribedBurnEvents.filter(inPeriod);
+  const events = [...wildfires, ...prescribedBurns];
+
+  return {
+    burns: [
+      {
+        date: events.length === 1 ? toIsoDate(events[0].fireDate) : periodStart,
+        fireType:
+          wildfires.length > 0 && prescribedBurns.length === 0
+            ? 'wildfire'
+            : 'plannedBurn',
+        areaBurntHectares: nv(input.areaHectares),
+        massCH4TonnesPerHectare: nv(ch4FromBiomassBurningPerHectare),
+        massN2OTonnesPerHectare: nv(n2oFromBiomassBurningPerHectare),
+      },
+    ],
+  };
+};
+
+/** The clearing's 20 year simulation for allocating to products (A2.6.1). FullCAM areas don't simulate a debris burn. */
+const landClearingFields = (
+  clearingDate: Date,
+  keyFields: FullCAMOutputKeyFields,
+) => ({
+  clearingDate: toIsoDate(clearingDate),
+  productIntensity: {
+    simulation: {
+      carbonMassInTreesBeforeClearingTonnesPerHectare: nv(
+        keyFields.carbonMassInTreesYearBeforeClearingTonnesPerHectare,
+      ),
+      carbonMassInTrees20YearsAfterClearingTonnesPerHectare: nv(
+        keyFields.carbonMassInTrees20YearsAfterClearingTonnesPerHectare,
+      ),
+      carbonMassInDebrisBeforeClearingTonnesPerHectare: nv(
+        keyFields.carbonMassInDebrisYearBeforeClearingTonnesPerHectare,
+      ),
+      carbonMassInDebris20YearsAfterClearingTonnesPerHectare: nv(
+        keyFields.carbonMassInDebris20YearsAfterClearingTonnesPerHectare,
+      ),
+    },
+  },
 });
 /**
  * Maps FullCAM simulation output into the emissions package `landUse` shape. The key values that can be extracted from the
@@ -66,9 +139,6 @@ export function generateLulucfInput(
                 ),
                 calculationMethod: '1',
               },
-              areaBurntHectares: nv(input.areaHectares),
-              massCH4FromBiomassBurningTonnesPerHectare: nv(0),
-              massN2OFromBiomassBurningTonnesPerHectare: nv(0),
             };
 
             baseActivities.push(farmForestryEvent);
@@ -78,17 +148,12 @@ export function generateLulucfInput(
             const clearedToCrops: LandClearingForestToCroplandInput = {
               type: 'landClearingForestToCropland',
               ...carbonMassFields(keyFields),
+              ...burnFields(input, keyFields),
               activityAreaHectares: nv(input.areaHectares),
-              areaBurntHectares: nv(input.areaHectares),
               cropProductionSystem: clearingEvent.cropProductionSystem,
               isInLeachingZone: input.isInLeachingZone,
-              massCH4FromBiomassBurningTonnesPerHectare: nv(
-                keyFields.ch4FromBiomassBurningPerHectare,
-              ),
-              massN2OFromBiomassBurningTonnesPerHectare: nv(
-                keyFields.n2oFromBiomassBurningPerHectare,
-              ),
               region: input.region,
+              ...landClearingFields(clearingEvent.clearingDate, keyFields),
             };
 
             baseActivities.push(clearedToCrops);
@@ -96,17 +161,12 @@ export function generateLulucfInput(
             const clearedToPasture: LandClearingForestToGrasslandInput = {
               type: 'landClearingForestToGrassland',
               ...carbonMassFields(keyFields),
+              ...burnFields(input, keyFields),
               activityAreaHectares: nv(input.areaHectares),
-              areaBurntHectares: nv(input.areaHectares),
               pastureProductionSystem: clearingEvent.pastureProductionSystem,
               isInLeachingZone: input.isInLeachingZone,
-              massCH4FromBiomassBurningTonnesPerHectare: nv(
-                keyFields.ch4FromBiomassBurningPerHectare,
-              ),
-              massN2OFromBiomassBurningTonnesPerHectare: nv(
-                keyFields.n2oFromBiomassBurningPerHectare,
-              ),
               region: input.region,
+              ...landClearingFields(clearingEvent.clearingDate, keyFields),
             };
 
             baseActivities.push(clearedToPasture);
@@ -114,17 +174,12 @@ export function generateLulucfInput(
             const clearedToSettlement: LandClearingForestToSettlementsInput = {
               type: 'landClearingForestToSettlements',
               ...carbonMassFields(keyFields),
+              ...burnFields(input, keyFields),
               activityAreaHectares: nv(input.areaHectares),
-              areaBurntHectares: nv(input.areaHectares),
               pastureProductionSystem: 'Non-irrigated pasture',
               isInLeachingZone: input.isInLeachingZone,
-              massCH4FromBiomassBurningTonnesPerHectare: nv(
-                keyFields.ch4FromBiomassBurningPerHectare,
-              ),
-              massN2OFromBiomassBurningTonnesPerHectare: nv(
-                keyFields.n2oFromBiomassBurningPerHectare,
-              ),
               region: input.region,
+              ...landClearingFields(clearingEvent.clearingDate, keyFields),
             };
 
             baseActivities.push(clearedToSettlement);
@@ -134,8 +189,8 @@ export function generateLulucfInput(
           const regenEvent: HumanInducedNationalRegenerationInput = {
             type: 'humanInducedNaturalRegeneration',
             activityAreaHectares: nv(input.areaHectares),
-            areaBurntHectares: nv(input.areaHectares),
             ...carbonMassFields(keyFields),
+            ...burnFields(input, keyFields),
           };
 
           baseActivities.push(regenEvent);
@@ -145,8 +200,8 @@ export function generateLulucfInput(
         const regenEvent: HumanInducedNationalRegenerationInput = {
           type: 'humanInducedNaturalRegeneration',
           activityAreaHectares: nv(input.areaHectares),
-          areaBurntHectares: nv(input.areaHectares),
           ...carbonMassFields(keyFields),
+          ...burnFields(input, keyFields),
         };
 
         baseActivities.push(regenEvent);

@@ -1,4 +1,6 @@
 import { isDefined } from '@/common/filters';
+import { FullCAMAreaInputTransformed } from './input';
+import { isInReportingYear, reportingYearOfDate } from './reporting-year';
 import { Result } from './result';
 import {
   AreaPlotContent,
@@ -178,13 +180,7 @@ function isInReportingYearForEmissions(
   endYear: number,
   endMonth: number,
 ): boolean {
-  if (endMonth === 6) {
-    return (
-      (line.year === endYear - 1 && line.month >= 7) ||
-      (line.year === endYear && line.month <= 6)
-    );
-  }
-  return line.year === endYear;
+  return isInReportingYear(line.year, line.month, endYear, endMonth);
 }
 
 function finiteOrZero(value: number): number {
@@ -231,6 +227,67 @@ const findCarbonMassInForestProductsForEvent = (
   );
 };
 
+/** The reporting year the clearing falls in, e.g. 2024 for a clearing in September 2023 when reporting financial years */
+const getClearingEventYear = (input: FullCAMAreaInputTransformed) => {
+  if (input.initialTrees === false || input.clearingEvent === undefined) {
+    return undefined;
+  }
+
+  return reportingYearOfDate(input.clearingEvent.clearingDate, input.endMonth);
+};
+
+const getKeyValuesForLandClearing = (
+  lines: FullCAMOutputLine[],
+  endMonth: number,
+  area: AreaPlotContent,
+) => {
+  const clearingYear = getClearingEventYear(area.input);
+
+  if (!clearingYear) {
+    return Result.ok({
+      carbonMassInTreesYearBeforeClearingTonnesPerHectare: 0,
+      carbonMassInTrees20YearsAfterClearingTonnesPerHectare: 0,
+      carbonMassInDebrisYearBeforeClearingTonnesPerHectare: 0,
+      carbonMassInDebris20YearsAfterClearingTonnesPerHectare: 0,
+    });
+  }
+
+  const yearBeforeClearing = clearingYear - 1;
+  const after20Years = clearingYear + 19;
+
+  const rowYearBeforeClearing = findRequiredRow(
+    lines,
+    yearBeforeClearing,
+    endMonth,
+    'year before clearing',
+  );
+  const rowAfter20Years = findRequiredRow(
+    lines,
+    after20Years,
+    endMonth,
+    '20 years after clearing',
+  );
+
+  if (rowYearBeforeClearing.isErr) {
+    return Result.err({ area, error: rowYearBeforeClearing.error });
+  }
+
+  if (rowAfter20Years.isErr) {
+    return Result.err({ area, error: rowAfter20Years.error });
+  }
+
+  return Result.ok({
+    carbonMassInTreesYearBeforeClearingTonnesPerHectare:
+      rowYearBeforeClearing.value.carbonMassOfTreesTCPerHectare,
+    carbonMassInTrees20YearsAfterClearingTonnesPerHectare:
+      rowAfter20Years.value.carbonMassOfTreesTCPerHectare,
+    carbonMassInDebrisYearBeforeClearingTonnesPerHectare:
+      rowYearBeforeClearing.value.carbonMassOfForestDebrisTCPerHectare,
+    carbonMassInDebris20YearsAfterClearingTonnesPerHectare:
+      rowAfter20Years.value.carbonMassOfForestDebrisTCPerHectare,
+  });
+};
+
 /**
  * Builds {@link FullCAMOutputKeyFields} from sorted monthly FullCAM lines. See block comment above
  * {@link ExtractionOptions} for methodology; calendar vs financial year follows `endMonth` (12 vs 6).
@@ -240,6 +297,7 @@ export const generateSummaryFromLines = (
   area: AreaPlotContent,
 ): FullCAMAreaResult<InputAreaWithOutputKeyFields> => {
   const { endYear, endMonth } = area.input;
+
   // NOTE: Guidelines chapter implies end month should always be a terminal, but example plots include other final months
   const terminalMonth = endMonth;
   const prevYear = endYear - 1;
@@ -274,6 +332,16 @@ export const generateSummaryFromLines = (
   const carbonMassInForestProductsPerHectare =
     carbonMassInForestProductsPerHectareResult.value;
 
+  const keyFieldsForLandClearing = getKeyValuesForLandClearing(
+    lines,
+    endMonth,
+    area,
+  );
+
+  if (keyFieldsForLandClearing.isErr) {
+    return keyFieldsForLandClearing;
+  }
+
   return Result.ok({
     area,
     keyFields: {
@@ -287,6 +355,7 @@ export const generateSummaryFromLines = (
       carbonMassInForestProductsPerHectare, // Cp,i,j=6-7
       ch4FromBiomassBurningPerHectare: ch4, // Eg,i,j,y for g = CH4
       n2oFromBiomassBurningPerHectare: n2o, // Eg,i,j,y for g = N2O
+      ...keyFieldsForLandClearing.value,
     },
   });
 };
