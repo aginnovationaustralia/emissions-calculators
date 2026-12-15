@@ -1,6 +1,9 @@
 import { calculateEmissions, RiceInput, SugarInput } from '@/calculators';
 import { testContext } from '@/test/Grains/context';
-import { ZERO_ALL_MODULES_INPUT } from '@/test/inputs/zero-input';
+import {
+  ZERO_ALL_MODULES_INPUT,
+  zeroPoultryMMS2Allocation,
+} from '@/test/inputs/zero-input';
 import { nv } from '@/tools/inputs';
 import { calculateAllModules } from './calculator';
 import { AllModulesInput, AllModulesInputSchema } from './types/input';
@@ -279,5 +282,70 @@ describe('calculateAllModules crop residues (6.1, 6.3, 6.4)', () => {
     expect(pastureOnly).toBeGreaterThan(0);
     expect(riceOnly).toBeGreaterThan(0);
     expect(all).toBeCloseTo(cropOnly + pastureOnly + riceOnly, 6);
+  });
+});
+
+describe('calculateAllModules poultry manure N2O', () => {
+  // Each poultry manure N2O key, and the name of its intermediates
+  const n2oKeys = [
+    ['manureDirectPoultryN2O', 'EN2O,dir'],
+    ['manureAtmosphericDepositionPoultryN2O', 'EN2O,ad'],
+    ['manureLeachingRunoffPoultryN2O', 'EN2O,leach'],
+  ] as const;
+
+  // Manure goes both to a housed system (then on to solid storage, which leaches) and to
+  // pasture, in a leaching zone, so every MMS and pasture key has emissions
+  const calculate = () =>
+    calculateAllModules(
+      AllModulesInputSchema.parse({
+        poultry: {
+          state: 'NSW',
+          climateZone: 'dry',
+          grazingSystem: 'Non-irrigated pasture',
+          isInLeachingZone: true,
+          classes: {
+            layers: {
+              head: nv(1000),
+              durationDays: nv(365),
+              manureAllocations: {
+                manureWithLitter: {
+                  manureAllocated: nv(0.6),
+                  treatmentStage2Allocations: {
+                    ...zeroPoultryMMS2Allocation,
+                    solidStorage: nv(1),
+                  },
+                },
+                beltManureRemoval: {
+                  manureAllocated: nv(0),
+                  treatmentStage2Allocations: zeroPoultryMMS2Allocation,
+                },
+                manureStoredInHouse: {
+                  manureAllocated: nv(0),
+                  treatmentStage2Allocations: zeroPoultryMMS2Allocation,
+                },
+                pastureRangeAndPaddock: nv(0.4),
+              },
+            },
+          },
+        },
+      }),
+      testContext('AllModules'),
+    );
+
+  const intermediate = (
+    output: { intermediates: { name: string; value: unknown }[] },
+    name: string,
+  ) => output.intermediates.find((i) => i.name === name)?.value as number;
+
+  it('reports MMS and pasture as intermediates of each manure N2O key', () => {
+    const { scope1 } = calculate();
+
+    for (const [key, name] of n2oKeys) {
+      const mms = intermediate(scope1[key], `${name} m=1-13`);
+      const pasture = intermediate(scope1[key], `${name} m=14`);
+      expect(mms).toBeGreaterThan(0);
+      expect(pasture).toBeGreaterThan(0);
+      expect(mms + pasture).toBeCloseTo(scope1[key].amountGasKg, 6);
+    }
   });
 });

@@ -12817,7 +12817,7 @@
                               "$ref": "#/components/schemas/OutputMethod2"
                             }
                           ],
-                          "description": "CH4 emissions from manure management (direct), in tonnes-CO2e",
+                          "description": "N2O emissions from manure management (direct), in tonnes-CO2e",
                           "type": "object",
                           "discriminator": {
                             "propertyName": "method",
@@ -12912,7 +12912,7 @@
                               "$ref": "#/components/schemas/OutputMethod2"
                             }
                           ],
-                          "description": "CH4 emissions from manure management (direct), in tonnes-CO2e",
+                          "description": "N2O emissions from manure management (direct), in tonnes-CO2e",
                           "type": "object",
                           "discriminator": {
                             "propertyName": "method",
@@ -13007,7 +13007,7 @@
                               "$ref": "#/components/schemas/OutputMethod2"
                             }
                           ],
-                          "description": "CH4 emissions from manure management (direct), in tonnes-CO2e",
+                          "description": "N2O emissions from manure management (direct), in tonnes-CO2e",
                           "type": "object",
                           "discriminator": {
                             "propertyName": "method",
@@ -13102,7 +13102,7 @@
                               "$ref": "#/components/schemas/OutputMethod2"
                             }
                           ],
-                          "description": "CH4 emissions from manure management (direct), in tonnes-CO2e",
+                          "description": "N2O emissions from manure management (direct), in tonnes-CO2e",
                           "type": "object",
                           "discriminator": {
                             "propertyName": "method",
@@ -13178,7 +13178,7 @@
                               "$ref": "#/components/schemas/OutputMethod2"
                             }
                           ],
-                          "description": "CH4 emissions from manure management (direct), in tonnes-CO2e",
+                          "description": "N2O emissions from manure management (direct), in tonnes-CO2e",
                           "type": "object",
                           "discriminator": {
                             "propertyName": "method",
@@ -13273,7 +13273,7 @@
                               "$ref": "#/components/schemas/OutputMethod2"
                             }
                           ],
-                          "description": "CH4 emissions from manure management (direct), in tonnes-CO2e",
+                          "description": "N2O emissions from manure management (direct), in tonnes-CO2e",
                           "type": "object",
                           "discriminator": {
                             "propertyName": "method",
@@ -28231,6 +28231,27 @@
                         "additionalProperties": false,
                         "x-units": "kilograms clean wool per kilogram greasy wool"
                       },
+                      "headShorn": {
+                        "description": "Number of animals in this class that were shorn. If the value is not provided, the total number of all animals for the class will be used (head)",
+                        "x-modules": [
+                          "Intensities"
+                        ],
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "$ref": "#/components/schemas/NonNegativeNumberInput"
+                          },
+                          "quality": {
+                            "default": {},
+                            "$ref": "#/components/schemas/QualityTable"
+                          }
+                        },
+                        "required": [
+                          "value"
+                        ],
+                        "additionalProperties": false,
+                        "x-units": "head"
+                      },
                       "spring": {
                         "type": "object",
                         "properties": {
@@ -29117,6 +29138,27 @@
                         "additionalProperties": false,
                         "x-units": "kilograms clean wool per kilogram greasy wool"
                       },
+                      "headShorn": {
+                        "description": "Number of animals in this class that were shorn. If the value is not provided, the total number of all animals for the class will be used (head)",
+                        "x-modules": [
+                          "Intensities"
+                        ],
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "$ref": "#/components/schemas/NonNegativeNumberInput"
+                          },
+                          "quality": {
+                            "default": {},
+                            "$ref": "#/components/schemas/QualityTable"
+                          }
+                        },
+                        "required": [
+                          "value"
+                        ],
+                        "additionalProperties": false,
+                        "x-units": "head"
+                      },
                       "spring": {
                         "type": "object",
                         "properties": {
@@ -29906,6 +29948,27 @@
                         ],
                         "additionalProperties": false,
                         "x-units": "kilograms clean wool per kilogram greasy wool"
+                      },
+                      "headShorn": {
+                        "description": "Number of animals in this class that were shorn. If the value is not provided, the total number of all animals for the class will be used (head)",
+                        "x-modules": [
+                          "Intensities"
+                        ],
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "$ref": "#/components/schemas/NonNegativeNumberInput"
+                          },
+                          "quality": {
+                            "default": {},
+                            "$ref": "#/components/schemas/QualityTable"
+                          }
+                        },
+                        "required": [
+                          "value"
+                        ],
+                        "additionalProperties": false,
+                        "x-units": "head"
                       },
                       "spring": {
                         "type": "object",
@@ -30816,6 +30879,27 @@
                         "additionalProperties": false,
                         "x-units": "kilograms clean wool per kilogram greasy wool"
                       },
+                      "headShorn": {
+                        "description": "Number of animals in this class that were shorn. If the value is not provided, the total number of all animals for the class will be used (head)",
+                        "x-modules": [
+                          "Intensities"
+                        ],
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "$ref": "#/components/schemas/NonNegativeNumberInput"
+                          },
+                          "quality": {
+                            "default": {},
+                            "$ref": "#/components/schemas/QualityTable"
+                          }
+                        },
+                        "required": [
+                          "value"
+                        ],
+                        "additionalProperties": false,
+                        "x-units": "head"
+                      },
                       "january": {
                         "type": "object",
                         "properties": {
@@ -33366,6 +33450,27 @@
                         "additionalProperties": false,
                         "x-units": "kilograms clean wool per kilogram greasy wool"
                       },
+                      "headShorn": {
+                        "description": "Number of animals in this class that were shorn. If the value is not provided, the total number of all animals for the class will be used (head)",
+                        "x-modules": [
+                          "Intensities"
+                        ],
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "$ref": "#/components/schemas/NonNegativeNumberInput"
+                          },
+                          "quality": {
+                            "default": {},
+                            "$ref": "#/components/schemas/QualityTable"
+                          }
+                        },
+                        "required": [
+                          "value"
+                        ],
+                        "additionalProperties": false,
+                        "x-units": "head"
+                      },
                       "january": {
                         "type": "object",
                         "properties": {
@@ -35627,6 +35732,27 @@
                         ],
                         "additionalProperties": false,
                         "x-units": "kilograms clean wool per kilogram greasy wool"
+                      },
+                      "headShorn": {
+                        "description": "Number of animals in this class that were shorn. If the value is not provided, the total number of all animals for the class will be used (head)",
+                        "x-modules": [
+                          "Intensities"
+                        ],
+                        "type": "object",
+                        "properties": {
+                          "value": {
+                            "$ref": "#/components/schemas/NonNegativeNumberInput"
+                          },
+                          "quality": {
+                            "default": {},
+                            "$ref": "#/components/schemas/QualityTable"
+                          }
+                        },
+                        "required": [
+                          "value"
+                        ],
+                        "additionalProperties": false,
+                        "x-units": "head"
                       },
                       "january": {
                         "type": "object",
@@ -38200,6 +38326,27 @@
             "additionalProperties": false,
             "x-units": "kilograms clean wool per kilogram greasy wool"
           },
+          "headShorn": {
+            "description": "Number of animals in this class that were shorn. If the value is not provided, the total number of all animals for the class will be used (head)",
+            "x-modules": [
+              "Intensities"
+            ],
+            "type": "object",
+            "properties": {
+              "value": {
+                "$ref": "#/components/schemas/NonNegativeNumberInput"
+              },
+              "quality": {
+                "default": {},
+                "$ref": "#/components/schemas/QualityTable"
+              }
+            },
+            "required": [
+              "value"
+            ],
+            "additionalProperties": false,
+            "x-units": "head"
+          },
           "spring": {
             "$ref": "#/components/schemas/SheepClassPeriodInput"
           },
@@ -38430,6 +38577,27 @@
             ],
             "additionalProperties": false,
             "x-units": "kilograms clean wool per kilogram greasy wool"
+          },
+          "headShorn": {
+            "description": "Number of animals in this class that were shorn. If the value is not provided, the total number of all animals for the class will be used (head)",
+            "x-modules": [
+              "Intensities"
+            ],
+            "type": "object",
+            "properties": {
+              "value": {
+                "$ref": "#/components/schemas/NonNegativeNumberInput"
+              },
+              "quality": {
+                "default": {},
+                "$ref": "#/components/schemas/QualityTable"
+              }
+            },
+            "required": [
+              "value"
+            ],
+            "additionalProperties": false,
+            "x-units": "head"
           },
           "january": {
             "$ref": "#/components/schemas/SheepClassPeriodInput"

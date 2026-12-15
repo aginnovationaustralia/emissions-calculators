@@ -1,5 +1,5 @@
 import { Scope1TotalsSchema } from '@/calculators/types/scope1.output';
-import { LULUCFOutputSchema } from '@/modules/lulucf/output';
+import { LULUCFInScope1OutputSchema } from '@/modules/lulucf/output';
 import { outputKey } from '@/tools/zod';
 import { OUTPUTDESCRIPTIONS } from '@/types/descriptions.schema';
 import { z } from 'zod';
@@ -49,7 +49,7 @@ export type OtherLivestockScope1Output = z.infer<
 >;
 
 export const OtherLivestockScope1OutputSchemaPlusLULUCF =
-  OtherLivestockScope1OutputSchema.extend(LULUCFOutputSchema.shape).meta({
+  OtherLivestockScope1OutputSchema.extend(LULUCFInScope1OutputSchema.shape).meta({
     description: OUTPUTDESCRIPTIONS.scope1,
   });
 

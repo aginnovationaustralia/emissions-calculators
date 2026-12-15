@@ -165,3 +165,98 @@ describe('getSingleIntensities', () => {
     expect(result.woolProducedKilograms.value).toBeCloseTo(12 * 5);
   });
 });
+
+describe('headShorn', () => {
+  const netEmissionsKgCO2e = 100_000;
+  const liveweightKg = 1000;
+
+  const flockWithHeadShorn = (ramsHeadShorn: number) =>
+    SheepFlockInputSchema.parse(
+      createSheepFlockInput({
+        liveweightSoldKilograms: nv(liveweightKg),
+        classes: {
+          period: 'seasonal',
+          // 10 head in every season, but only some of them were shorn
+          rams: {
+            ...seasonalClass(5, 0.6, allSeasons(10)),
+            headShorn: nv(ramsHeadShorn),
+          },
+          // No head shorn, so every animal is assumed to be shorn
+          wethers: seasonalClass(6, 0.7, {
+            spring: 20,
+            summer: 20,
+            autumn: 40,
+            winter: 40,
+          }),
+        },
+      }),
+    );
+
+  const woolAllocationFor = (cleanWoolKg: number) => {
+    const woolProteinKg = cleanWoolKg * 0.84;
+    return woolProteinKg / (woolProteinKg + liveweightKg * 0.18);
+  };
+
+  it('uses head shorn for the wool produced and allocation of a class', () => {
+    const result = getSingleIntensities(
+      root(mass('CO2e', netEmissionsKgCO2e)),
+      flockWithHeadShorn(4),
+      context,
+      input,
+    );
+
+    // Greasy wool: rams 4 shorn * 5kg = 20kg, wethers avg 30 head * 6kg = 180kg
+    // Clean wool: rams 20kg * 0.6 = 12kg, wethers 180kg * 0.7 = 126kg
+    const expectedGreasyWoolKg = 20 + 180;
+    const woolAllocation = woolAllocationFor(12 + 126);
+
+    expect(result.woolProducedKilograms.value).toBeCloseTo(
+      expectedGreasyWoolKg,
+    );
+    expect(result.woolIntensity.value).toBeCloseTo(
+      (netEmissionsKgCO2e * woolAllocation) / expectedGreasyWoolKg,
+    );
+    expect(result.liveweightIntensity.value).toBeCloseTo(
+      (netEmissionsKgCO2e * (1 - woolAllocation)) / liveweightKg,
+    );
+  });
+
+  it('counts no wool for a class with zero head shorn', () => {
+    const result = getSingleIntensities(
+      root(mass('CO2e', netEmissionsKgCO2e)),
+      flockWithHeadShorn(0),
+      context,
+      input,
+    );
+
+    const woolAllocation = woolAllocationFor(126);
+
+    expect(result.woolProducedKilograms.value).toBeCloseTo(180);
+    expect(result.woolIntensity.value).toBeCloseTo(
+      (netEmissionsKgCO2e * woolAllocation) / 180,
+    );
+  });
+
+  it('uses head shorn in the total intensities', () => {
+    const result = getTotalIntensities(
+      root(mass('CO2e', netEmissionsKgCO2e)),
+      root(mass('CO2e', 0)),
+      [flockWithHeadShorn(4), flockB],
+      context,
+      input,
+    );
+
+    // flockB has no head shorn: 400kg + 150kg greasy, 200kg + 75kg clean
+    const expectedGreasyWoolKg = 20 + 180 + 400 + 150;
+    const woolProteinKg = (12 + 126 + 200 + 75) * 0.84;
+    const woolAllocation =
+      woolProteinKg / (woolProteinKg + (liveweightKg + 500) * 0.18);
+
+    expect(result.woolProducedKilograms.value).toBeCloseTo(
+      expectedGreasyWoolKg,
+    );
+    expect(result.woolIntensityIncludingLULUCF.value).toBeCloseTo(
+      (netEmissionsKgCO2e * woolAllocation) / expectedGreasyWoolKg,
+    );
+  });
+});

@@ -1,4 +1,5 @@
 import { EnterpriseNetOutputSchema } from '@/calculators/types/enterprise-net.output';
+import { LULUCFTotalOutputSchema } from '@/modules/lulucf/output';
 import { emissionsOutput } from '@/types/schemas';
 import { z } from 'zod';
 import { Scope2OutputSchema } from '../../types/scope2.output';
@@ -12,6 +13,7 @@ export const BeefOutputSchema = emissionsOutput('Beef', {
   scope2: Scope2OutputSchema,
   scope3: BeefScope3OutputSchema,
   intermediate: z.array(BeefIntermediateOutputSchema),
+  lulucf: LULUCFTotalOutputSchema,
   net: EnterpriseNetOutputSchema,
   intensities: BeefIntensitiesOutputSchema,
 });

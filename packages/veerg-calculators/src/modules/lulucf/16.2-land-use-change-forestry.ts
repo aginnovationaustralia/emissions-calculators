@@ -110,19 +110,17 @@ export const calculate_16_2_1_4_BiomassBurningN2O = (
     return zeroN2O.named('ELUC,g=n2o,j,y');
   }
 
-  const n2oFromBurnings = activities
-    .filter(isLandClearingActivity)
-    .map((activity) => {
-      const {
-        massN2OFromBiomassBurningTonnesPerHectare:
-          massN2OFromBiomassBurningPerHectare,
-        areaBurntHectares: areaBurnt,
-      } = activity;
+  const n2oFromBurnings = activities.map((activity) => {
+    const {
+      massN2OFromBiomassBurningTonnesPerHectare:
+        massN2OFromBiomassBurningPerHectare,
+      areaBurntHectares: areaBurnt,
+    } = activity;
 
-      return massN2OFromBiomassBurningPerHectare
-        .multiply(areaBurnt)
-        .reference('16.2.1.4 (1)');
-    });
+    return massN2OFromBiomassBurningPerHectare
+      .multiply(areaBurnt)
+      .reference('16.2.1.4 (1)');
+  });
 
   return sum(n2oFromBurnings, zeroN2O).named('ELUC,g=n2o,j,y');
 };
