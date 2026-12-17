@@ -6,15 +6,21 @@
 ### ⚠ BREAKING CHANGES
 
 * removing 5 inputs for agrochemicals that are no longer included in veerg ([#353](https://github.com/aginnovationaustralia/emissions-calculators/issues/353))
+* LULUCF results are now reported under a new top-level `lulucf` output key, separately from scope 1, as required by the CRF reporting guidelines. The LULUCF keys in scope 1 are deprecated ([#349](https://github.com/aginnovationaustralia/emissions-calculators/issues/349))
 
 ### Features
 
+* add optional `headShorn` input for sheep classes, for more flexible intensity calculations ([#349](https://github.com/aginnovationaustralia/emissions-calculators/issues/349)) ([77b80d8](https://github.com/aginnovationaustralia/emissions-calculators/commit/77b80d8a9794d52f1d5d867d92fbafac3c516147))
+* allow burning events to be assigned to all land use activity areas ([#349](https://github.com/aginnovationaustralia/emissions-calculators/issues/349)) ([77b80d8](https://github.com/aginnovationaustralia/emissions-calculators/commit/77b80d8a9794d52f1d5d867d92fbafac3c516147))
 * add units to output keys, and expose a formatter for any unit and substance from calculator-units (AIA-87) ([b8124ac](https://github.com/aginnovationaustralia/emissions-calculators/commit/b8124acaba824057e3837741260fdd44139dba2a))
 * report intensities excluding reveg and regen ([#352](https://github.com/aginnovationaustralia/emissions-calculators/issues/352)) ([969ec0b](https://github.com/aginnovationaustralia/emissions-calculators/commit/969ec0bced061dff3131a5c90f274a5237d49384))
 
 
 ### Bug Fixes
 
+* normalise emissions factors with consistent rounding and updates to use V48 dataset ([#349](https://github.com/aginnovationaustralia/emissions-calculators/issues/349)) ([77b80d8](https://github.com/aginnovationaustralia/emissions-calculators/commit/77b80d8a9794d52f1d5d867d92fbafac3c516147)):
+  * update scope 3 emission factors for some fertilisers, using AusLCI v48
+  * round the scope 3 emission factors for `beefWeaned` and packaging to match the published values
 * removing 5 inputs for agrochemicals that are no longer included in veerg ([#353](https://github.com/aginnovationaustralia/emissions-calculators/issues/353)) ([90130fb](https://github.com/aginnovationaustralia/emissions-calculators/commit/90130fb1ea169b65002c8755ade7f44afd49aece))
 
 ## [1.2.0](https://github.com/aginnovationaustralia/emissions-calculators/compare/veerg-calculators-v1.1.0-beta.4...veerg-calculators-v1.2.0) (2026-11-30)
