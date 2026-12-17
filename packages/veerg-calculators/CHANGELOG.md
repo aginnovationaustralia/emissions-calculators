@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.2.1-beta.0](https://github.com/aginnovationaustralia/emissions-calculators/compare/veerg-calculators-v1.2.0...veerg-calculators-v1.2.1-beta.0) (2026-12-17)
+## [1.2.1-beta.1](https://github.com/aginnovationaustralia/emissions-calculators/compare/veerg-calculators-v1.2.0...veerg-calculators-v1.2.1-beta.1) (2026-12-17)
 
 
 ### ⚠ BREAKING CHANGES
