@@ -6,7 +6,7 @@
 ### ⚠ BREAKING CHANGES
 
 * removing 5 inputs for agrochemicals that are no longer included in veerg ([#353](https://github.com/aginnovationaustralia/emissions-calculators/issues/353))
-* LULUCF results are now reported under a new top-level `lulucf` output key, separately from scope 1, as required by the CRF reporting guidelines. The LULUCF keys in scope 1 are deprecated ([#349](https://github.com/aginnovationaustralia/emissions-calculators/issues/349))
+* LULUCF results are now reported under a new top-level `lulucf` output key, separately from scope 1, as required by the CRF reporting guidelines. The LULUCF keys in scope 1 are removed ([#349](https://github.com/aginnovationaustralia/emissions-calculators/issues/349))
 
 ### Features
 
