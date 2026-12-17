@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.2.1-beta.0](https://github.com/aginnovationaustralia/emissions-calculators/compare/veerg-calculators-v1.2.0...veerg-calculators-v1.2.1-beta.0) (2026-12-17)
+
+
+### ⚠ BREAKING CHANGES
+
+* removing 5 inputs for agrochemicals that are no longer included in veerg ([#353](https://github.com/aginnovationaustralia/emissions-calculators/issues/353))
+
+### Features
+
+* add units to output keys, and expose a formatter for any unit and substance from calculator-units (AIA-87) ([b8124ac](https://github.com/aginnovationaustralia/emissions-calculators/commit/b8124acaba824057e3837741260fdd44139dba2a))
+* report intensities excluding reveg and regen ([#352](https://github.com/aginnovationaustralia/emissions-calculators/issues/352)) ([969ec0b](https://github.com/aginnovationaustralia/emissions-calculators/commit/969ec0bced061dff3131a5c90f274a5237d49384))
+
+
+### Bug Fixes
+
+* removing 5 inputs for agrochemicals that are no longer included in veerg ([#353](https://github.com/aginnovationaustralia/emissions-calculators/issues/353)) ([90130fb](https://github.com/aginnovationaustralia/emissions-calculators/commit/90130fb1ea169b65002c8755ade7f44afd49aece))
+
 ## [1.2.0](https://github.com/aginnovationaustralia/emissions-calculators/compare/veerg-calculators-v1.1.0-beta.4...veerg-calculators-v1.2.0) (2026-11-30)
 
 
