@@ -9,7 +9,7 @@ export const hasGrazingProductionSystemInputSchema = (module: ManureModules) =>
     grazingSystem: enumInput(GrazingProductionSystemsWithRainfall, {
       name: 'Grazing production system',
       description:
-        'The production system which most accurately describes the land where most volatilised nitrogen from manure lands on, or is applied to',
+        'The production system which most accurately describes the land where most volatilised nitrogen from manure lands on, and/or is applied to',
       modules: [module],
     }),
   });
