@@ -11,7 +11,7 @@
       "prerelease": true,
       "versioning": "prerelease",
       "prerelease-type": "beta",
-      "release-as": "1.2.1"
+      "release-as": "1.2.1-beta.0"
     },
     "packages/calculator-units": {
       "changelog-path": "CHANGELOG.md",
