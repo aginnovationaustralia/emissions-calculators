@@ -14,11 +14,11 @@ const grazingSystemText: Record<ManureModules, string> = {
   '4.4':
     'The production system best representing how the sheep are grazed for the majority of the year',
   '4.5':
-    'The production system which most accurately described the land surrounding the piggery',
+    'The production system which most accurately describes the land surrounding the piggery',
   '4.6':
     'The production system which most accurately describes the land surrounding the housing area',
   '4.7':
-    'The production system best representing how the animals are grazed for the majority of the year',
+    'The production system that best represents how the animals are grazed for the majority of the year',
 };
 
 export const hasGrazingProductionSystemInputSchema = (module: ManureModules) =>
