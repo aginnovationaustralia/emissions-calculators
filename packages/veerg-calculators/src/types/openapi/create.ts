@@ -272,7 +272,7 @@ const createOpenApiDocument = (
   const outputComponents: SchemaComponents = {};
   const document = createDocument(
     {
-      openapi: '3.2.0',
+      openapi: '3.1.0',
       info: {
         title,
         version,
