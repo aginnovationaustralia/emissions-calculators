@@ -1993,7 +1993,7 @@
                               "$ref": "#/components/schemas/MeanAnnualTemperature"
                             },
                             "grazingSystem": {
-                              "description": "The production system which most accurately describes the land used for grazing and feed.",
+                              "description": "The production system which most accurately describes the land the dairy cattle are grazing for the majority of the year. If animals are housed most of the time, select the system best describes the land which surrounds the housed area.",
                               "x-modules": [
                                 "4.3"
                               ],
@@ -5903,7 +5903,7 @@
                               "$ref": "#/components/schemas/MeanAnnualTemperature"
                             },
                             "grazingSystem": {
-                              "description": "The production system which most accurately describes the land used for grazing and feed.",
+                              "description": "The production system which most accurately describes the land the dairy cattle are grazing for the majority of the year. If animals are housed most of the time, select the system best describes the land which surrounds the housed area.",
                               "x-modules": [
                                 "4.3"
                               ],

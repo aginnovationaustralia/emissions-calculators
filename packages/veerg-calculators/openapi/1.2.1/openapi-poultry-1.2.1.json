@@ -2819,7 +2819,7 @@
                           "$ref": "#/components/schemas/ClimateZoneOrZoneType"
                         },
                         "grazingSystem": {
-                          "description": "The production system which most accurately describes the land used for grazing and feed.",
+                          "description": "The production system which most accurately describes the land surrounding the housing area",
                           "x-modules": [
                             "4.6"
                           ],
