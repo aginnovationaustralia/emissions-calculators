@@ -1,5 +1,8 @@
 import { z } from 'zod';
-import { InorganicFertiliserInputScope3Method1Schema } from './inorganic-fertiliser-method1.input';
+import {
+  InorganicFertiliserCustomInputScope3Method1Transformed,
+  InorganicFertiliserInputScope3Method1Schema,
+} from './inorganic-fertiliser-method1.input';
 import {
   InorganicFertiliserInputScope3Method2OtherTransformed,
   InorganicFertiliserInputScope3Method2Schema,
@@ -47,9 +50,8 @@ export const isInorganicFertiliserInputScope3Method2 = (
 
 export const isInorganicFertiliserTypeOther = (
   input: InorganicFertiliserInputTransformed,
-): input is InorganicFertiliserInputScope3Method2OtherTransformed => {
-  return (
-    isInorganicFertiliserInputScope3Method2(input) &&
-    input.fertiliserType.unit === otherFertilisers
-  );
+): input is
+  | InorganicFertiliserInputScope3Method2OtherTransformed
+  | InorganicFertiliserCustomInputScope3Method1Transformed => {
+  return input.fertiliserType.unit === otherFertilisers;
 };

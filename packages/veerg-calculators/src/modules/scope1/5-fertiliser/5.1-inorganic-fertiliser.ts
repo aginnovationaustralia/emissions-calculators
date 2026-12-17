@@ -1,10 +1,10 @@
 import { ExecutionContext } from '@/calculators/executionContext';
 import { ProductionSystemsInorganicFertiliser } from '@/constants';
 import {
-  InorganicFertiliserComponentType,
   inorganicFertiliserComponentHasFertiliserEquivalent,
   inorganicFertiliserComponentHasNoFertiliserEquivalent,
   inorganicFertiliserComponentHasOwnFractions,
+  InorganicFertiliserComponentType,
 } from '@/constants/enums';
 import {
   componentToFertiliser,
@@ -194,26 +194,30 @@ const getNitrogenFraction = (
    * Also NOTE: All of these values are method 1, despite the complex search for a particular value
    */
 
-  if (isInorganicFertiliserInputScope3Method1(inorganicFertiliser)) {
-    const nitrogenInComponents = (inorganicFertiliser.components ?? []).map(
-      (component) =>
-        getNitrogenFractionInComponent(component, constants).multiply(
-          component.fractionOfFertiliser,
-        ),
-    );
-    /**
-     * NOTE: We require that components be supplied completely, or not at all. We treat
-     * an empty array as "not at all" here.
-     */
-    if (nitrogenInComponents.length > 0) {
-      return sum(
-        nitrogenInComponents,
-        zeroMassPerMassNInorganicFertiliser,
-      ).named('FNinorganic,f (custom components)');
+  if (inorganicFertiliser)
+    if (isInorganicFertiliserInputScope3Method1(inorganicFertiliser)) {
+      const nitrogenInComponents = (inorganicFertiliser.components ?? []).map(
+        (component) =>
+          getNitrogenFractionInComponent(component, constants).multiply(
+            component.fractionOfFertiliser,
+          ),
+      );
+      /**
+       * NOTE: We require that components be supplied completely, or not at all. We treat
+       * an empty array as "not at all" here.
+       */
+      if (
+        nitrogenInComponents.length > 0 ||
+        isInorganicFertiliserTypeOther(inorganicFertiliser)
+      ) {
+        return sum(
+          nitrogenInComponents,
+          zeroMassPerMassNInorganicFertiliser,
+        ).named('FNinorganic,f (custom components)');
+      }
+    } else if (inorganicFertiliser.fractionNitrogen !== undefined) {
+      return inorganicFertiliser.fractionNitrogen;
     }
-  } else if (inorganicFertiliser.fractionNitrogen !== undefined) {
-    return inorganicFertiliser.fractionNitrogen;
-  }
 
   return (
     isInorganicFertiliserTypeOther(inorganicFertiliser)
@@ -274,7 +278,10 @@ function getUreaFraction(
      * NOTE: We require that components be supplied completely, or not at all. We treat
      * an empty array as "not at all" here.
      */
-    if (ureaInComponents.length > 0) {
+    if (
+      ureaInComponents.length > 0 ||
+      isInorganicFertiliserTypeOther(inorganicFertiliser)
+    ) {
       return sum(
         ureaInComponents,
         zeroMassPerMassUreaInorganicFertiliser,
