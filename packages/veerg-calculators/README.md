@@ -130,7 +130,7 @@ If you still have a question, feel free to [open a github issue](https://github.
 
 # Versioning
 
-The project has very strict requirements on following the principles of [semantic versioning](https://semver.org) for each release. The major and minor release numbers for packages published to NPM are required to stay in alignment with the corresponding releases of the VEERG guidelines. Patch version numbers are available for issuing fixes and corrections to restore alignment with the guidelines.
+The project keeps the major and minor versions for the NPM package `@aginnovationaustralia/veerg-calculators` in sync with the published versions of the Guidelines documents. We will try to follow the principles of [semantic versioning](https://semver.org) for each release, but matching the published documents will take priority. This means that some breaking changes can be published with just a patch version increment.
 
 Each release of a package will trigger branching and tagging of the released commit.
 

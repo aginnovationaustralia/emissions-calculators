@@ -14,3 +14,108 @@ jobs:
 
       - name: Build and Test
         uses: ./.github/actions/build-and-test
+
+  # Only runs once CI has passed on this commit. Opens/updates the release PR, and when a
+  # release PR has just been merged, creates the GitHub releases and tags for it.
+  release-please:
+    needs: build-and-test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    outputs:
+      releases_created: ${{ steps.release.outputs.releases_created }}
+      paths_released: ${{ steps.release.outputs.paths_released }}
+    steps:
+      - uses: googleapis/release-please-action@v5
+        id: release
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+  # Publishes each package release-please just released. The npm trusted publisher for each
+  # package is pinned to this workflow file and the `npm-publish` environment, which only
+  # allows deployments from main.
+  publish:
+    needs: release-please
+    if: needs.release-please.outputs.releases_created == 'true'
+    runs-on: ubuntu-latest
+    environment: npm-publish
+    permissions:
+      id-token: write # Required for OIDC
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 9.15.4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: '.nvmrc'
+          registry-url: 'https://registry.npmjs.org'
+          cache: 'pnpm'
+
+      - name: Configure git to use HTTPS instead of SSH
+        run: |
+          git config --global url."https://github.com/".insteadOf git@github.com:
+        shell: bash
+
+      - name: Install dependencies
+        run: pnpm install
+        shell: bash
+
+      - name: Build
+        run: pnpm run build
+        shell: bash
+
+      - name: Upgrade npm (trusted publishing needs >= 11.5.1)
+        run: npm install -g npm@11
+        shell: bash
+
+      # `pnpm -r` runs the released packages one at a time in dependency order (ie calculator-units
+      # before calculator-inputs before veerg-calculators) and stops at the first failure, so a
+      # consumer is never published if one of its dependencies failed.
+      # pnpm replaces `workspace:` dependency versions with real ones, which npm publish doesn't.
+      # pnpm 9 hands the packed tarball to the npm CLI, so trusted publishing (OIDC) still applies.
+      # Versions already on npm are skipped, so a failed run can be rerun safely.
+      - name: Publish released packages
+        env:
+          PATHS_RELEASED: ${{ needs.release-please.outputs.paths_released }}
+        run: |
+          FILTERS=$(jq -r '.[] | "--filter=./" + .' <<< "$PATHS_RELEASED")
+          # Without any filters `pnpm -r` would run against every workspace package
+          if [ -z "$FILTERS" ]; then
+            echo "No released package paths in: $PATHS_RELEASED" >&2
+            exit 1
+          fi
+          echo "### 📦 Published packages" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+
+          # shellcheck disable=SC2086
+          pnpm -r --workspace-concurrency=1 $FILTERS exec bash -c '
+            set -euo pipefail
+            NAME=$(node -p "require(\"./package.json\").name")
+            VERSION=$(node -p "require(\"./package.json\").version")
+
+            if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
+              echo "$NAME@$VERSION is already on npm, skipping"
+              echo "- $NAME@$VERSION (already published, skipped)" >> $GITHUB_STEP_SUMMARY
+              exit 0
+            fi
+
+            case "$VERSION" in
+              *-beta*) NPM_TAG=beta ;;
+              *-rc*) NPM_TAG=rc ;;
+              *-alpha*) NPM_TAG=alpha ;;
+              *) NPM_TAG=latest ;;
+            esac
+
+            echo "Publishing $NAME@$VERSION with npm tag $NPM_TAG"
+            pnpm publish --tag "$NPM_TAG" --no-git-checks
+            echo "- $NAME@$VERSION (npm tag \`$NPM_TAG\`)" >> $GITHUB_STEP_SUMMARY
+          '
+        shell: bash

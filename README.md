@@ -116,22 +116,22 @@ All community members are expected to understand and respect out [code of conduc
 
 # Versioning
 
-The project has very strict requirements on following the principles of [semantic versioning](https://semver.org) for each release. For `veerg-calculators`, the major and minor release numbers published to NPM stay in alignment with the corresponding releases of the Guidelines. Patch version numbers are available for issuing fixes and corrections to restore alignment with the Guidelines.
+The project keeps the major and minor versions for the NPM package `@aginnovationaustralia/veerg-calculators` in sync with the published versions of the Guidelines documents. We will try to follow the principles of [semantic versioning](https://semver.org) for each release, but matching the published documents will take priority. This means that some breaking changes can be published with just a patch version increment.
 
 Each release of a package will trigger branching and tagging of the released commit.
 
 # Publishing releases
 
-New versions of the package are published to the NPM registry via a [Github action](./.github/workflows/publish.yml). The action will run when a new version tag is pushed to the repository. Only limited users have permission to push a tag for a new version.
+Releases are managed by [release-please](https://github.com/googleapis/release-please) and published to the NPM registry by the [main branch workflow](./.github/workflows/main.yml).
 
-Each package is versioned independently, and its tags include the package name, ie `veerg-calculators-v1.1.0-beta.1`. The publish action uses the tag to decide which package to publish.
+Each package is versioned independently, and its tags include the package name, ie `veerg-calculators-v1.1.0-beta.1`.
 
-- When a version is ready to be released, update the version number in the [veerg-calculators package.json](./packages/veerg-calculators/package.json) to the new desired version
-- The most common release will be a patch version bump. You can run `pnpm run version:bump` to achieve this
-- Submit your changes using the regular PR approval workflow
-- Tag the latest commit with the new version ie `veerg-calculators-v1.1.0`
-- Push the new tag with `git push --tags`
-- The automated publish will trigger when the new tag is detected
+- Merge changes to `main` using [conventional commit](https://www.conventionalcommits.org) PR titles, ie `feat(calculators): ...` or `fix: ...`
+- After CI passes on `main`, release-please opens or updates a `chore(main): release main` PR with the version bumps and changelog entries for each changed package
+- To force a specific version, set `release-as` for the package in [release-please-config.json](./release-please-config.json), and remove it again after the release
+- Merging the release PR creates a GitHub release and tag for each package, then publishes those packages to NPM
+
+Publishing to NPM only runs from `main` in the `npm-publish` environment, which is the only workflow and environment the NPM packages trust.
 
 The [research package](./packages/research/package.json) is versioned independently, and its tags include the package name, ie `emissions-calculator-research-v0.1.0`. It depends on the exact version of the veerg-calculators package it was published with, so release it after each veerg-calculators release.
 
