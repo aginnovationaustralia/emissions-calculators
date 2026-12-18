@@ -8,6 +8,7 @@ import {
   isInorganicFertiliserKnownComponent,
   isInorganicFertiliserKnownComponentWithOrigin,
 } from '@/modules/scope1/5-fertiliser/inorganic-fertiliser-components.input';
+import { InorganicFertiliserInputScope3Method1KnownFertiliserTransformed } from '@/modules/scope1/5-fertiliser/inorganic-fertiliser-method1.input';
 import {
   InorganicFertiliserInputScope3Method1Transformed,
   InorganicFertiliserInputScope3Method2Transformed,
@@ -22,7 +23,7 @@ import { voidUnit } from '@/tools/units';
 
 export const calculateScope3FertiliserMethod1EmissionsFactor = (
   fertiliser: Pick<
-    InorganicFertiliserInputScope3Method1Transformed,
+    InorganicFertiliserInputScope3Method1KnownFertiliserTransformed,
     'massPurchasedKilograms' | 'fertiliserType'
   >,
   context: ExecutionContext<HasConstants<'CROP' | 'COMMON'>>,
@@ -133,6 +134,13 @@ export const calculateScope3FertiliserMethod1 = (
   fertiliser: InorganicFertiliserInputScope3Method1Transformed,
   context: ExecutionContext<HasConstants<'CROP' | 'COMMON'>>,
 ) => {
+  if (isInorganicFertiliserTypeOther(fertiliser)) {
+    return calculateScope3FertiliserMethod1Components(
+      fertiliser,
+      fertiliser.components,
+      context,
+    );
+  }
   /**
    * NOTE: An empty components array is treated as "not supplied", consistent with how
    * scope 1 (5.1) derives the nitrogen and urea fractions.
@@ -143,9 +151,8 @@ export const calculateScope3FertiliserMethod1 = (
       fertiliser.components,
       context,
     );
-  } else {
-    return calculateScope3FertiliserMethod1EmissionsFactor(fertiliser, context);
   }
+  return calculateScope3FertiliserMethod1EmissionsFactor(fertiliser, context);
 };
 
 export const calculateScope3FertiliserMethod2 = (

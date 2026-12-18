@@ -363,6 +363,7 @@ export const InorganicFertiliserComponentWithOwnFractionsTypes = [
   'Ammonia',
   'Nitrogen - Ammonia',
   'Nitrogen - Nitrate',
+  'Nitrogen - Generic',
 ] as const;
 export type InorganicFertiliserComponentWithOwnFractionsType =
   (typeof InorganicFertiliserComponentWithOwnFractionsTypes)[number];
