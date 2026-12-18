@@ -93,8 +93,7 @@ export const calculateInorganicFertiliserAtmosphericDepositionN2O = (
         );
     /**
      * When the fertiliser is given by its components, each component's N volatilises at the FracGASFf of its own
-     * fertiliser base (Table A.2.2.3 base column), as 5.4.1.1 (2) applies FracGASFf per fertiliser type. Components
-     * with no base of their own (e.g. 'Nitrogen - Generic') use the application's FracGASFf.
+     * fertiliser base (Table A.2.2.3 base column), as 5.4.1.1 (2) applies FracGASFf per fertiliser type.
      */
     const components = massNitrogenInComponents(inorganicFertiliser, constants);
     const mVolInorganic = (
@@ -102,8 +101,7 @@ export const calculateInorganicFertiliserAtmosphericDepositionN2O = (
         ? sum(
             components.map(({ component, massNitrogen }) =>
               massNitrogen.multiply(
-                getVolatilisedFractionForComponent(component, constants) ??
-                  fracGASFf,
+                getVolatilisedFractionForComponent(component, constants),
               ),
             ),
             zeroMassVolatilisedN,

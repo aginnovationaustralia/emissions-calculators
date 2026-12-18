@@ -35,7 +35,7 @@ export const InorganicFertiliserKnownComponentWithOriginInputSchema = object({
   componentType: enumInput(InorganicFertiliserComponentTypesRegional, {
     name: 'Fertiliser component type',
     description: 'Type of inorganic fertiliser component',
-    modules: [PURCH_FERT_15_4, FERT_INORGANIC_5_1],
+    modules: [PURCH_FERT_15_4, FERT_INORGANIC_5_1, LEACH_RUNOFF_5_5],
   }),
   componentOrigin: enumInput(InorganicFertiliserComponentOrigins, {
     name: 'Component origin region',
@@ -62,7 +62,7 @@ export const InorganicFertiliserKnownComponentNoOriginInputSchema = object({
     name: 'Fertiliser component type',
     description:
       "Type of inorganic fertiliser component. For a component like 'Nitrogen - Ammonia', it is the actual amount of Nitrogen (also called ammoniacal Nitrogen) in the component that is being applied, not the amount of Ammonia.",
-    modules: [FERT_INORGANIC_5_1, PURCH_FERT_15_4],
+    modules: [FERT_INORGANIC_5_1, PURCH_FERT_15_4, LEACH_RUNOFF_5_5],
   }),
 }).meta({ title: 'Without origin region' });
 

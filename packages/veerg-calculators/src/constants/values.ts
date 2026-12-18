@@ -1321,6 +1321,10 @@ export const cropConstants: CropConstants = {
       N: massPerMass('N', 'Inorganic Fertiliser', 1),
       Volatilises: fracGasfNitrateBased,
     },
+    'Nitrogen - Generic': {
+      N: massPerMass('N', 'Inorganic Fertiliser', 1),
+      Volatilises: fracGasfOtherFertilisers,
+    },
   },
 
   /**

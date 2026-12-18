@@ -106,6 +106,5 @@ export type InorganicFertiliserInputScope3Method2Transformed = z.output<
   typeof InorganicFertiliserInputScope3Method2Schema
 >;
 
-export type InorganicFertiliserInputScope3Method2OtherTransformed = z.output<
-  typeof InorganicFertiliserInputScope3Method2OtherFertiliserSchema
->;
+export type InorganicFertiliserInputScope3Method2OtherFertiliserTransformed =
+  z.output<typeof InorganicFertiliserInputScope3Method2OtherFertiliserSchema>;

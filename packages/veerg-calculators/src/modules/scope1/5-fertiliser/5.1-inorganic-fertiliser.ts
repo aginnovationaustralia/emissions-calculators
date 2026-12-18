@@ -117,15 +117,23 @@ const getNitrogenFractionInComponent = (
 };
 
 /**
- * Fraction of the N in a component that volatilises *FracGASFf*, by the component's own fertiliser base
- * (Table A.2.2.3 base, Table A.2.2.6). Undefined when the component has no base of its own ('Nitrogen - Generic',
- * components with no N): the application's FracGASF applies.
+ * Fraction of the N in a component that volatilises *FracGASFf*, by the component's own
+ * fertiliser base (Table A.2.2.3 base, Table A.2.2.6). Returns the value for 'Other
+ * fertilisers' when no other value applies.
+ *
+ * NOTE: For components that have no nitrogen, this will still result in a total of 0
+ * volatilised nitrogen.
  */
 export const getVolatilisedFractionForComponent = (
   component: InorganicFertiliserComponentInputTransformed,
   constants: ConstantsForFertiliser,
-): Container<MassPerMass<'Volatilised N', 'N'>> | undefined => {
-  if (!isInorganicFertiliserKnownComponent(component)) return undefined;
+): Container<MassPerMass<'Volatilised N', 'N'>> => {
+  const otherFertilisersFracGASF = selectConstant(
+    constants.CROP,
+    'INORGANIC_FERTILISER_OTHER_VOLATILISES',
+  );
+  if (!isInorganicFertiliserKnownComponent(component))
+    return otherFertilisersFracGASF;
   const componentType = knownComponentType(component);
 
   if (inorganicFertiliserComponentHasOwnFractions(componentType)) {
@@ -135,9 +143,6 @@ export const getVolatilisedFractionForComponent = (
       componentType,
       'Volatilises',
     );
-  } else if (isInorganicFertiliserNitrogenComponent(componentType)) {
-    // 'Nitrogen - Generic' has no fertiliser base of its own
-    return undefined;
   } else if (
     inorganicFertiliserComponentHasFertiliserEquivalent(componentType)
   ) {
@@ -147,14 +152,9 @@ export const getVolatilisedFractionForComponent = (
       componentToFertiliser(componentType),
       'Volatilises',
     );
-  } else if (
-    inorganicFertiliserComponentHasNoFertiliserEquivalent(componentType)
-  ) {
-    // No N to volatilise
-    return undefined;
   }
 
-  return unhandledComponentType(componentType);
+  return otherFertilisersFracGASF;
 };
 
 /**

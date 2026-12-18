@@ -85,18 +85,18 @@ describe('5.4.1.1 Inorganic fertiliser atmospheric deposition N2O', () => {
  */
 describe('5.4.1.1 Inorganic fertiliser atmospheric deposition N2O - custom blend by components', () => {
   const components: InorganicFertiliserComponentInput[] = [
-    // Own base: 2,000 kg x 0.8235 N = 1,647 kg N, x 0.08 (ammonium-based) = 131.76 kg N volatilised
+    // 2,000 kg x 0.8235 N = 1,647 kg N, x 0.08 (ammonium-based) = 131.76 kg N volatilised
     {
       componentType: 'Ammonia',
       componentOrigin: 'Unspecified',
       fractionOfFertiliser: nv(0.2),
     },
-    // Own base: 1,000 kg N x 0.01 (nitrate-based) = 10 kg N volatilised
+    // 1,000 kg N x 0.01 (nitrate-based) = 10 kg N volatilised
     {
       componentType: 'Nitrogen - Nitrate',
       fractionOfFertiliser: nv(0.1),
     } as InorganicFertiliserComponentInput,
-    // No base of its own, takes the application's (UAN, urea-based): 1,000 kg N x 0.15 = 150 kg N volatilised
+    // 1,000 kg N x 0.11 (other) = 110 kg N volatilised
     {
       componentType: 'Nitrogen - Generic',
       fractionOfFertiliser: nv(0.1),
@@ -132,12 +132,11 @@ describe('5.4.1.1 Inorganic fertiliser atmospheric deposition N2O - custom blend
   } satisfies FertiliserInput);
 
   it('volatilises each component at the FracGASFf of its own base', () => {
-    // 498.76 kg N volatilised x 0.007 (irrigated crop) x 1.57 = 5.4813724 kg N2O
-    // (all 5,027 kg N at UAN's 0.15 would instead be 754.05 kg N volatilised, 8.2870095 kg N2O)
+    // 458.76 kg N volatilised x 0.007 (irrigated crop) x 1.57 = 5.0417724 kg N2O
     const result = calculateInorganicFertiliserAtmosphericDepositionN2O(
       input,
       testContext(),
     );
-    expect(result.unit.store.value.toNumber()).toBeCloseTo(5.4813724, 10);
+    expect(result.unit.store.value.toNumber()).toBeCloseTo(5.0417724, 10);
   });
 });
