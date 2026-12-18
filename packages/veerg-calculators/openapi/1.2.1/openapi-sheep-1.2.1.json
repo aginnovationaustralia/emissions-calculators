@@ -19842,124 +19842,171 @@
                     "items": {
                       "oneOf": [
                         {
-                          "type": "object",
-                          "properties": {
-                            "massAppliedKilograms": {
-                              "description": "Mass of inorganic fertiliser applied. This value is distinct from the mass purchased (massPurchasedKilograms), and should only include the amount of this fertiliser type that was actually used. If all fertiliser purchased during the calculation period was also applied in the calculation period, the values should be the same. (kilograms inorganic fertiliser)",
-                              "x-modules": [
-                                "5.1",
-                                "5.4",
-                                "5.5"
-                              ],
+                          "oneOf": [
+                            {
                               "type": "object",
                               "properties": {
-                                "value": {
-                                  "$ref": "#/components/schemas/NonNegativeNumberInput"
+                                "massAppliedKilograms": {
+                                  "description": "Mass of inorganic fertiliser applied. This value is distinct from the mass purchased (massPurchasedKilograms), and should only include the amount of this fertiliser type that was actually used. If all fertiliser purchased during the calculation period was also applied in the calculation period, the values should be the same. (kilograms inorganic fertiliser)",
+                                  "x-modules": [
+                                    "5.1",
+                                    "5.4",
+                                    "5.5"
+                                  ],
+                                  "type": "object",
+                                  "properties": {
+                                    "value": {
+                                      "$ref": "#/components/schemas/NonNegativeNumberInput"
+                                    },
+                                    "quality": {
+                                      "default": {},
+                                      "$ref": "#/components/schemas/QualityTable"
+                                    }
+                                  },
+                                  "required": [
+                                    "value"
+                                  ],
+                                  "additionalProperties": false,
+                                  "x-units": "kilograms inorganic fertiliser"
                                 },
-                                "quality": {
-                                  "default": {},
-                                  "$ref": "#/components/schemas/QualityTable"
-                                }
-                              },
-                              "required": [
-                                "value"
-                              ],
-                              "additionalProperties": false,
-                              "x-units": "kilograms inorganic fertiliser"
-                            },
-                            "massPurchasedKilograms": {
-                              "description": "Mass of inorganic fertiliser purchased. This value is distinct from the mass actually applied (massAppliedKilograms), and should include the exact amount of this fertiliser type that was purchased during the period covered by the calculation. If all fertiliser purchased during the calculation period was also applied in the calculation period, the values should be the same. (kilograms inorganic fertiliser)",
-                              "x-modules": [
-                                "15.4"
-                              ],
-                              "type": "object",
-                              "properties": {
-                                "value": {
-                                  "$ref": "#/components/schemas/NonNegativeNumberInput"
+                                "massPurchasedKilograms": {
+                                  "description": "Mass of inorganic fertiliser purchased. This value is distinct from the mass actually applied (massAppliedKilograms), and should include the exact amount of this fertiliser type that was purchased during the period covered by the calculation. If all fertiliser purchased during the calculation period was also applied in the calculation period, the values should be the same. (kilograms inorganic fertiliser)",
+                                  "x-modules": [
+                                    "15.4"
+                                  ],
+                                  "type": "object",
+                                  "properties": {
+                                    "value": {
+                                      "$ref": "#/components/schemas/NonNegativeNumberInput"
+                                    },
+                                    "quality": {
+                                      "default": {},
+                                      "$ref": "#/components/schemas/QualityTable"
+                                    }
+                                  },
+                                  "required": [
+                                    "value"
+                                  ],
+                                  "additionalProperties": false,
+                                  "x-units": "kilograms inorganic fertiliser"
                                 },
-                                "quality": {
-                                  "default": {},
-                                  "$ref": "#/components/schemas/QualityTable"
-                                }
-                              },
-                              "required": [
-                                "value"
-                              ],
-                              "additionalProperties": false,
-                              "x-units": "kilograms inorganic fertiliser"
-                            },
-                            "fertiliserType": {
-                              "description": "Type of inorganic fertiliser applied",
-                              "x-modules": [
-                                "5.1",
-                                "5.4",
-                                "5.5",
-                                "15.4"
-                              ],
-                              "$ref": "#/components/schemas/InorganicFertiliserType"
-                            },
-                            "components": {
-                              "description": "Components of the inorganic fertiliser applied.\n    NOTE: 5.1.2.1 FNinorganic,f data source allows you to supply a custom nitrogen fraction for the fertiliser. This is currently\n   implemented via the components field. This means you must supply all components if you want this scenario. If you only supply\n   a custom nitrogen fraction, scope 3 emissions will be under calculated. Do not supply a partial list of components.",
-                              "type": "array",
-                              "items": {
-                                "oneOf": [
-                                  {
+                                "fertiliserType": {
+                                  "description": "Type of inorganic fertiliser applied",
+                                  "x-modules": [
+                                    "5.1",
+                                    "5.4",
+                                    "5.5",
+                                    "15.4"
+                                  ],
+                                  "$ref": "#/components/schemas/InorganicFertiliserType"
+                                },
+                                "components": {
+                                  "description": "Components of the inorganic fertiliser applied.\n    NOTE: 5.1.2.1 FNinorganic,f data source allows you to supply a custom nitrogen fraction for the fertiliser. This is currently\n   implemented via the components field. This means you must supply all components if you want this scenario. If you only supply\n   a custom nitrogen fraction, scope 3 emissions will be under calculated. Do not supply a partial list of components.",
+                                  "type": "array",
+                                  "items": {
                                     "oneOf": [
                                       {
-                                        "type": "object",
-                                        "properties": {
-                                          "fractionOfFertiliser": {
-                                            "description": "Fraction of this component of the inorganic fertiliser that is being applied, by weight (0-1)",
-                                            "x-modules": [
-                                              "5.1",
-                                              "5.5",
-                                              "15.4"
-                                            ],
+                                        "oneOf": [
+                                          {
                                             "type": "object",
                                             "properties": {
-                                              "value": {
-                                                "$ref": "#/components/schemas/ProportionNumberInput"
+                                              "fractionOfFertiliser": {
+                                                "description": "Fraction of this component of the inorganic fertiliser that is being applied, by weight (0-1)",
+                                                "x-modules": [
+                                                  "5.1",
+                                                  "5.5",
+                                                  "15.4"
+                                                ],
+                                                "type": "object",
+                                                "properties": {
+                                                  "value": {
+                                                    "$ref": "#/components/schemas/ProportionNumberInput"
+                                                  },
+                                                  "quality": {
+                                                    "default": {},
+                                                    "$ref": "#/components/schemas/QualityTable"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "value"
+                                                ],
+                                                "additionalProperties": false,
+                                                "x-units": "0-1"
                                               },
-                                              "quality": {
-                                                "default": {},
-                                                "$ref": "#/components/schemas/QualityTable"
+                                              "componentType": {
+                                                "description": "Type of inorganic fertiliser component",
+                                                "x-modules": [
+                                                  "15.4",
+                                                  "5.1"
+                                                ],
+                                                "$ref": "#/components/schemas/InorganicFertiliserComponentTypeRegional"
+                                              },
+                                              "componentOrigin": {
+                                                "description": "Origin of inorganic fertiliser component",
+                                                "x-modules": [
+                                                  "15.4"
+                                                ],
+                                                "$ref": "#/components/schemas/InorganicFertiliserComponentOrigin"
                                               }
                                             },
                                             "required": [
-                                              "value"
+                                              "fractionOfFertiliser",
+                                              "componentType",
+                                              "componentOrigin"
                                             ],
                                             "additionalProperties": false,
-                                            "x-units": "0-1"
+                                            "title": "With origin region"
                                           },
-                                          "componentType": {
-                                            "description": "Type of inorganic fertiliser component",
-                                            "x-modules": [
-                                              "15.4",
-                                              "5.1"
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "fractionOfFertiliser": {
+                                                "description": "Fraction of this component of the inorganic fertiliser that is being applied, by weight (0-1)",
+                                                "x-modules": [
+                                                  "5.1",
+                                                  "5.5",
+                                                  "15.4"
+                                                ],
+                                                "type": "object",
+                                                "properties": {
+                                                  "value": {
+                                                    "$ref": "#/components/schemas/ProportionNumberInput"
+                                                  },
+                                                  "quality": {
+                                                    "default": {},
+                                                    "$ref": "#/components/schemas/QualityTable"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "value"
+                                                ],
+                                                "additionalProperties": false,
+                                                "x-units": "0-1"
+                                              },
+                                              "componentType": {
+                                                "description": "Type of inorganic fertiliser component. For a component like 'Nitrogen - Ammonia', it is the actual amount of Nitrogen (also called ammoniacal Nitrogen) in the component that is being applied, not the amount of Ammonia.",
+                                                "x-modules": [
+                                                  "5.1",
+                                                  "15.4"
+                                                ],
+                                                "$ref": "#/components/schemas/InorganicFertiliserComponentTypeNonRegional"
+                                              }
+                                            },
+                                            "required": [
+                                              "fractionOfFertiliser",
+                                              "componentType"
                                             ],
-                                            "$ref": "#/components/schemas/InorganicFertiliserComponentTypeRegional"
-                                          },
-                                          "componentOrigin": {
-                                            "description": "Origin of inorganic fertiliser component",
-                                            "x-modules": [
-                                              "15.4"
-                                            ],
-                                            "$ref": "#/components/schemas/InorganicFertiliserComponentOrigin"
+                                            "additionalProperties": false,
+                                            "title": "Without origin region"
                                           }
-                                        },
-                                        "required": [
-                                          "fractionOfFertiliser",
-                                          "componentType",
-                                          "componentOrigin"
                                         ],
-                                        "additionalProperties": false,
-                                        "title": "With origin region"
+                                        "title": "Known component"
                                       },
                                       {
                                         "type": "object",
                                         "properties": {
                                           "fractionOfFertiliser": {
-                                            "description": "Fraction of this component of the inorganic fertiliser that is being applied, by weight (0-1)",
+                                            "description": "Fraction of this component of the inorganic fertiliser that is being applied, by weight. This input is only allowed if the component includes no Nitrogen or Urea. It will only count towards scope 3 emissions, via your custom emissions factor value (0-1)",
                                             "x-modules": [
                                               "5.1",
                                               "5.5",
@@ -19981,97 +20028,292 @@
                                             "additionalProperties": false,
                                             "x-units": "0-1"
                                           },
-                                          "componentType": {
-                                            "description": "Type of inorganic fertiliser component. For a component like 'Nitrogen - Ammonia', it is the actual amount of Nitrogen (also called ammoniacal Nitrogen) in the component that is being applied, not the amount of Ammonia.",
+                                          "emissionFactor": {
+                                            "description": "Emission factor for inorganic fertiliser component (kilograms CO2e per kilogram inorganic fertiliser)",
                                             "x-modules": [
-                                              "5.1",
                                               "15.4"
                                             ],
-                                            "$ref": "#/components/schemas/InorganicFertiliserComponentTypeNonRegional"
+                                            "type": "object",
+                                            "properties": {
+                                              "value": {
+                                                "$ref": "#/components/schemas/NonNegativeNumberInput"
+                                              },
+                                              "quality": {
+                                                "default": {},
+                                                "$ref": "#/components/schemas/QualityTable"
+                                              }
+                                            },
+                                            "required": [
+                                              "value"
+                                            ],
+                                            "additionalProperties": false,
+                                            "x-units": "kilograms CO2e per kilogram inorganic fertiliser"
                                           }
                                         },
                                         "required": [
                                           "fractionOfFertiliser",
-                                          "componentType"
+                                          "emissionFactor"
                                         ],
                                         "additionalProperties": false,
-                                        "title": "Without origin region"
+                                        "title": "Unknown component (custom emission factor)"
                                       }
-                                    ],
-                                    "title": "Known component"
-                                  },
-                                  {
-                                    "type": "object",
-                                    "properties": {
-                                      "fractionOfFertiliser": {
-                                        "description": "Fraction of this component of the inorganic fertiliser that is being applied, by weight. This input is only allowed if the component includes no Nitrogen or Urea. It will only count towards scope 3 emissions, via your custom emissions factor value (0-1)",
-                                        "x-modules": [
-                                          "5.1",
-                                          "5.5",
-                                          "15.4"
-                                        ],
-                                        "type": "object",
-                                        "properties": {
-                                          "value": {
-                                            "$ref": "#/components/schemas/ProportionNumberInput"
-                                          },
-                                          "quality": {
-                                            "default": {},
-                                            "$ref": "#/components/schemas/QualityTable"
-                                          }
-                                        },
-                                        "required": [
-                                          "value"
-                                        ],
-                                        "additionalProperties": false,
-                                        "x-units": "0-1"
-                                      },
-                                      "emissionFactor": {
-                                        "description": "Emission factor for inorganic fertiliser component (kilograms CO2e per kilogram inorganic fertiliser)",
-                                        "x-modules": [
-                                          "15.4"
-                                        ],
-                                        "type": "object",
-                                        "properties": {
-                                          "value": {
-                                            "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                          },
-                                          "quality": {
-                                            "default": {},
-                                            "$ref": "#/components/schemas/QualityTable"
-                                          }
-                                        },
-                                        "required": [
-                                          "value"
-                                        ],
-                                        "additionalProperties": false,
-                                        "x-units": "kilograms CO2e per kilogram inorganic fertiliser"
-                                      }
-                                    },
-                                    "required": [
-                                      "fractionOfFertiliser",
-                                      "emissionFactor"
-                                    ],
-                                    "additionalProperties": false,
-                                    "title": "Unknown component (custom emission factor)"
+                                    ]
                                   }
-                                ]
-                              }
+                                },
+                                "calculationMethodScope3": {
+                                  "type": "string",
+                                  "const": "1",
+                                  "description": "Choosing method 1 for calculating scope 3 emissions for this fertiliser"
+                                }
+                              },
+                              "required": [
+                                "massAppliedKilograms",
+                                "massPurchasedKilograms",
+                                "fertiliserType",
+                                "calculationMethodScope3"
+                              ],
+                              "additionalProperties": false,
+                              "title": "Scope 3 method 1 known fertiliser type"
                             },
-                            "calculationMethodScope3": {
-                              "type": "string",
-                              "const": "1",
-                              "description": "Choosing method 1 for calculating scope 3 emissions for this fertiliser"
+                            {
+                              "type": "object",
+                              "properties": {
+                                "massAppliedKilograms": {
+                                  "description": "Mass of inorganic fertiliser applied. This value is distinct from the mass purchased (massPurchasedKilograms), and should only include the amount of this fertiliser type that was actually used. If all fertiliser purchased during the calculation period was also applied in the calculation period, the values should be the same. (kilograms inorganic fertiliser)",
+                                  "x-modules": [
+                                    "5.1",
+                                    "5.4",
+                                    "5.5"
+                                  ],
+                                  "type": "object",
+                                  "properties": {
+                                    "value": {
+                                      "$ref": "#/components/schemas/NonNegativeNumberInput"
+                                    },
+                                    "quality": {
+                                      "default": {},
+                                      "$ref": "#/components/schemas/QualityTable"
+                                    }
+                                  },
+                                  "required": [
+                                    "value"
+                                  ],
+                                  "additionalProperties": false,
+                                  "x-units": "kilograms inorganic fertiliser"
+                                },
+                                "massPurchasedKilograms": {
+                                  "description": "Mass of inorganic fertiliser purchased. This value is distinct from the mass actually applied (massAppliedKilograms), and should include the exact amount of this fertiliser type that was purchased during the period covered by the calculation. If all fertiliser purchased during the calculation period was also applied in the calculation period, the values should be the same. (kilograms inorganic fertiliser)",
+                                  "x-modules": [
+                                    "15.4"
+                                  ],
+                                  "type": "object",
+                                  "properties": {
+                                    "value": {
+                                      "$ref": "#/components/schemas/NonNegativeNumberInput"
+                                    },
+                                    "quality": {
+                                      "default": {},
+                                      "$ref": "#/components/schemas/QualityTable"
+                                    }
+                                  },
+                                  "required": [
+                                    "value"
+                                  ],
+                                  "additionalProperties": false,
+                                  "x-units": "kilograms inorganic fertiliser"
+                                },
+                                "fertiliserType": {
+                                  "type": "string",
+                                  "enum": [
+                                    "Other Fertilisers"
+                                  ],
+                                  "description": "Type of inorganic fertiliser applied",
+                                  "x-modules": [
+                                    "5.1",
+                                    "5.4",
+                                    "5.5",
+                                    "15.4"
+                                  ]
+                                },
+                                "components": {
+                                  "type": "array",
+                                  "items": {
+                                    "oneOf": [
+                                      {
+                                        "oneOf": [
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "fractionOfFertiliser": {
+                                                "description": "Fraction of this component of the inorganic fertiliser that is being applied, by weight (0-1)",
+                                                "x-modules": [
+                                                  "5.1",
+                                                  "5.5",
+                                                  "15.4"
+                                                ],
+                                                "type": "object",
+                                                "properties": {
+                                                  "value": {
+                                                    "$ref": "#/components/schemas/ProportionNumberInput"
+                                                  },
+                                                  "quality": {
+                                                    "default": {},
+                                                    "$ref": "#/components/schemas/QualityTable"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "value"
+                                                ],
+                                                "additionalProperties": false,
+                                                "x-units": "0-1"
+                                              },
+                                              "componentType": {
+                                                "description": "Type of inorganic fertiliser component",
+                                                "x-modules": [
+                                                  "15.4",
+                                                  "5.1"
+                                                ],
+                                                "$ref": "#/components/schemas/InorganicFertiliserComponentTypeRegional"
+                                              },
+                                              "componentOrigin": {
+                                                "description": "Origin of inorganic fertiliser component",
+                                                "x-modules": [
+                                                  "15.4"
+                                                ],
+                                                "$ref": "#/components/schemas/InorganicFertiliserComponentOrigin"
+                                              }
+                                            },
+                                            "required": [
+                                              "fractionOfFertiliser",
+                                              "componentType",
+                                              "componentOrigin"
+                                            ],
+                                            "additionalProperties": false,
+                                            "title": "With origin region"
+                                          },
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "fractionOfFertiliser": {
+                                                "description": "Fraction of this component of the inorganic fertiliser that is being applied, by weight (0-1)",
+                                                "x-modules": [
+                                                  "5.1",
+                                                  "5.5",
+                                                  "15.4"
+                                                ],
+                                                "type": "object",
+                                                "properties": {
+                                                  "value": {
+                                                    "$ref": "#/components/schemas/ProportionNumberInput"
+                                                  },
+                                                  "quality": {
+                                                    "default": {},
+                                                    "$ref": "#/components/schemas/QualityTable"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "value"
+                                                ],
+                                                "additionalProperties": false,
+                                                "x-units": "0-1"
+                                              },
+                                              "componentType": {
+                                                "description": "Type of inorganic fertiliser component. For a component like 'Nitrogen - Ammonia', it is the actual amount of Nitrogen (also called ammoniacal Nitrogen) in the component that is being applied, not the amount of Ammonia.",
+                                                "x-modules": [
+                                                  "5.1",
+                                                  "15.4"
+                                                ],
+                                                "$ref": "#/components/schemas/InorganicFertiliserComponentTypeNonRegional"
+                                              }
+                                            },
+                                            "required": [
+                                              "fractionOfFertiliser",
+                                              "componentType"
+                                            ],
+                                            "additionalProperties": false,
+                                            "title": "Without origin region"
+                                          }
+                                        ],
+                                        "title": "Known component"
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "fractionOfFertiliser": {
+                                            "description": "Fraction of this component of the inorganic fertiliser that is being applied, by weight. This input is only allowed if the component includes no Nitrogen or Urea. It will only count towards scope 3 emissions, via your custom emissions factor value (0-1)",
+                                            "x-modules": [
+                                              "5.1",
+                                              "5.5",
+                                              "15.4"
+                                            ],
+                                            "type": "object",
+                                            "properties": {
+                                              "value": {
+                                                "$ref": "#/components/schemas/ProportionNumberInput"
+                                              },
+                                              "quality": {
+                                                "default": {},
+                                                "$ref": "#/components/schemas/QualityTable"
+                                              }
+                                            },
+                                            "required": [
+                                              "value"
+                                            ],
+                                            "additionalProperties": false,
+                                            "x-units": "0-1"
+                                          },
+                                          "emissionFactor": {
+                                            "description": "Emission factor for inorganic fertiliser component (kilograms CO2e per kilogram inorganic fertiliser)",
+                                            "x-modules": [
+                                              "15.4"
+                                            ],
+                                            "type": "object",
+                                            "properties": {
+                                              "value": {
+                                                "$ref": "#/components/schemas/NonNegativeNumberInput"
+                                              },
+                                              "quality": {
+                                                "default": {},
+                                                "$ref": "#/components/schemas/QualityTable"
+                                              }
+                                            },
+                                            "required": [
+                                              "value"
+                                            ],
+                                            "additionalProperties": false,
+                                            "x-units": "kilograms CO2e per kilogram inorganic fertiliser"
+                                          }
+                                        },
+                                        "required": [
+                                          "fractionOfFertiliser",
+                                          "emissionFactor"
+                                        ],
+                                        "additionalProperties": false,
+                                        "title": "Unknown component (custom emission factor)"
+                                      }
+                                    ]
+                                  },
+                                  "description": "Components of the inorganic fertiliser applied. NOTE: 5.1.2.1 FNinorganic,f data source allows you to supply a custom nitrogen fraction for the fertiliser. This is currently implemented via the components field. This means you must supply all components if you want this scenario. If you only supply a custom nitrogen fraction, scope 3 emissions will be under calculated. Do not supply a partial list of components."
+                                },
+                                "calculationMethodScope3": {
+                                  "type": "string",
+                                  "const": "1",
+                                  "description": "Choosing method 1 for calculating scope 3 emissions for this fertiliser"
+                                }
+                              },
+                              "required": [
+                                "massAppliedKilograms",
+                                "massPurchasedKilograms",
+                                "fertiliserType",
+                                "components",
+                                "calculationMethodScope3"
+                              ],
+                              "additionalProperties": false,
+                              "title": "Scope 3 method 1 custom fertiliser with components"
                             }
-                          },
-                          "required": [
-                            "massAppliedKilograms",
-                            "massPurchasedKilograms",
-                            "fertiliserType",
-                            "calculationMethodScope3"
                           ],
-                          "additionalProperties": false,
-                          "title": "Scope 3 method 1"
+                          "title": "Scope 3 method 1",
+                          "type": "object"
                         },
                         {
                           "oneOf": [
@@ -20385,124 +20627,171 @@
                     "items": {
                       "oneOf": [
                         {
-                          "type": "object",
-                          "properties": {
-                            "massAppliedKilograms": {
-                              "description": "Mass of inorganic fertiliser applied. This value is distinct from the mass purchased (massPurchasedKilograms), and should only include the amount of this fertiliser type that was actually used. If all fertiliser purchased during the calculation period was also applied in the calculation period, the values should be the same. (kilograms inorganic fertiliser)",
-                              "x-modules": [
-                                "5.1",
-                                "5.4",
-                                "5.5"
-                              ],
+                          "oneOf": [
+                            {
                               "type": "object",
                               "properties": {
-                                "value": {
-                                  "$ref": "#/components/schemas/NonNegativeNumberInput"
+                                "massAppliedKilograms": {
+                                  "description": "Mass of inorganic fertiliser applied. This value is distinct from the mass purchased (massPurchasedKilograms), and should only include the amount of this fertiliser type that was actually used. If all fertiliser purchased during the calculation period was also applied in the calculation period, the values should be the same. (kilograms inorganic fertiliser)",
+                                  "x-modules": [
+                                    "5.1",
+                                    "5.4",
+                                    "5.5"
+                                  ],
+                                  "type": "object",
+                                  "properties": {
+                                    "value": {
+                                      "$ref": "#/components/schemas/NonNegativeNumberInput"
+                                    },
+                                    "quality": {
+                                      "default": {},
+                                      "$ref": "#/components/schemas/QualityTable"
+                                    }
+                                  },
+                                  "required": [
+                                    "value"
+                                  ],
+                                  "additionalProperties": false,
+                                  "x-units": "kilograms inorganic fertiliser"
                                 },
-                                "quality": {
-                                  "default": {},
-                                  "$ref": "#/components/schemas/QualityTable"
-                                }
-                              },
-                              "required": [
-                                "value"
-                              ],
-                              "additionalProperties": false,
-                              "x-units": "kilograms inorganic fertiliser"
-                            },
-                            "massPurchasedKilograms": {
-                              "description": "Mass of inorganic fertiliser purchased. This value is distinct from the mass actually applied (massAppliedKilograms), and should include the exact amount of this fertiliser type that was purchased during the period covered by the calculation. If all fertiliser purchased during the calculation period was also applied in the calculation period, the values should be the same. (kilograms inorganic fertiliser)",
-                              "x-modules": [
-                                "15.4"
-                              ],
-                              "type": "object",
-                              "properties": {
-                                "value": {
-                                  "$ref": "#/components/schemas/NonNegativeNumberInput"
+                                "massPurchasedKilograms": {
+                                  "description": "Mass of inorganic fertiliser purchased. This value is distinct from the mass actually applied (massAppliedKilograms), and should include the exact amount of this fertiliser type that was purchased during the period covered by the calculation. If all fertiliser purchased during the calculation period was also applied in the calculation period, the values should be the same. (kilograms inorganic fertiliser)",
+                                  "x-modules": [
+                                    "15.4"
+                                  ],
+                                  "type": "object",
+                                  "properties": {
+                                    "value": {
+                                      "$ref": "#/components/schemas/NonNegativeNumberInput"
+                                    },
+                                    "quality": {
+                                      "default": {},
+                                      "$ref": "#/components/schemas/QualityTable"
+                                    }
+                                  },
+                                  "required": [
+                                    "value"
+                                  ],
+                                  "additionalProperties": false,
+                                  "x-units": "kilograms inorganic fertiliser"
                                 },
-                                "quality": {
-                                  "default": {},
-                                  "$ref": "#/components/schemas/QualityTable"
-                                }
-                              },
-                              "required": [
-                                "value"
-                              ],
-                              "additionalProperties": false,
-                              "x-units": "kilograms inorganic fertiliser"
-                            },
-                            "fertiliserType": {
-                              "description": "Type of inorganic fertiliser applied",
-                              "x-modules": [
-                                "5.1",
-                                "5.4",
-                                "5.5",
-                                "15.4"
-                              ],
-                              "$ref": "#/components/schemas/InorganicFertiliserType"
-                            },
-                            "components": {
-                              "description": "Components of the inorganic fertiliser applied.\n    NOTE: 5.1.2.1 FNinorganic,f data source allows you to supply a custom nitrogen fraction for the fertiliser. This is currently\n   implemented via the components field. This means you must supply all components if you want this scenario. If you only supply\n   a custom nitrogen fraction, scope 3 emissions will be under calculated. Do not supply a partial list of components.",
-                              "type": "array",
-                              "items": {
-                                "oneOf": [
-                                  {
+                                "fertiliserType": {
+                                  "description": "Type of inorganic fertiliser applied",
+                                  "x-modules": [
+                                    "5.1",
+                                    "5.4",
+                                    "5.5",
+                                    "15.4"
+                                  ],
+                                  "$ref": "#/components/schemas/InorganicFertiliserType"
+                                },
+                                "components": {
+                                  "description": "Components of the inorganic fertiliser applied.\n    NOTE: 5.1.2.1 FNinorganic,f data source allows you to supply a custom nitrogen fraction for the fertiliser. This is currently\n   implemented via the components field. This means you must supply all components if you want this scenario. If you only supply\n   a custom nitrogen fraction, scope 3 emissions will be under calculated. Do not supply a partial list of components.",
+                                  "type": "array",
+                                  "items": {
                                     "oneOf": [
                                       {
-                                        "type": "object",
-                                        "properties": {
-                                          "fractionOfFertiliser": {
-                                            "description": "Fraction of this component of the inorganic fertiliser that is being applied, by weight (0-1)",
-                                            "x-modules": [
-                                              "5.1",
-                                              "5.5",
-                                              "15.4"
-                                            ],
+                                        "oneOf": [
+                                          {
                                             "type": "object",
                                             "properties": {
-                                              "value": {
-                                                "$ref": "#/components/schemas/ProportionNumberInput"
+                                              "fractionOfFertiliser": {
+                                                "description": "Fraction of this component of the inorganic fertiliser that is being applied, by weight (0-1)",
+                                                "x-modules": [
+                                                  "5.1",
+                                                  "5.5",
+                                                  "15.4"
+                                                ],
+                                                "type": "object",
+                                                "properties": {
+                                                  "value": {
+                                                    "$ref": "#/components/schemas/ProportionNumberInput"
+                                                  },
+                                                  "quality": {
+                                                    "default": {},
+                                                    "$ref": "#/components/schemas/QualityTable"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "value"
+                                                ],
+                                                "additionalProperties": false,
+                                                "x-units": "0-1"
                                               },
-                                              "quality": {
-                                                "default": {},
-                                                "$ref": "#/components/schemas/QualityTable"
+                                              "componentType": {
+                                                "description": "Type of inorganic fertiliser component",
+                                                "x-modules": [
+                                                  "15.4",
+                                                  "5.1"
+                                                ],
+                                                "$ref": "#/components/schemas/InorganicFertiliserComponentTypeRegional"
+                                              },
+                                              "componentOrigin": {
+                                                "description": "Origin of inorganic fertiliser component",
+                                                "x-modules": [
+                                                  "15.4"
+                                                ],
+                                                "$ref": "#/components/schemas/InorganicFertiliserComponentOrigin"
                                               }
                                             },
                                             "required": [
-                                              "value"
+                                              "fractionOfFertiliser",
+                                              "componentType",
+                                              "componentOrigin"
                                             ],
                                             "additionalProperties": false,
-                                            "x-units": "0-1"
+                                            "title": "With origin region"
                                           },
-                                          "componentType": {
-                                            "description": "Type of inorganic fertiliser component",
-                                            "x-modules": [
-                                              "15.4",
-                                              "5.1"
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "fractionOfFertiliser": {
+                                                "description": "Fraction of this component of the inorganic fertiliser that is being applied, by weight (0-1)",
+                                                "x-modules": [
+                                                  "5.1",
+                                                  "5.5",
+                                                  "15.4"
+                                                ],
+                                                "type": "object",
+                                                "properties": {
+                                                  "value": {
+                                                    "$ref": "#/components/schemas/ProportionNumberInput"
+                                                  },
+                                                  "quality": {
+                                                    "default": {},
+                                                    "$ref": "#/components/schemas/QualityTable"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "value"
+                                                ],
+                                                "additionalProperties": false,
+                                                "x-units": "0-1"
+                                              },
+                                              "componentType": {
+                                                "description": "Type of inorganic fertiliser component. For a component like 'Nitrogen - Ammonia', it is the actual amount of Nitrogen (also called ammoniacal Nitrogen) in the component that is being applied, not the amount of Ammonia.",
+                                                "x-modules": [
+                                                  "5.1",
+                                                  "15.4"
+                                                ],
+                                                "$ref": "#/components/schemas/InorganicFertiliserComponentTypeNonRegional"
+                                              }
+                                            },
+                                            "required": [
+                                              "fractionOfFertiliser",
+                                              "componentType"
                                             ],
-                                            "$ref": "#/components/schemas/InorganicFertiliserComponentTypeRegional"
-                                          },
-                                          "componentOrigin": {
-                                            "description": "Origin of inorganic fertiliser component",
-                                            "x-modules": [
-                                              "15.4"
-                                            ],
-                                            "$ref": "#/components/schemas/InorganicFertiliserComponentOrigin"
+                                            "additionalProperties": false,
+                                            "title": "Without origin region"
                                           }
-                                        },
-                                        "required": [
-                                          "fractionOfFertiliser",
-                                          "componentType",
-                                          "componentOrigin"
                                         ],
-                                        "additionalProperties": false,
-                                        "title": "With origin region"
+                                        "title": "Known component"
                                       },
                                       {
                                         "type": "object",
                                         "properties": {
                                           "fractionOfFertiliser": {
-                                            "description": "Fraction of this component of the inorganic fertiliser that is being applied, by weight (0-1)",
+                                            "description": "Fraction of this component of the inorganic fertiliser that is being applied, by weight. This input is only allowed if the component includes no Nitrogen or Urea. It will only count towards scope 3 emissions, via your custom emissions factor value (0-1)",
                                             "x-modules": [
                                               "5.1",
                                               "5.5",
@@ -20524,97 +20813,292 @@
                                             "additionalProperties": false,
                                             "x-units": "0-1"
                                           },
-                                          "componentType": {
-                                            "description": "Type of inorganic fertiliser component. For a component like 'Nitrogen - Ammonia', it is the actual amount of Nitrogen (also called ammoniacal Nitrogen) in the component that is being applied, not the amount of Ammonia.",
+                                          "emissionFactor": {
+                                            "description": "Emission factor for inorganic fertiliser component (kilograms CO2e per kilogram inorganic fertiliser)",
                                             "x-modules": [
-                                              "5.1",
                                               "15.4"
                                             ],
-                                            "$ref": "#/components/schemas/InorganicFertiliserComponentTypeNonRegional"
+                                            "type": "object",
+                                            "properties": {
+                                              "value": {
+                                                "$ref": "#/components/schemas/NonNegativeNumberInput"
+                                              },
+                                              "quality": {
+                                                "default": {},
+                                                "$ref": "#/components/schemas/QualityTable"
+                                              }
+                                            },
+                                            "required": [
+                                              "value"
+                                            ],
+                                            "additionalProperties": false,
+                                            "x-units": "kilograms CO2e per kilogram inorganic fertiliser"
                                           }
                                         },
                                         "required": [
                                           "fractionOfFertiliser",
-                                          "componentType"
+                                          "emissionFactor"
                                         ],
                                         "additionalProperties": false,
-                                        "title": "Without origin region"
+                                        "title": "Unknown component (custom emission factor)"
                                       }
-                                    ],
-                                    "title": "Known component"
-                                  },
-                                  {
-                                    "type": "object",
-                                    "properties": {
-                                      "fractionOfFertiliser": {
-                                        "description": "Fraction of this component of the inorganic fertiliser that is being applied, by weight. This input is only allowed if the component includes no Nitrogen or Urea. It will only count towards scope 3 emissions, via your custom emissions factor value (0-1)",
-                                        "x-modules": [
-                                          "5.1",
-                                          "5.5",
-                                          "15.4"
-                                        ],
-                                        "type": "object",
-                                        "properties": {
-                                          "value": {
-                                            "$ref": "#/components/schemas/ProportionNumberInput"
-                                          },
-                                          "quality": {
-                                            "default": {},
-                                            "$ref": "#/components/schemas/QualityTable"
-                                          }
-                                        },
-                                        "required": [
-                                          "value"
-                                        ],
-                                        "additionalProperties": false,
-                                        "x-units": "0-1"
-                                      },
-                                      "emissionFactor": {
-                                        "description": "Emission factor for inorganic fertiliser component (kilograms CO2e per kilogram inorganic fertiliser)",
-                                        "x-modules": [
-                                          "15.4"
-                                        ],
-                                        "type": "object",
-                                        "properties": {
-                                          "value": {
-                                            "$ref": "#/components/schemas/NonNegativeNumberInput"
-                                          },
-                                          "quality": {
-                                            "default": {},
-                                            "$ref": "#/components/schemas/QualityTable"
-                                          }
-                                        },
-                                        "required": [
-                                          "value"
-                                        ],
-                                        "additionalProperties": false,
-                                        "x-units": "kilograms CO2e per kilogram inorganic fertiliser"
-                                      }
-                                    },
-                                    "required": [
-                                      "fractionOfFertiliser",
-                                      "emissionFactor"
-                                    ],
-                                    "additionalProperties": false,
-                                    "title": "Unknown component (custom emission factor)"
+                                    ]
                                   }
-                                ]
-                              }
+                                },
+                                "calculationMethodScope3": {
+                                  "type": "string",
+                                  "const": "1",
+                                  "description": "Choosing method 1 for calculating scope 3 emissions for this fertiliser"
+                                }
+                              },
+                              "required": [
+                                "massAppliedKilograms",
+                                "massPurchasedKilograms",
+                                "fertiliserType",
+                                "calculationMethodScope3"
+                              ],
+                              "additionalProperties": false,
+                              "title": "Scope 3 method 1 known fertiliser type"
                             },
-                            "calculationMethodScope3": {
-                              "type": "string",
-                              "const": "1",
-                              "description": "Choosing method 1 for calculating scope 3 emissions for this fertiliser"
+                            {
+                              "type": "object",
+                              "properties": {
+                                "massAppliedKilograms": {
+                                  "description": "Mass of inorganic fertiliser applied. This value is distinct from the mass purchased (massPurchasedKilograms), and should only include the amount of this fertiliser type that was actually used. If all fertiliser purchased during the calculation period was also applied in the calculation period, the values should be the same. (kilograms inorganic fertiliser)",
+                                  "x-modules": [
+                                    "5.1",
+                                    "5.4",
+                                    "5.5"
+                                  ],
+                                  "type": "object",
+                                  "properties": {
+                                    "value": {
+                                      "$ref": "#/components/schemas/NonNegativeNumberInput"
+                                    },
+                                    "quality": {
+                                      "default": {},
+                                      "$ref": "#/components/schemas/QualityTable"
+                                    }
+                                  },
+                                  "required": [
+                                    "value"
+                                  ],
+                                  "additionalProperties": false,
+                                  "x-units": "kilograms inorganic fertiliser"
+                                },
+                                "massPurchasedKilograms": {
+                                  "description": "Mass of inorganic fertiliser purchased. This value is distinct from the mass actually applied (massAppliedKilograms), and should include the exact amount of this fertiliser type that was purchased during the period covered by the calculation. If all fertiliser purchased during the calculation period was also applied in the calculation period, the values should be the same. (kilograms inorganic fertiliser)",
+                                  "x-modules": [
+                                    "15.4"
+                                  ],
+                                  "type": "object",
+                                  "properties": {
+                                    "value": {
+                                      "$ref": "#/components/schemas/NonNegativeNumberInput"
+                                    },
+                                    "quality": {
+                                      "default": {},
+                                      "$ref": "#/components/schemas/QualityTable"
+                                    }
+                                  },
+                                  "required": [
+                                    "value"
+                                  ],
+                                  "additionalProperties": false,
+                                  "x-units": "kilograms inorganic fertiliser"
+                                },
+                                "fertiliserType": {
+                                  "type": "string",
+                                  "enum": [
+                                    "Other Fertilisers"
+                                  ],
+                                  "description": "Type of inorganic fertiliser applied",
+                                  "x-modules": [
+                                    "5.1",
+                                    "5.4",
+                                    "5.5",
+                                    "15.4"
+                                  ]
+                                },
+                                "components": {
+                                  "type": "array",
+                                  "items": {
+                                    "oneOf": [
+                                      {
+                                        "oneOf": [
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "fractionOfFertiliser": {
+                                                "description": "Fraction of this component of the inorganic fertiliser that is being applied, by weight (0-1)",
+                                                "x-modules": [
+                                                  "5.1",
+                                                  "5.5",
+                                                  "15.4"
+                                                ],
+                                                "type": "object",
+                                                "properties": {
+                                                  "value": {
+                                                    "$ref": "#/components/schemas/ProportionNumberInput"
+                                                  },
+                                                  "quality": {
+                                                    "default": {},
+                                                    "$ref": "#/components/schemas/QualityTable"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "value"
+                                                ],
+                                                "additionalProperties": false,
+                                                "x-units": "0-1"
+                                              },
+                                              "componentType": {
+                                                "description": "Type of inorganic fertiliser component",
+                                                "x-modules": [
+                                                  "15.4",
+                                                  "5.1"
+                                                ],
+                                                "$ref": "#/components/schemas/InorganicFertiliserComponentTypeRegional"
+                                              },
+                                              "componentOrigin": {
+                                                "description": "Origin of inorganic fertiliser component",
+                                                "x-modules": [
+                                                  "15.4"
+                                                ],
+                                                "$ref": "#/components/schemas/InorganicFertiliserComponentOrigin"
+                                              }
+                                            },
+                                            "required": [
+                                              "fractionOfFertiliser",
+                                              "componentType",
+                                              "componentOrigin"
+                                            ],
+                                            "additionalProperties": false,
+                                            "title": "With origin region"
+                                          },
+                                          {
+                                            "type": "object",
+                                            "properties": {
+                                              "fractionOfFertiliser": {
+                                                "description": "Fraction of this component of the inorganic fertiliser that is being applied, by weight (0-1)",
+                                                "x-modules": [
+                                                  "5.1",
+                                                  "5.5",
+                                                  "15.4"
+                                                ],
+                                                "type": "object",
+                                                "properties": {
+                                                  "value": {
+                                                    "$ref": "#/components/schemas/ProportionNumberInput"
+                                                  },
+                                                  "quality": {
+                                                    "default": {},
+                                                    "$ref": "#/components/schemas/QualityTable"
+                                                  }
+                                                },
+                                                "required": [
+                                                  "value"
+                                                ],
+                                                "additionalProperties": false,
+                                                "x-units": "0-1"
+                                              },
+                                              "componentType": {
+                                                "description": "Type of inorganic fertiliser component. For a component like 'Nitrogen - Ammonia', it is the actual amount of Nitrogen (also called ammoniacal Nitrogen) in the component that is being applied, not the amount of Ammonia.",
+                                                "x-modules": [
+                                                  "5.1",
+                                                  "15.4"
+                                                ],
+                                                "$ref": "#/components/schemas/InorganicFertiliserComponentTypeNonRegional"
+                                              }
+                                            },
+                                            "required": [
+                                              "fractionOfFertiliser",
+                                              "componentType"
+                                            ],
+                                            "additionalProperties": false,
+                                            "title": "Without origin region"
+                                          }
+                                        ],
+                                        "title": "Known component"
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "fractionOfFertiliser": {
+                                            "description": "Fraction of this component of the inorganic fertiliser that is being applied, by weight. This input is only allowed if the component includes no Nitrogen or Urea. It will only count towards scope 3 emissions, via your custom emissions factor value (0-1)",
+                                            "x-modules": [
+                                              "5.1",
+                                              "5.5",
+                                              "15.4"
+                                            ],
+                                            "type": "object",
+                                            "properties": {
+                                              "value": {
+                                                "$ref": "#/components/schemas/ProportionNumberInput"
+                                              },
+                                              "quality": {
+                                                "default": {},
+                                                "$ref": "#/components/schemas/QualityTable"
+                                              }
+                                            },
+                                            "required": [
+                                              "value"
+                                            ],
+                                            "additionalProperties": false,
+                                            "x-units": "0-1"
+                                          },
+                                          "emissionFactor": {
+                                            "description": "Emission factor for inorganic fertiliser component (kilograms CO2e per kilogram inorganic fertiliser)",
+                                            "x-modules": [
+                                              "15.4"
+                                            ],
+                                            "type": "object",
+                                            "properties": {
+                                              "value": {
+                                                "$ref": "#/components/schemas/NonNegativeNumberInput"
+                                              },
+                                              "quality": {
+                                                "default": {},
+                                                "$ref": "#/components/schemas/QualityTable"
+                                              }
+                                            },
+                                            "required": [
+                                              "value"
+                                            ],
+                                            "additionalProperties": false,
+                                            "x-units": "kilograms CO2e per kilogram inorganic fertiliser"
+                                          }
+                                        },
+                                        "required": [
+                                          "fractionOfFertiliser",
+                                          "emissionFactor"
+                                        ],
+                                        "additionalProperties": false,
+                                        "title": "Unknown component (custom emission factor)"
+                                      }
+                                    ]
+                                  },
+                                  "description": "Components of the inorganic fertiliser applied. NOTE: 5.1.2.1 FNinorganic,f data source allows you to supply a custom nitrogen fraction for the fertiliser. This is currently implemented via the components field. This means you must supply all components if you want this scenario. If you only supply a custom nitrogen fraction, scope 3 emissions will be under calculated. Do not supply a partial list of components."
+                                },
+                                "calculationMethodScope3": {
+                                  "type": "string",
+                                  "const": "1",
+                                  "description": "Choosing method 1 for calculating scope 3 emissions for this fertiliser"
+                                }
+                              },
+                              "required": [
+                                "massAppliedKilograms",
+                                "massPurchasedKilograms",
+                                "fertiliserType",
+                                "components",
+                                "calculationMethodScope3"
+                              ],
+                              "additionalProperties": false,
+                              "title": "Scope 3 method 1 custom fertiliser with components"
                             }
-                          },
-                          "required": [
-                            "massAppliedKilograms",
-                            "massPurchasedKilograms",
-                            "fertiliserType",
-                            "calculationMethodScope3"
                           ],
-                          "additionalProperties": false,
-                          "title": "Scope 3 method 1"
+                          "title": "Scope 3 method 1",
+                          "type": "object"
                         },
                         {
                           "oneOf": [
