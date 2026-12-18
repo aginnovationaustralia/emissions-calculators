@@ -413,7 +413,7 @@
                           "$ref": "#/components/schemas/MeanAnnualTemperature"
                         },
                         "grazingSystem": {
-                          "description": "The production system which most accurately describes the land used for grazing and feed.",
+                          "description": "The production system which most accurately describes the land surrounding the piggery",
                           "x-modules": [
                             "4.5"
                           ],

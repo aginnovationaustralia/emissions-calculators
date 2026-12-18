@@ -65,7 +65,7 @@
                         "$ref": "#/components/schemas/BeefBreed"
                       },
                       "grazingSystem": {
-                        "description": "The production system which most accurately describes the land used for grazing and feed.",
+                        "description": "The production system which best represents how the cattle are grazed for the majority of the year",
                         "x-modules": [
                           "4.2"
                         ],
@@ -1730,7 +1730,7 @@
                             "$ref": "#/components/schemas/MeanAnnualTemperature"
                           },
                           "grazingSystem": {
-                            "description": "The production system which most accurately describes the land used for grazing and feed.",
+                            "description": "The production system which most accurately describes the land the dairy cattle are grazing for the majority of the year. If animals are housed most of the time, select the system best describes the land which surrounds the housed area.",
                             "x-modules": [
                               "4.3"
                             ],
@@ -3382,7 +3382,7 @@
                             "$ref": "#/components/schemas/MeanAnnualTemperature"
                           },
                           "grazingSystem": {
-                            "description": "The production system which most accurately describes the land used for grazing and feed.",
+                            "description": "The production system which most accurately describes the land the dairy cattle are grazing for the majority of the year. If animals are housed most of the time, select the system best describes the land which surrounds the housed area.",
                             "x-modules": [
                               "4.3"
                             ],
@@ -3538,7 +3538,7 @@
                         "$ref": "#/components/schemas/MeanAnnualTemperature"
                       },
                       "grazingSystem": {
-                        "description": "The production system which most accurately describes the land used for grazing and feed.",
+                        "description": "The production system best representing how the sheep are grazed for the majority of the year",
                         "x-modules": [
                           "4.4"
                         ],
@@ -3594,7 +3594,7 @@
                         "$ref": "#/components/schemas/MeanAnnualTemperature"
                       },
                       "grazingSystem": {
-                        "description": "The production system which most accurately describes the land used for grazing and feed.",
+                        "description": "The production system which most accurately describes the land surrounding the piggery",
                         "x-modules": [
                           "4.5"
                         ],
@@ -6045,7 +6045,7 @@
                         "$ref": "#/components/schemas/ClimateZoneOrZoneType"
                       },
                       "grazingSystem": {
-                        "description": "The production system which most accurately describes the land used for grazing and feed.",
+                        "description": "The production system which most accurately describes the land surrounding the housing area",
                         "x-modules": [
                           "4.6"
                         ],
@@ -6407,7 +6407,7 @@
                         "$ref": "#/components/schemas/MeanAnnualTemperature"
                       },
                       "grazingSystem": {
-                        "description": "The production system which most accurately describes the land used for grazing and feed.",
+                        "description": "The production system that best represents how the animals are grazed for the majority of the year",
                         "x-modules": [
                           "4.7"
                         ],
@@ -6694,7 +6694,7 @@
                         "$ref": "#/components/schemas/State"
                       },
                       "grazingSystem": {
-                        "description": "The production system which most accurately describes the land used for grazing and feed.",
+                        "description": "The production system which most accurately describes the area immediately surrounding the feedlot",
                         "x-modules": [
                           "4.1"
                         ],
@@ -17655,7 +17655,7 @@
                           "$ref": "#/components/schemas/BeefBreed"
                         },
                         "grazingSystem": {
-                          "description": "The production system which most accurately describes the land used for grazing and feed.",
+                          "description": "The production system which best represents how the cattle are grazed for the majority of the year",
                           "x-modules": [
                             "4.2"
                           ],
@@ -31097,7 +31097,7 @@
                               "$ref": "#/components/schemas/MeanAnnualTemperature"
                             },
                             "grazingSystem": {
-                              "description": "The production system which most accurately describes the land used for grazing and feed.",
+                              "description": "The production system which most accurately describes the land the dairy cattle are grazing for the majority of the year. If animals are housed most of the time, select the system best describes the land which surrounds the housed area.",
                               "x-modules": [
                                 "4.3"
                               ],
@@ -35007,7 +35007,7 @@
                               "$ref": "#/components/schemas/MeanAnnualTemperature"
                             },
                             "grazingSystem": {
-                              "description": "The production system which most accurately describes the land used for grazing and feed.",
+                              "description": "The production system which most accurately describes the land the dairy cattle are grazing for the majority of the year. If animals are housed most of the time, select the system best describes the land which surrounds the housed area.",
                               "x-modules": [
                                 "4.3"
                               ],
@@ -40111,7 +40111,7 @@
                           "$ref": "#/components/schemas/State"
                         },
                         "grazingSystem": {
-                          "description": "The production system which most accurately describes the land used for grazing and feed.",
+                          "description": "The production system which most accurately describes the area immediately surrounding the feedlot",
                           "x-modules": [
                             "4.1"
                           ],
@@ -54555,7 +54555,7 @@
                           "$ref": "#/components/schemas/MeanAnnualTemperature"
                         },
                         "grazingSystem": {
-                          "description": "The production system which most accurately describes the land used for grazing and feed.",
+                          "description": "The production system that best represents how the animals are grazed for the majority of the year",
                           "x-modules": [
                             "4.7"
                           ],
@@ -59007,7 +59007,7 @@
                           "$ref": "#/components/schemas/MeanAnnualTemperature"
                         },
                         "grazingSystem": {
-                          "description": "The production system which most accurately describes the land used for grazing and feed.",
+                          "description": "The production system which most accurately describes the land surrounding the piggery",
                           "x-modules": [
                             "4.5"
                           ],
@@ -68079,7 +68079,7 @@
                           "$ref": "#/components/schemas/ClimateZoneOrZoneType"
                         },
                         "grazingSystem": {
-                          "description": "The production system which most accurately describes the land used for grazing and feed.",
+                          "description": "The production system which most accurately describes the land surrounding the housing area",
                           "x-modules": [
                             "4.6"
                           ],
@@ -74051,7 +74051,7 @@
                           "$ref": "#/components/schemas/MeanAnnualTemperature"
                         },
                         "grazingSystem": {
-                          "description": "The production system which most accurately describes the land used for grazing and feed.",
+                          "description": "The production system best representing how the sheep are grazed for the majority of the year",
                           "x-modules": [
                             "4.4"
                           ],

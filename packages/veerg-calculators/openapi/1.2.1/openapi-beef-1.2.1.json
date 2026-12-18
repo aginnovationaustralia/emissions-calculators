@@ -405,7 +405,7 @@
                           "$ref": "#/components/schemas/BeefBreed"
                         },
                         "grazingSystem": {
-                          "description": "The production system which most accurately describes the land used for grazing and feed.",
+                          "description": "The production system which best represents how the cattle are grazed for the majority of the year",
                           "x-modules": [
                             "4.2"
                           ],
